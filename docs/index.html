@@ -73,20 +73,21 @@ small,.note,.lead{color:var(--muted);font-size:13px}
 .ep-hero-ctrl-lbl{font-size:12.5px;font-weight:600;color:var(--ink)}
 .ep-hero-ctrl-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 
-/* Epoch AI Asymmetric Editorial Section (Narrative Left + Open Figure Right) */
+/* Epoch AI Asymmetric Editorial Section (Narrative/Inspector Left + Open Figure Right) */
 .ep-sec{position:relative;border-top:1px solid var(--fog-100);padding-top:28px;margin-top:14px}
-.ep-split{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:40px;align-items:start}
-.ep-split.wide{grid-template-columns:1fr;gap:20px}
-.ep-split.wide .ep-aside{max-width:860px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
-.ep-split.wide .ep-aside-body{display:none}
-.ep-aside{display:flex;flex-direction:column;gap:12px;padding-top:6px}
-.ep-aside h2{font-size:clamp(22px,2.2vw,28px);line-height:1.24;letter-spacing:-.028em;font-weight:600;color:var(--ink)}
-.ep-aside p{margin:0;font-size:14.5px;line-height:1.72;color:var(--fog-800)}
+.ep-split{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"head stage" "panel stage";gap:12px 40px;align-items:start}
+.ep-aside-head{grid-area:head;display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.ep-aside-head h2{font-size:clamp(22px,2.2vw,28px);line-height:1.24;letter-spacing:-.028em;font-weight:600;color:var(--ink)}
+.ep-aside-panel{grid-area:panel;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ep-aside-panel p{margin:0;font-size:14.5px;line-height:1.72;color:var(--fog-800)}
 .ep-aside-note{padding:12px 14px;border-radius:8px;background:var(--fog-25);border:1px solid var(--fog-100);border-left:3px solid var(--teal-500);font-size:12.5px;line-height:1.6;color:var(--fog-900)}
 .ep-aside-note b{color:var(--ink)}
 .ep-cta{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--teal-700);margin-top:4px;width:fit-content}
 .ep-cta:hover{color:var(--ink);text-decoration:underline}
-.ep-stage{min-width:0}
+.ep-stage{grid-area:stage;min-width:0}
+.ep-split.wide{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"head" "stage";gap:18px}
+.ep-split.wide .ep-aside-head{max-width:860px;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.ep-split.wide .ep-aside-panel{display:none}
 
 /* Epoch AI Flat Hairline Cards & Tinted Editorial Banners */
 .card,.tile{background:#ffffff;border:1px solid var(--fog-100);border-radius:12px;padding:26px 28px;box-shadow:none;transition:border-color .16s}
@@ -175,18 +176,29 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:var(--fog-25);pa
 .tri-node:hover .tri-pill,.tri-node.hi .tri-pill{stroke:var(--ink);stroke-width:1.8}
 .tri-node.pinned .tri-pill{stroke:var(--ink);stroke-width:2.3;filter:drop-shadow(0 2px 6px rgba(7,23,26,.16))}
 
-/* Epoch AI Tooltip Card */
-.tri-tip{position:absolute;pointer-events:none;background:#ffffff;border:1px solid #d7e7e6;border-radius:8px;padding:0;overflow:hidden;box-shadow:var(--shadow-tip);font-size:12px;color:var(--fog-950);min-width:252px;max-width:316px;z-index:35;opacity:0;transition:opacity .12s}
-.tri-tip.show{opacity:1;pointer-events:auto}
-.tri-tip-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:var(--teal-50);border-bottom:1px solid #dceceb}
-.tri-tip-body{padding:10px 12px}
+/* Docked Zero-Occlusion Model Inspector & Ruler Summary Bar */
+.ov-insp{display:none;background:#ffffff;border:1px solid #d7e7e6;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-tip);font-size:12.5px;color:var(--fog-950)}
+.ov-insp.show{display:block}
+.ov-insp.pinned{border-color:var(--teal-500);box-shadow:0 6px 20px -4px rgba(0,165,166,.16),0 1px 4px rgba(7,23,26,.06)}
+.tri-tip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:var(--teal-50);border-bottom:1px solid #dceceb}
+.tri-tip-body{padding:11px 13px;line-height:1.58}
 .tri-tip-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
-.tri-tip-head b{color:var(--ink-deep);font-size:13px;font-weight:600;line-height:1.3;margin:0}
+.tri-tip-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.tri-tip-head b{color:var(--ink-deep);font-size:13.5px;font-weight:650;line-height:1.3;margin:0}
+.tri-tip-acts{display:inline-flex;align-items:center;gap:6px;flex:none}
 .pin-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:var(--r-pill);background:var(--ink);color:#fff;font-size:10px;font-weight:600;white-space:nowrap}
+.pin-badge.prev{background:#ffffff;color:var(--teal-700);border:1px solid #b5dedc}
 .tip-go{flex:none;display:inline-flex;align-items:center;gap:3px;padding:4px 10px;border-radius:var(--r-pill);background:var(--teal-200);color:var(--teal-950);border:none;font-size:11.5px;font-weight:600;line-height:1.25;white-space:nowrap;transition:background .14s,color .14s}
 .tip-go:hover{background:var(--teal-900);color:#ffffff}
-.tri-tip-foot{margin-top:8px;padding-top:6px;border-top:1px solid var(--fog-100);font-size:11px;color:var(--fog-500);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.insp-unpin{width:22px;height:22px;border-radius:50%;border:1px solid #c2dedc;background:#ffffff;color:var(--fog-700);display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;padding:0}
+.insp-unpin:hover{border-color:var(--ink);color:var(--ink);background:var(--fog-50)}
+.tri-tip-foot{margin-top:9px;padding-top:7px;border-top:1px solid var(--fog-100);font-size:11px;color:var(--fog-500);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ruler-bar{min-height:36px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px;padding:6px 12px;border-radius:8px;background:var(--fog-25);border:1px solid var(--fog-100);font-size:12px;color:var(--fog-800)}
+.ruler-bar.active{background:#f3faf9;border-color:#c6e4e2}
+.ruler-bar.pinned{background:#eef8f7;border-color:var(--teal-500)}
+.ruler-bar-meta{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
 .pin-bar{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);background:var(--ink);color:#ffffff;font-size:11.5px;font-weight:600}
+.pin-bar.prev{background:#ffffff;color:var(--ink);border:1px solid var(--fog-200)}
 .pin-bar button{padding:0 4px;border:none;background:transparent;color:var(--teal-200);font-size:11.5px;font-weight:700;line-height:1}
 .pin-bar button:hover{color:#ffffff}
 
@@ -204,8 +216,8 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:var(--fog-25);pa
 .ax-dot.pinned{transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 3px rgba(0,165,166,.35),0 2px 6px rgba(7,23,26,.22);z-index:9}
 .ax-stem{stroke:var(--fog-300);stroke-width:1.1;vector-effect:non-scaling-stroke;transition:opacity .14s,stroke .14s}
 .ax-stem.hi,.ax-stem.pinned{stroke:var(--ink);stroke-width:1.6}
-.ax-lbl{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;font-weight:600;line-height:1.2;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,.94);color:var(--fog-900);pointer-events:none;transition:opacity .14s;z-index:3}
-.ax-lbl.hi,.ax-lbl.pinned{font-weight:700;background:#ffffff;box-shadow:0 0 0 1px var(--fog-200);z-index:10}
+.ax-lbl{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;font-weight:600;line-height:1.2;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,.94);color:var(--fog-900);cursor:pointer;transition:opacity .14s,box-shadow .14s;z-index:3}
+.ax-lbl:hover,.ax-lbl.hi,.ax-lbl.pinned{font-weight:700;background:#ffffff;box-shadow:0 0 0 1px var(--fog-200);z-index:10}
 .ax-pole{font-size:11.5px;font-weight:600;line-height:1.25;white-space:nowrap}
 .ax-pole.lo{text-align:right;color:var(--fog-700)}
 .ax-pole.hi{text-align:left}
@@ -373,7 +385,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .mth .pill.neu{background:var(--fog-50);color:var(--fog-800)}
 
 /* Responsive Breakpoints */
-@media(max-width:1100px){.card{padding:20px}nav{gap:12px}.brand-tag{display:none}.ep-split{grid-template-columns:1fr;gap:24px}}
+@media(max-width:1100px){.card{padding:20px}nav{gap:12px}.brand-tag{display:none}.ep-split{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"head" "stage" "panel";gap:16px}}
 @media(max-width:960px){.grid,.mth .gate-grid,.mth .layer-grid,.msel-cols{grid-template-columns:1fr}.ax-row{grid-template-columns:auto 1fr auto;gap:4px 10px}.ax-meta{grid-column:1/-1}.msel-pop{right:auto;left:0}}
 @media(max-width:720px){
   nav{padding:10px 0;min-height:auto;gap:10px}
@@ -777,16 +789,16 @@ function applyModelSelection(currentView){
 }
 
 // OVERVIEW — Compact Visual Tri-Anchor Map + Direct Pairwise Model Comparison + Decoupled Affinities / 3-Axis Spectrum
-let ovMode='cot', pairSel=['ds1214','gpt61_sol'], rulerMode='aff', pinnedModel=null, tipModel=null, tipHideTimer=null;
+let ovMode='cot', pairSel=['ds1214','gpt61_sol'], rulerMode='aff', pinnedModel=null, hoverModel=null, pinnedSrc='tri', hoverSrc='tri', tipHideTimer=null;
 const OV_COPY={
-  cot:{cat:'01 · 三极风格坐标系',col:'#00a5a6',title:'三极独立计分把「像谁」与「和三家都不像」彻底解耦。',desc:'每个模型分别计算对 GPT、Opus、Gemini 三大锚点的 0–100% 独立相似度，并叠合专属口癖门控；超出通用英语底噪的部分才产生向顶点的拉力，三项均低的独立派自动落入中央虚线区。',note:'<b>交互提示：</b>悬停图上任意模型可查看 150 维功能词 BD、正交残差与神经验证近邻；点击可固定高亮并联动下方全部标尺。'},
+  cot:{cat:'01 · 三极风格坐标系',col:'#00a5a6',title:'三极独立计分把「像谁」与「和三家都不像」彻底解耦。',desc:'每个模型分别计算对 GPT、Opus、Gemini 三大锚点的 0–100% 独立相似度，并叠合专属口癖门控；超出通用英语底噪的部分才产生向顶点的拉力，三项均低的独立派自动落入中央虚线区。',note:'<b>交互提示：</b>悬停任意模型即可在此处实时预览详情（不遮挡图谱）；点击模型固定高亮并锁定详情卡，再次点击或点空白取消。'},
   map:{cat:'01 · 两两模型直接对比',col:'#04777e',title:'在 6 项核心算法与 8 维风格 DNA 上横向直比任意两款模型。',desc:'',note:''},
   indep:{cat:'01 · 三家独立相似度条形图',col:'#2e66fb',title:'不强行归一为 100%，真实暴露强单极、双极混合与低贴合独立派。',desc:'绿点线（65%）标志单极强贴合，红虚线（45%）标志低贴合红线；像 Hunyuan 4 同时跨过双极门槛，而 DS-R1、Amazon Ergo 与 Muse Glimmer 在三极均偏低。',note:'<b>防误伤门控：</b>仅具备完整散文语法但缺失 Opus 专属口癖的模型会被乘积门控自动压低，避免误吸。'},
   body:{cat:'01 · 最终回复 (Body) 风格空间',col:'#ea4702',title:'对比「内心怎么想（CoT）」与「对外怎么说（Body）」的风格一致性。',desc:'仅基于正常收尾的最终交付正文计算 150 维中性功能词距离；部分模型内部思考偏内省或独立，对外回复却呈极简工程风（如 Amazon Ergo 正文中位仅 63 词）。',note:'<b>样本覆盖：</b>当前视图涵盖 '+D.body_models.length+' 组含最终回复正文的模型运行档（含无原生 CoT 的闭源模型）。'},
   '3d':{cat:'01 · 语言风格三维光谱 (X / Y / Z)',col:'#732db9',title:'在句法压缩、第一人称内省与结构张力三轴上观察真实几何分布。',desc:'拖动旋转可清晰看到 GPT 电报体（高 X）、Opus 内省派（高 Y）与 Gemini 结构派（高 Z）在三维空间中的正交分离。',note:'<b>纯化 Z 轴：</b>已刻意剥离跨家族通用的 Wait 反思词，仅保留列表、粗体、感叹号与全大写等纯结构表达信号。'}
 };
 function overview(){
-  pinnedModel=null; tipModel=null; cancelHideTip();
+  pinnedModel=null; hoverModel=null; cancelHideTip();
   const epMark=`<svg width="16" height="14" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 8.2L15.5 2L17.4 5.1L3.9 11.3Z" fill="#859498"/><path d="M2 15.2L22.5 5.8L24.4 8.9L3.9 18.3Z" fill="#5d6a6d"/><path d="M7.5 19.6L24.2 11.9L26 15L9.3 22.7Z" fill="#3b4547"/></svg>`;
   page.innerHTML=`
   <section class="ep-hero">
@@ -801,15 +813,18 @@ function overview(){
 
   <section class="ep-sec" id="ovCard">
     <div class="ep-split" id="ovSplit">
-      <aside class="ep-aside">
+      <div class="ep-aside-head">
         <span class="kicker" id="ovAsideCat" style="--accent:#00a5a6">01 · 三极风格坐标系</span>
         <h2 id="ovAsideTitle">三极独立计分把「像谁」与「和三家都不像」彻底解耦。</h2>
-        <div class="ep-aside-body" style="display:flex;flex-direction:column;gap:14px">
+      </div>
+      <div class="ep-aside-panel">
+        <div class="ep-aside-body" id="ovAsideBody" style="display:flex;flex-direction:column;gap:14px">
           <p id="ovAsideDesc"></p>
           <div class="ep-aside-note" id="ovAsideNote"></div>
           <a class="ep-cta" href="#method">了解算法公式与防误伤机制 →</a>
         </div>
-      </aside>
+        <div class="ov-insp" id="ovInspector" aria-live="polite"></div>
+      </div>
       <div class="ep-stage">
         <div id="heroStage"></div>
         <div class="fig-foot"><span class="fig-foot-brand">${epMark}THINKCOMPASS · TOPIC-FREE STYLOMETRY</span><span>语料口径：${D.cot_models.length} 组原生 RAW CoT · ${D.body_models.length} 组最终回复 · 4 级 Bench 隔离</span></div>
@@ -826,11 +841,10 @@ function overview(){
           ${controls('rulerMode',{aff:'三家分离相似度 (不归一)',axes:'语言风格三轴 (X/Y/Z)'})}
         </div>
       </div>
-      <div id="ovHint" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><small>悬停查看详情 · 点击固定高亮（再次点击或点空白取消）· 空心菱形 = 独立派（OOD）</small></div>
+      <div id="ovHint" class="ruler-bar"><small>悬停任意点位或标签实时预览 · 点击固定高亮联动全部标尺（再点模型或空白处取消）· 空心菱形 = 独立派（OOD）</small></div>
       <div class="ax-stack" id="axStack"></div>
-      <div class="fig-foot"><span class="fig-foot-brand">${epMark}THINKCOMPASS · MULTI-TIER PARALLEL RULERS</span><span>四层区间防碰撞排布 · 悬停或点击任意点位可跨标尺同步高亮</span></div>
+      <div class="fig-foot"><span class="fig-foot-brand">${epMark}THINKCOMPASS · MULTI-TIER PARALLEL RULERS</span><span>四层区间防碰撞排布 · 悬停或点击任意点位或标签可跨标尺同步高亮</span></div>
     </div>
-    <div class="tri-tip" id="triTip"></div>
   </section>`;
   bindOvTipEvents();
   renderHeroStage(ovMode);
@@ -843,33 +857,18 @@ function cancelHideTip(){
 }
 function hideOvTipNow(){
   cancelHideTip();
-  tipModel=null;
-  const tip=$('triTip');
-  if(tip){ tip.classList.remove('show'); }
-}
-function scheduleHideTip(ms=190){
-  cancelHideTip();
-  tipHideTimer=setTimeout(()=>{
-    tipHideTimer=null;
-    tipModel=null;
-    const tip=$('triTip');
-    if(tip){ tip.classList.remove('show'); }
-    highlightModel(pinnedModel);
-  }, ms);
+  hoverModel=null;
+  renderOvInspector();
 }
 function bindOvTipEvents(){
-  const tip=$('triTip'), card=$('ovCard');
-  if(tip){
-    tip.addEventListener('mouseenter',()=>{ cancelHideTip(); if(tipModel) highlightModel(tipModel); });
-    tip.addEventListener('mouseleave',()=>{ scheduleHideTip(150); });
-  }
+  const card=$('ovCard');
   if(card){
     card.addEventListener('click',ev=>{
-      if(ev.target.closest('.tri-node, .ax-dot, #triTip, .pin-bar')) return;
+      if(ev.target.closest('.tri-node, .ax-dot, .ax-lbl, #ovInspector, #ovHint, a, button')) return;
       if(pinnedModel){
         pinnedModel=null;
+        hoverModel=null;
         highlightModel(null);
-        hideOvTipNow();
       }
     });
   }
@@ -880,7 +879,9 @@ function buildOvTipHtml(m, src){
   const isCot=(space==='cot');
   const q=D[space].ternary[m];
   const isPin=(pinnedModel===m);
-  const head=`<div class="tri-tip-head"><div class="tri-tip-title"><b>${label(m)}</b>${isPin?'<span class="pin-badge">已固定</span>':''}</div><a class="tip-go" href="#model/${m}">详情 →</a></div>`;
+  const badge=isPin?'<span class="pin-badge">已固定</span>':'<span class="pin-badge prev">预览中</span>';
+  const unpin=isPin?'<button type="button" class="insp-unpin" id="inspUnpin" title="取消固定" aria-label="取消固定">✕</button>':'';
+  const head=`<div class="tri-tip-head"><div class="tri-tip-title"><span class="tri-tip-dot" style="background:${colors[m]}"></span><b>${label(m)}</b>${badge}</div><div class="tri-tip-acts"><a class="tip-go" href="#model/${m}">详情 →</a>${unpin}</div></div>`;
   if(!q){
     return `${head}<div class="tri-tip-body">${D.meta[m]?.bench||''}</div>`;
   }
@@ -897,42 +898,49 @@ function buildOvTipHtml(m, src){
   const neuTxt=neuMlp?` · 神经最像：<b>${names[neuMlp[0]]}</b> (${fmt(neuMlp[1],2)})`:'';
   const xyzLine=isCot&&C.axes_3d[m]?`<br><span style="color:#5c737b">三轴：${xyz(m)}</span>`:'';
   const bt=benchTier(m);
-  const footTxt=src==='map'?'点击模型加入 / 取消两两对比':(isPin?'再次点击或点空白取消固定':'点击模型可固定联动高亮');
+  const footTxt=isPin?'已固定高亮 · 再点模型或空白处取消':'点击图上模型可固定高亮并锁定此卡';
   const foot=`<div class="tri-tip-foot"><span>${footTxt}</span><span>${bt.short} · ${isCot?'CoT':'Body'}</span></div>`;
   return `${head}<div class="tri-tip-body">${vTag}${scoreLine}${opWarn}离最近锚点绝对 BD：<b>${fmt(ood,3)}</b>${orthTxt}${nn}${neuTxt}${xyzLine}${foot}</div>`;
 }
-function showOvTip(m, ev, src){
-  const tip=$('triTip'), card=$('ovCard');
-  if(!tip || !card) return;
-  cancelHideTip();
-  tipModel=m;
-  tip.innerHTML=buildOvTipHtml(m, src);
-  tip.classList.add('show');
-  const cr=card.getBoundingClientRect();
-  const tw=Math.max(252, tip.offsetWidth||276), th=Math.max(110, tip.offsetHeight||148);
-  let px, py;
-  if(ev && Number.isFinite(ev.clientX) && Number.isFinite(ev.clientY)){
-    px=ev.clientX-cr.left;
-    py=ev.clientY-cr.top;
-  }else if(ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect){
-    const tr=ev.currentTarget.getBoundingClientRect();
-    px=tr.left+tr.width/2-cr.left;
-    py=tr.top+tr.height/2-cr.top;
+function renderOvInspector(){
+  const insp=$('ovInspector'), body=$('ovAsideBody');
+  if(!insp) return;
+  const m=hoverModel||pinnedModel;
+  const src=hoverModel?hoverSrc:(ovMode==='body'?'tri':pinnedSrc);
+  if(m && D.meta[m]){
+    const isPin=(pinnedModel===m);
+    insp.innerHTML=buildOvTipHtml(m, src);
+    insp.classList.add('show');
+    insp.classList.toggle('pinned', isPin);
+    if(body) body.style.display='none';
+    const ub=$('inspUnpin');
+    if(ub) ub.addEventListener('click',ev=>{ ev.stopPropagation(); pinnedModel=null; hoverModel=null; highlightModel(null); });
   }else{
-    px=cr.width/2; py=120;
+    insp.classList.remove('show','pinned');
+    insp.innerHTML='';
+    if(body) body.style.display='flex';
   }
-  let left=px+14;
-  if(left+tw>cr.width-10) left=Math.max(10, px-tw-14);
-  let top=py-18;
-  if(top+th>cr.height-10) top=Math.max(10, cr.height-th-10);
-  if(top<10) top=10;
-  tip.style.left=left.toFixed(0)+'px';
-  tip.style.top=top.toFixed(0)+'px';
 }
-function togglePinModel(m, ev, src){
-  pinnedModel=(pinnedModel===m?null:m);
-  highlightModel(pinnedModel||m);
-  showOvTip(m, ev, src);
+function previewModel(m, src){
+  hoverModel=m;
+  hoverSrc=src;
+  highlightModel(m);
+}
+function clearPreviewModel(){
+  hoverModel=null;
+  highlightModel(pinnedModel);
+}
+function togglePinModel(m, src){
+  if(pinnedModel===m){
+    pinnedModel=null;
+    hoverModel=null;
+    highlightModel(null);
+  }else{
+    pinnedModel=m;
+    pinnedSrc=src;
+    hoverModel=null;
+    highlightModel(m);
+  }
 }
 
 function calcFusionDist(a, b){
@@ -1224,14 +1232,14 @@ function renderHeroStage(mode){
     }
     const lx=x+ox, ly=y+oy;
     placedPills.push({x:lx,y:ly,w:pillW,h:22});
-    const leader=Math.hypot(ox,oy)>22?`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${isOod?'#f5b89e':'#cdd7d9'}" stroke-width="1" ${isOod?'stroke-dasharray="3 2"':''}/>`:'';
+    const leader=Math.hypot(ox,oy)>22?`<line pointer-events="none" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${isOod?'#f5b89e':'#cdd7d9'}" stroke-width="1" ${isOod?'stroke-dasharray="3 2"':''}/>`:'';
     const haloCol=isOod?'#ea4702':colors[m];
     const markerSvg=isOod
       ? `<polygon points="${x.toFixed(1)},${(y-8).toFixed(1)} ${(x+8).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y+8).toFixed(1)} ${(x-8).toFixed(1)},${y.toFixed(1)}" fill="#ffffff" stroke="#ea4702" stroke-width="2.2"/>`
       : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rDot}" fill="${colors[m]}" stroke="#ffffff" stroke-width="2"/>`;
     nodes+=`<g class="tri-node" data-hl="${m}" data-m="${m}">
       ${leader}
-      ${rHalo?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rHalo.toFixed(1)}" fill="${haloCol}" fill-opacity="${isOod?'.09':'.10'}" stroke="${haloCol}" stroke-opacity="${isOod?'.60':'.30'}" stroke-width="${isOod?'1.3':'1'}" stroke-dasharray="3 2"/>`:''}
+      ${rHalo?`<circle pointer-events="none" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rHalo.toFixed(1)}" fill="${haloCol}" fill-opacity="${isOod?'.09':'.10'}" stroke="${haloCol}" stroke-opacity="${isOod?'.60':'.30'}" stroke-width="${isOod?'1.3':'1'}" stroke-dasharray="3 2"/>`:''}
       ${markerSvg}
       <rect class="tri-pill" x="${(lx-pillW/2).toFixed(1)}" y="${(ly-10.5).toFixed(1)}" width="${pillW.toFixed(1)}" height="21" rx="10.5" fill="${isOod?'#fff2f0':'#ffffff'}" stroke="${isOod?'#ea4702':colors[m]}" stroke-width="${isOod?'1.35':'1.2'}" ${isOod?'stroke-dasharray="4 2"':''}/>
       <text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="${isOod?'#c81e1e':'#07171a'}">${short}</text>
@@ -1260,17 +1268,11 @@ function renderHeroStage(mode){
 
   stage.querySelectorAll('.tri-node').forEach(el=>{
     const m=el.dataset.m;
-    el.addEventListener('mouseenter',ev=>{
-      highlightModel(m);
-      showOvTip(m, ev, 'tri');
-    });
-    el.addEventListener('mouseleave',()=>{
-      highlightModel(pinnedModel);
-      scheduleHideTip(190);
-    });
+    el.addEventListener('mouseenter',()=>previewModel(m, 'tri'));
+    el.addEventListener('mouseleave',clearPreviewModel);
     el.addEventListener('click',ev=>{
       ev.stopPropagation();
-      togglePinModel(m, ev, 'tri');
+      togglePinModel(m, 'tri');
     });
   });
   highlightModel(pinnedModel);
@@ -1322,7 +1324,7 @@ function renderRulerTrack(items){
   const tierWireY=[17, 35, 62, 80];
   const wires=laid.map(it=>`<line class="ax-stem" data-hl="${it.m}" x1="${(it.p*10).toFixed(1)}" y1="49" x2="${(it.lx*10).toFixed(1)}" y2="${tierWireY[it.tier]}"/>`).join('');
   const els=laid.map(it=>`<button type="button" class="ax-dot ${it.isOod?'ood-dia':''}" data-hl="${it.m}" data-m="${it.m}" style="left:${it.p.toFixed(1)}%;background:${colors[it.m]}" aria-label="${label(it.m)}"></button>
-    <span class="ax-lbl" data-hl="${it.m}" style="left:${it.lx.toFixed(1)}%;top:${tierTop[it.tier]}px;color:${it.isOod?'#c81e1e':colors[it.m]}">${it.lbl}</span>`).join('');
+    <span class="ax-lbl" data-hl="${it.m}" data-m="${it.m}" style="left:${it.lx.toFixed(1)}%;top:${tierTop[it.tier]}px;color:${it.isOod?'#c81e1e':colors[it.m]}">${it.lbl}</span>`).join('');
   return `<svg class="ax-wires" viewBox="0 0 1000 98" preserveAspectRatio="none" aria-hidden="true">${wires}</svg>${els}`;
 }
 
@@ -1376,19 +1378,13 @@ function renderParallelAxes(mode){
     </div>`;
   }).join('') + oodRow;
 
-  $('axStack').querySelectorAll('.ax-dot').forEach(el=>{
+  $('axStack').querySelectorAll('.ax-dot, .ax-lbl').forEach(el=>{
     const m=el.dataset.m;
-    el.addEventListener('mouseenter',ev=>{
-      highlightModel(m);
-      showOvTip(m, ev, 'ax');
-    });
-    el.addEventListener('mouseleave',()=>{
-      highlightModel(pinnedModel);
-      scheduleHideTip(190);
-    });
+    el.addEventListener('mouseenter',()=>previewModel(m, 'ax'));
+    el.addEventListener('mouseleave',clearPreviewModel);
     el.addEventListener('click',ev=>{
       ev.stopPropagation();
-      togglePinModel(m, ev, 'ax');
+      togglePinModel(m, 'ax');
     });
   });
   highlightModel(pinnedModel);
@@ -1397,15 +1393,30 @@ function renderParallelAxes(mode){
 function updatePinHint(){
   const box=$('ovHint');
   if(!box) return;
-  const cur=pinnedModel||'';
-  if(box.dataset.pin===cur) return;
-  box.dataset.pin=cur;
-  if(pinnedModel){
-    box.innerHTML=`<span class="pin-bar">已固定高亮：${names[pinnedModel]} <button type="button" id="unpinBtn" title="取消固定">✕</button></span><small>点击空白或再次点击模型取消</small>`;
+  const active=hoverModel||pinnedModel;
+  const isPin=!!pinnedModel && active===pinnedModel;
+  const key=(active||'')+'|'+(isPin?'1':'0')+'|'+ovMode;
+  if(box.dataset.pin===key) return;
+  box.dataset.pin=key;
+  if(active && D.meta[active]){
+    const q=C.ternary[active]||B.ternary[active];
+    const isCot=!!C.ternary[active];
+    let stat='';
+    if(q){
+      const ag=q.aff_gpt??Math.round(q.p_gpt*100), ao=q.aff_opus??Math.round(q.p_opus*100), agm=q.aff_gemini??Math.round(q.p_gemini*100);
+      const ood=q.ood_min_bd??q.min_anchor_bd;
+      stat=`<span><span style="color:#04777e">GPT <b>${fmt(ag,1)}%</b></span> · <span style="color:#ea4702">Opus <b>${fmt(ao,1)}%</b></span> · <span style="color:#2e66fb">Gemini <b>${fmt(agm,1)}%</b></span>${Number.isFinite(ood)?` · BD <b>${fmt(ood,2)}</b>`:''}${isCot&&q.nearest_open?` · 近邻 <b>${names[q.nearest_open]}</b>`:''}</span>`;
+    }
+    const pill=isPin
+      ? `<span class="pin-bar"><span class="tri-tip-dot" style="background:${colors[active]};border:1px solid rgba(255,255,255,.5)"></span>已固定：${label(active)} <button type="button" id="unpinBtn" title="取消固定" aria-label="取消固定">✕</button></span>`
+      : `<span class="pin-bar prev"><span class="tri-tip-dot" style="background:${colors[active]}"></span>预览：${label(active)}</span>`;
+    box.className='ruler-bar active'+(isPin?' pinned':'');
+    box.innerHTML=`<div class="ruler-bar-meta">${pill}${stat}</div><a class="tip-go" href="#model/${active}">详情 →</a>`;
     const ub=$('unpinBtn');
-    if(ub) ub.addEventListener('click',ev=>{ ev.stopPropagation(); pinnedModel=null; highlightModel(null); hideOvTipNow(); });
+    if(ub) ub.addEventListener('click',ev=>{ ev.stopPropagation(); pinnedModel=null; hoverModel=null; highlightModel(null); });
   }else{
-    box.innerHTML=`<small>悬停查看详情 · 点击固定高亮（再次点击或点空白取消）· 空心菱形 = 独立派</small>`;
+    box.className='ruler-bar';
+    box.innerHTML=`<small>悬停任意点位或标签实时预览 · 点击固定高亮联动全部标尺（再点模型或空白处取消）· 空心菱形 = 独立派（OOD）</small>`;
   }
 }
 
@@ -1418,6 +1429,7 @@ function highlightModel(m){
     else if(hm===active){ el.classList.remove('dim'); el.classList.add('hi'); }
     else { el.classList.add('dim'); el.classList.remove('hi'); }
   });
+  renderOvInspector();
   updatePinHint();
 }
 
