@@ -201,6 +201,8 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:var(--fog-25);pa
 .pin-bar.prev{background:#ffffff;color:var(--ink);border:1px solid var(--fog-200)}
 .pin-bar button{padding:0 4px;border:none;background:transparent;color:var(--teal-200);font-size:11.5px;font-weight:700;line-height:1}
 .pin-bar button:hover{color:#ffffff}
+.pin-bar.prev button{color:var(--fog-500)}
+.pin-bar.prev button:hover{color:var(--ink)}
 
 /* Collision-Free Multi-Tier Parallel Rulers */
 .ax-stack{display:flex;flex-direction:column;gap:18px;margin-top:16px}
@@ -789,16 +791,16 @@ function applyModelSelection(currentView){
 }
 
 // OVERVIEW — Compact Visual Tri-Anchor Map + Direct Pairwise Model Comparison + Decoupled Affinities / 3-Axis Spectrum
-let ovMode='cot', pairSel=['ds1214','gpt61_sol'], rulerMode='aff', pinnedModel=null, hoverModel=null, pinnedSrc='tri', hoverSrc='tri', tipHideTimer=null;
+let ovMode='cot', pairSel=['ds1214','gpt61_sol'], rulerMode='aff', pinnedModel=null, hoverModel=null, lastHoverModel=null, pinnedSrc='tri', hoverSrc='tri', lastHoverSrc='tri', tipHideTimer=null;
 const OV_COPY={
-  cot:{cat:'01 · 三极风格坐标系',col:'#00a5a6',title:'三极独立计分把「像谁」与「和三家都不像」彻底解耦。',desc:'每个模型分别计算对 GPT、Opus、Gemini 三大锚点的 0–100% 独立相似度，并叠合专属口癖门控；超出通用英语底噪的部分才产生向顶点的拉力，三项均低的独立派自动落入中央虚线区。',note:'<b>交互提示：</b>悬停任意模型即可在此处实时预览详情（不遮挡图谱）；点击模型固定高亮并锁定详情卡，再次点击或点空白取消。'},
+  cot:{cat:'01 · 三极风格坐标系',col:'#00a5a6',title:'三极独立计分把「像谁」与「和三家都不像」彻底解耦。',desc:'每个模型分别计算对 GPT、Opus、Gemini 三大锚点的 0–100% 独立相似度，并叠合专属口癖门控；超出通用英语底噪的部分才产生向顶点的拉力，三项均低的独立派自动落入中央虚线区。',note:'<b>交互提示：</b>悬停任意模型，此处常驻展示最近预览（移走鼠标时图上高亮立即复原无残影，且可直接过来点「详情 →」）；点击模型则锁定联动高亮，点空白或 ✕ 取消。'},
   map:{cat:'01 · 两两模型直接对比',col:'#04777e',title:'在 6 项核心算法与 8 维风格 DNA 上横向直比任意两款模型。',desc:'',note:''},
   indep:{cat:'01 · 三家独立相似度条形图',col:'#2e66fb',title:'不强行归一为 100%，真实暴露强单极、双极混合与低贴合独立派。',desc:'绿点线（65%）标志单极强贴合，红虚线（45%）标志低贴合红线；像 Hunyuan 4 同时跨过双极门槛，而 DS-R1、Amazon Ergo 与 Muse Glimmer 在三极均偏低。',note:'<b>防误伤门控：</b>仅具备完整散文语法但缺失 Opus 专属口癖的模型会被乘积门控自动压低，避免误吸。'},
   body:{cat:'01 · 最终回复 (Body) 风格空间',col:'#ea4702',title:'对比「内心怎么想（CoT）」与「对外怎么说（Body）」的风格一致性。',desc:'仅基于正常收尾的最终交付正文计算 150 维中性功能词距离；部分模型内部思考偏内省或独立，对外回复却呈极简工程风（如 Amazon Ergo 正文中位仅 63 词）。',note:'<b>样本覆盖：</b>当前视图涵盖 '+D.body_models.length+' 组含最终回复正文的模型运行档（含无原生 CoT 的闭源模型）。'},
   '3d':{cat:'01 · 语言风格三维光谱 (X / Y / Z)',col:'#732db9',title:'在句法压缩、第一人称内省与结构张力三轴上观察真实几何分布。',desc:'拖动旋转可清晰看到 GPT 电报体（高 X）、Opus 内省派（高 Y）与 Gemini 结构派（高 Z）在三维空间中的正交分离。',note:'<b>纯化 Z 轴：</b>已刻意剥离跨家族通用的 Wait 反思词，仅保留列表、粗体、感叹号与全大写等纯结构表达信号。'}
 };
 function overview(){
-  pinnedModel=null; hoverModel=null; cancelHideTip();
+  pinnedModel=null; hoverModel=null; lastHoverModel=null; cancelHideTip();
   const epMark=`<svg width="16" height="14" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 8.2L15.5 2L17.4 5.1L3.9 11.3Z" fill="#859498"/><path d="M2 15.2L22.5 5.8L24.4 8.9L3.9 18.3Z" fill="#5d6a6d"/><path d="M7.5 19.6L24.2 11.9L26 15L9.3 22.7Z" fill="#3b4547"/></svg>`;
   page.innerHTML=`
   <section class="ep-hero">
@@ -841,7 +843,7 @@ function overview(){
           ${controls('rulerMode',{aff:'三家分离相似度 (不归一)',axes:'语言风格三轴 (X/Y/Z)'})}
         </div>
       </div>
-      <div id="ovHint" class="ruler-bar"><small>悬停任意点位或标签实时预览 · 点击固定高亮联动全部标尺（再点模型或空白处取消）· 空心菱形 = 独立派（OOD）</small></div>
+      <div id="ovHint" class="ruler-bar"><small>悬停任意点位或标签实时预览（常驻可点详情，离开后标尺立刻复原）· 点击固定高亮联动全部标尺 · 空心菱形 = 独立派（OOD）</small></div>
       <div class="ax-stack" id="axStack"></div>
       <div class="fig-foot"><span class="fig-foot-brand">${epMark}THINKCOMPASS · MULTI-TIER PARALLEL RULERS</span><span>四层区间防碰撞排布 · 悬停或点击任意点位或标签可跨标尺同步高亮</span></div>
     </div>
@@ -855,21 +857,25 @@ function overview(){
 function cancelHideTip(){
   if(tipHideTimer){ clearTimeout(tipHideTimer); tipHideTimer=null; }
 }
+function clearAllSelection(){
+  pinnedModel=null;
+  hoverModel=null;
+  lastHoverModel=null;
+  highlightModel(null);
+}
 function hideOvTipNow(){
   cancelHideTip();
   hoverModel=null;
+  lastHoverModel=null;
   renderOvInspector();
+  updatePinHint();
 }
 function bindOvTipEvents(){
   const card=$('ovCard');
   if(card){
     card.addEventListener('click',ev=>{
       if(ev.target.closest('.tri-node, .ax-dot, .ax-lbl, #ovInspector, #ovHint, a, button')) return;
-      if(pinnedModel){
-        pinnedModel=null;
-        hoverModel=null;
-        highlightModel(null);
-      }
+      if(pinnedModel || lastHoverModel) clearAllSelection();
     });
   }
 }
@@ -879,8 +885,9 @@ function buildOvTipHtml(m, src){
   const isCot=(space==='cot');
   const q=D[space].ternary[m];
   const isPin=(pinnedModel===m);
-  const badge=isPin?'<span class="pin-badge">已固定</span>':'<span class="pin-badge prev">预览中</span>';
-  const unpin=isPin?'<button type="button" class="insp-unpin" id="inspUnpin" title="取消固定" aria-label="取消固定">✕</button>':'';
+  const badge=isPin?'<span class="pin-badge">已固定</span>':'<span class="pin-badge prev">最近预览</span>';
+  const closeTitle=isPin?'取消固定':'关闭预览';
+  const unpin=`<button type="button" class="insp-unpin" id="inspUnpin" title="${closeTitle}" aria-label="${closeTitle}">✕</button>`;
   const head=`<div class="tri-tip-head"><div class="tri-tip-title"><span class="tri-tip-dot" style="background:${colors[m]}"></span><b>${label(m)}</b>${badge}</div><div class="tri-tip-acts"><a class="tip-go" href="#model/${m}">详情 →</a>${unpin}</div></div>`;
   if(!q){
     return `${head}<div class="tri-tip-body">${D.meta[m]?.bench||''}</div>`;
@@ -898,15 +905,15 @@ function buildOvTipHtml(m, src){
   const neuTxt=neuMlp?` · 神经最像：<b>${names[neuMlp[0]]}</b> (${fmt(neuMlp[1],2)})`:'';
   const xyzLine=isCot&&C.axes_3d[m]?`<br><span style="color:#5c737b">三轴：${xyz(m)}</span>`:'';
   const bt=benchTier(m);
-  const footTxt=isPin?'已固定高亮 · 再点模型或空白处取消':'点击图上模型可固定高亮并锁定此卡';
+  const footTxt=isPin?'已固定图谱高亮 · 再点模型或 ✕ 取消':'点击模型锁定图谱高亮 · 可直接点右上「详情 →」';
   const foot=`<div class="tri-tip-foot"><span>${footTxt}</span><span>${bt.short} · ${isCot?'CoT':'Body'}</span></div>`;
   return `${head}<div class="tri-tip-body">${vTag}${scoreLine}${opWarn}离最近锚点绝对 BD：<b>${fmt(ood,3)}</b>${orthTxt}${nn}${neuTxt}${xyzLine}${foot}</div>`;
 }
 function renderOvInspector(){
   const insp=$('ovInspector'), body=$('ovAsideBody');
   if(!insp) return;
-  const m=hoverModel||pinnedModel;
-  const src=hoverModel?hoverSrc:(ovMode==='body'?'tri':pinnedSrc);
+  const m=hoverModel||pinnedModel||lastHoverModel;
+  const src=hoverModel?hoverSrc:(pinnedModel?(ovMode==='body'?'tri':pinnedSrc):lastHoverSrc);
   if(m && D.meta[m]){
     const isPin=(pinnedModel===m);
     insp.innerHTML=buildOvTipHtml(m, src);
@@ -914,7 +921,7 @@ function renderOvInspector(){
     insp.classList.toggle('pinned', isPin);
     if(body) body.style.display='none';
     const ub=$('inspUnpin');
-    if(ub) ub.addEventListener('click',ev=>{ ev.stopPropagation(); pinnedModel=null; hoverModel=null; highlightModel(null); });
+    if(ub) ub.addEventListener('click',ev=>{ ev.stopPropagation(); clearAllSelection(); });
   }else{
     insp.classList.remove('show','pinned');
     insp.innerHTML='';
@@ -924,6 +931,10 @@ function renderOvInspector(){
 function previewModel(m, src){
   hoverModel=m;
   hoverSrc=src;
+  if(!pinnedModel){
+    lastHoverModel=m;
+    lastHoverSrc=src;
+  }
   highlightModel(m);
 }
 function clearPreviewModel(){
@@ -932,13 +943,12 @@ function clearPreviewModel(){
 }
 function togglePinModel(m, src){
   if(pinnedModel===m){
-    pinnedModel=null;
-    hoverModel=null;
-    highlightModel(null);
+    clearAllSelection();
   }else{
     pinnedModel=m;
     pinnedSrc=src;
     hoverModel=null;
+    lastHoverModel=null;
     highlightModel(m);
   }
 }
@@ -1393,7 +1403,7 @@ function renderParallelAxes(mode){
 function updatePinHint(){
   const box=$('ovHint');
   if(!box) return;
-  const active=hoverModel||pinnedModel;
+  const active=hoverModel||pinnedModel||lastHoverModel;
   const isPin=!!pinnedModel && active===pinnedModel;
   const key=(active||'')+'|'+(isPin?'1':'0')+'|'+ovMode;
   if(box.dataset.pin===key) return;
@@ -1409,14 +1419,14 @@ function updatePinHint(){
     }
     const pill=isPin
       ? `<span class="pin-bar"><span class="tri-tip-dot" style="background:${colors[active]};border:1px solid rgba(255,255,255,.5)"></span>已固定：${label(active)} <button type="button" id="unpinBtn" title="取消固定" aria-label="取消固定">✕</button></span>`
-      : `<span class="pin-bar prev"><span class="tri-tip-dot" style="background:${colors[active]}"></span>预览：${label(active)}</span>`;
+      : `<span class="pin-bar prev"><span class="tri-tip-dot" style="background:${colors[active]}"></span>最近预览：${label(active)} <button type="button" id="unpinBtn" title="关闭预览" aria-label="关闭预览" style="color:var(--fog-500)">✕</button></span>`;
     box.className='ruler-bar active'+(isPin?' pinned':'');
     box.innerHTML=`<div class="ruler-bar-meta">${pill}${stat}</div><a class="tip-go" href="#model/${active}">详情 →</a>`;
     const ub=$('unpinBtn');
-    if(ub) ub.addEventListener('click',ev=>{ ev.stopPropagation(); pinnedModel=null; hoverModel=null; highlightModel(null); });
+    if(ub) ub.addEventListener('click',ev=>{ ev.stopPropagation(); clearAllSelection(); });
   }else{
     box.className='ruler-bar';
-    box.innerHTML=`<small>悬停任意点位或标签实时预览 · 点击固定高亮联动全部标尺（再点模型或空白处取消）· 空心菱形 = 独立派（OOD）</small>`;
+    box.innerHTML=`<small>悬停任意点位或标签实时预览（常驻可点详情，离开后标尺立刻复原）· 点击固定高亮联动全部标尺 · 空心菱形 = 独立派（OOD）</small>`;
   }
 }
 
