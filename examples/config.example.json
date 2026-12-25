@@ -1,0 +1,49 @@
+{
+  "anchors": [
+    "anchor_telegraphic",
+    "anchor_introspective",
+    "anchor_structured"
+  ],
+  "enable_neural": true,
+  "enable_bge": false,
+  "exclude_summaries": true,
+  "seed": 42,
+  "models": [
+    {
+      "id": "anchor_telegraphic",
+      "label": "Reference A (Telegraphic)",
+      "family": "family_a",
+      "benchmark": "swe-bench-lite",
+      "path": "data/ref_a.jsonl",
+      "color": "#0284c7",
+      "archetype": "telegraphic"
+    },
+    {
+      "id": "anchor_introspective",
+      "label": "Reference B (Introspective)",
+      "family": "family_b",
+      "benchmark": "swe-bench-lite",
+      "path": "data/ref_b.jsonl",
+      "color": "#c2410c",
+      "archetype": "introspective"
+    },
+    {
+      "id": "anchor_structured",
+      "label": "Reference C (Structured)",
+      "family": "family_c",
+      "benchmark": "swe-bench-lite",
+      "path": "data/ref_c.jsonl",
+      "color": "#4f46e5",
+      "archetype": "structured"
+    },
+    {
+      "id": "candidate_model",
+      "label": "Candidate Model",
+      "family": "family_candidate",
+      "benchmark": "swe-bench-lite",
+      "path": "data/candidate.jsonl",
+      "color": "#0f766e",
+      "archetype": "none"
+    }
+  ]
+}

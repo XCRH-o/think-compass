@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+*.npz
+!src/think_compass/anchors/*.npz
+*.jsonl
+*.jsonl.gz
+demo_out/
+neural_cache/
+output/

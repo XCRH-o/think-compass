@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "think-compass"
+version = "0.1.0"
+description = "Topic-free Chain-of-Thought (CoT) stylometry, raw-vs-summary auditing, open-set neural style fingerprinting, and coding-agent behavioral diagnostics for LLMs."
+readme = "README.md"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+keywords = [
+    "llm",
+    "chain-of-thought",
+    "stylometry",
+    "reasoning",
+    "evaluation",
+    "coding-agent",
+    "burrows-delta",
+    "ood-detection",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+neural = [
+    "onnxruntime>=1.16",
+    "tokenizers>=0.19",
+    "huggingface-hub>=0.23",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/XCRH-o/think-compass"
+Documentation = "https://github.com/XCRH-o/think-compass#readme"
+Repository = "https://github.com/XCRH-o/think-compass"
+Issues = "https://github.com/XCRH-o/think-compass/issues"
+
+[project.scripts]
+think-compass = "think_compass.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+think_compass = ["anchors/*.json", "anchors/*.npz"]
