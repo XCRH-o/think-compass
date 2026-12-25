@@ -2,7 +2,7 @@
 name: think-compass
 description: >
   One-click LLM Chain-of-Thought (CoT) stylometry, RAW-vs-Summary authenticity auditing,
-  Big-Three / 18-model reference similarity scoring, and coding-agent behavioral diagnostics.
+  Big-Three / 23-model reference similarity scoring, and coding-agent behavioral diagnostics.
   Use whenever the user asks to analyze or compare LLM thinking/CoT styles, check whether a
   new model or checkpoint resembles GPT / Claude Opus / Gemini / DeepSeek / Kimi / Qwen / GLM /
   MiniMax, audit whether `reasoning_content` is true raw CoT or an API summary, run a pairwise
@@ -25,9 +25,9 @@ or bootstraps a local `.venv` on first run. In read-only skill directories, set
 | Path | Purpose |
 | :--- | :--- |
 | `scripts/run.sh` | One-click launcher (`setup`, `score`, `audit`, `compare`, `analyze`, `demo`, `serve`) |
-| `src/think_compass/anchors/reference_pack.json` | Zero-raw-text statistical fingerprints of 18 reference models (Big-Three anchors + 15 peer models) |
+| `src/think_compass/anchors/reference_pack.json` | Zero-raw-text statistical fingerprints of 23 reference models (Big-Three anchors + 20 peer models) |
 | `src/think_compass/anchors/reference_pack_projector.npz` | Frozen content-free SVD-48 & `W`-masked Neural MLP-64 style projector (zero-pickle Unicode arrays) |
-| `docs/index.html` | Pure-static offline showcase dashboard (25 models, aggregate stats & generic function/reasoning-word distributions; raw trajectory excerpts stripped) |
+| `docs/index.html` | Pure-static offline showcase dashboard (30 models, aggregate stats & generic function/reasoning-word distributions; raw trajectory excerpts stripped) |
 
 ---
 
@@ -35,7 +35,7 @@ or bootstraps a local `.venv` on first run. In read-only skill directories, set
 
 Resolve `SKILL_DIR` to the directory containing this `SKILL.md`, then run:
 
-### 1. Score a New Model Against All 18 Reference Models (Most Common)
+### 1. Score a New Model Against All 23 Reference Models (Most Common)
 Use when the user provides a single `.jsonl`, `.jsonl.gz`, or `.json` file (supports native turns, OpenAI/Anthropic/SWE-agent `messages`, `<think>` tags, or single-turn QA):
 ```bash
 bash "$SKILL_DIR/scripts/run.sh" score /path/to/model.jsonl --label "My-Model" --out ./think_compass_out

@@ -68,7 +68,7 @@ think-compass demo --out demo_out
 ### 常用 CLI 命令
 
 ```bash
-# 1. 用内置 18 模型「零原文统计指纹包」直接给你自己的模型打分（支持 pip 安装后任意目录零参数调用）
+# 1. 用内置 23 模型「零原文统计指纹包」直接给你自己的模型打分（支持 pip 安装后任意目录零参数调用）
 think-compass score my_model.jsonl --label "我的模型" --out my_score
 
 # 2. 审计轨迹文件是否为原生 RAW CoT（若疑似摘要返回非零退出码）
@@ -142,7 +142,7 @@ pytest -q
 python3 scripts/check_sanitization.py
 ```
 
-## 内置 18 模型「零原文参考指纹包」（`src/think_compass/anchors/`）
+## 内置 23 模型「零原文参考指纹包」（`src/think_compass/anchors/`）
 
 为了让社区任何人**无需拿到任何原始轨迹**就能测自己模型与御三家及主流模型的相似度，Python 包内直接随 wheel 附带了一套纯数字统计指纹包（任意目录直接运行 `think-compass score my_model.jsonl` 即可）：
 - `src/think_compass/anchors/reference_pack.json`：仅含纯数值特征（150 维中性英语虚词频率、25 维思考口癖、20 项标量指标、纯虚词+标点 `NoX` 三元组、7×7 认知转移矩阵及 QR 正交 OOD 基底），**不含一句原文或题目内容**；

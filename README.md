@@ -64,7 +64,7 @@ This synthesizes a 6-model benchmark covering 3 style archetypes, 1 close deriva
 ### CLI Usage
 
 ```bash
-# 1. Score ANY of your own models against the bundled 18-model Reference Fingerprint Pack (zero raw trajectories included!)
+# 1. Score ANY of your own models against the bundled 23-model Reference Fingerprint Pack (zero raw trajectories included!)
 think-compass score my_model.jsonl --label "My-Model" --out my_score
 
 # 2. Audit whether a trajectory JSONL contains true RAW CoT or rewritten API summaries
@@ -143,7 +143,7 @@ python3 scripts/check_sanitization.py
 
 ## Bundled Reference Fingerprint Pack (`src/think_compass/anchors/`)
 
-To let anyone score their own model against the Big-Three anchors and 15 peer models **without distributing any raw trajectories or task prompts**, this package bundles a compact, zero-raw-text statistical fingerprint pack (automatically packaged in wheels so `think-compass score my_model.jsonl` works from any directory):
+To let anyone score their own model against the Big-Three anchors and 20 peer models **without distributing any raw trajectories or task prompts**, this package bundles a compact, zero-raw-text statistical fingerprint pack (automatically packaged in wheels so `think-compass score my_model.jsonl` works from any directory):
 - `src/think_compass/anchors/reference_pack.json` — pure numeric style profiles (150 neutral function-word frequencies, 25 discourse markers, 20 scalar metrics, content-free function-word+punctuation `NoX` trigrams, 7×7 cognitive transition matrices, and QR anchor-plane basis for OOD detection).
 - `src/think_compass/anchors/reference_pack_projector.npz` — frozen content-free SVD-48 and `W`-masked Neural MLP-64 weights + reference centroids (saved as zero-pickle Unicode arrays for cross-version NumPy portability; vocabulary contains **zero open-class content words**), enabling instant zero-retrain neural style similarity in ~1 second via `think-compass score`.
 

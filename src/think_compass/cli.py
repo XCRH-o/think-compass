@@ -225,7 +225,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_sc = sub.add_parser("score", help="Score a single model JSONL against a zero-text Reference Fingerprint Pack.")
     p_sc.add_argument("input", help="Path to your model's .jsonl / .jsonl.gz / .json trajectory file")
-    p_sc.add_argument("--pack", default="", help="Optional path to custom reference_pack.json (defaults to bundled 18-model pack)")
+    p_sc.add_argument("--pack", default="", help="Optional path to custom reference_pack.json (defaults to bundled 23-model pack)")
     p_sc.add_argument("--label", default="", help="Display label for your model")
     p_sc.add_argument("--max-records", type=int, default=None)
     p_sc.add_argument("--top", type=int, default=10, help="Number of closest reference models to print")
