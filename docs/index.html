@@ -167,30 +167,36 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .msw-chip.on{background:var(--ink);border-color:var(--ink);color:#ffffff;font-weight:600}
 .msw-chip .dot{width:7px;height:7px;border-radius:50%;flex:none}
 .tri-svg{width:100%;height:auto;display:block;overflow:visible}
-.tri-node{cursor:pointer;transition:opacity .16s}
-.tri-node:hover .tri-pill,.tri-node.hi .tri-pill{stroke:var(--ink);stroke-width:1.8}
+.tri-node{cursor:pointer;transition:opacity .22s cubic-bezier(.22,1,.36,1)}
+.tri-pill{transition:stroke-width .18s ease,filter .2s ease}
+.tri-node:hover .tri-pill,.tri-node.hi .tri-pill{stroke:var(--ink);stroke-width:1.8;filter:drop-shadow(0 3px 8px rgba(7,23,26,.12))}
 .tri-node.pinned .tri-pill{stroke:var(--ink);stroke-width:2.2}
 
-/* Version 1 Always-Live Right Spotlight Panel */
+/* Version 1 Always-Live Right Spotlight Panel (Smooth Persistent-DOM Transitions) */
 .ov-insp{display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;font:400 13px/1.5 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .v1-spot-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:13px;border-bottom:1px solid #e6eded}
 .v1-spot-name{display:inline-flex;align-items:center;gap:8px;min-width:0;font:600 16px/1.25 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .v1-spot-name .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tri-tip-dot{width:9px;height:9px;border-radius:50%;flex:none}
-.v1-badge{padding:3px 9px;border-radius:999px;font:500 12px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;background:#eaf4f4;color:var(--ink);white-space:nowrap;flex:none}
+.tri-tip-dot{width:9px;height:9px;border-radius:50%;flex:none;transition:background-color .28s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.v1-badge{padding:3px 9px;border-radius:999px;font:500 12px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;background:#eaf4f4;color:var(--ink);white-space:nowrap;flex:none;transition:background-color .22s ease}
 .v1-bars{display:flex;flex-direction:column;gap:10px}
-.v1-bar-row{display:grid;grid-template-columns:56px 1fr 40px;align-items:center;gap:10px;font:400 12.5px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
-.v1-bar-row .num{text-align:right}
+.v1-bar-row{display:grid;grid-template-columns:56px 1fr 44px;align-items:center;gap:10px;font:400 12.5px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.v1-bar-row .num{text-align:right;font-variant-numeric:tabular-nums}
 .v1-track{height:7px;border-radius:999px;background:#e8efef;overflow:hidden}
-.v1-fill{height:100%;border-radius:999px;transition:width .2s ease}
+.v1-fill{height:100%;border-radius:999px;transition:width .44s cubic-bezier(.22,1,.36,1),background-color .25s ease;will-change:width}
 .v1-sep{height:1px;background:#e6eded;margin:16px 0}
 .v1-spot-foot{display:flex;flex-direction:column;gap:12px}
 .v1-quick{display:flex;flex-wrap:wrap;gap:6px}
-.v1-chip{padding:4px 10px;border-radius:999px;border:1px solid #d9e3e4;background:#ffffff;font:400 12px/1.35 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);transition:border-color .14s,background .14s,color .14s}
+.v1-chip{padding:4px 10px;border-radius:999px;border:1px solid #d9e3e4;background:#ffffff;font:400 12px/1.35 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);transition:border-color .16s ease,background-color .2s ease,color .2s ease,transform .14s cubic-bezier(.22,1,.36,1)}
 .v1-chip:hover{border-color:var(--ink)}
+.v1-chip:active{transform:scale(.96)}
 .v1-chip.on{background:var(--ink);border-color:var(--ink);color:#ffffff}
-.v1-cta{display:block;width:100%;padding:10px 14px;border-radius:9px;background:var(--ink);color:#ffffff;font:500 13px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;text-align:center;transition:background .14s}
+.v1-cta{display:block;width:100%;padding:10px 14px;border-radius:9px;background:var(--ink);color:#ffffff;font:500 13px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;text-align:center;transition:background-color .18s ease,transform .14s cubic-bezier(.22,1,.36,1)}
 .v1-cta:hover{background:var(--teal-700);color:#ffffff}
+.v1-cta:active{transform:scale(.98)}
+@keyframes v1Swap{from{opacity:.48;transform:translateY(2px)}to{opacity:1;transform:none}}
+.v1-swap{animation:v1Swap .22s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){.v1-fill,.tri-tip-dot,.tri-node,.tri-pill,.v1-chip,.v1-cta,.v1-swap{transition:none !important;animation:none !important}}
 .ruler-bar{display:none;min-height:36px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:7px 12px;border-radius:8px;background:#ffffff;border:1px solid var(--fog-200);font:400 13px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .ruler-bar.active{display:flex}
 .ruler-bar.pinned{border-color:var(--ink)}
@@ -973,15 +979,19 @@ function plainVerdict(q){
   if(q.ood_verdict==='hybrid') return `${poles[0][0]} + ${poles[1][0]}`;
   return L(`偏向 ${poles[0][0]}`,`Near ${poles[0][0]}`);
 }
-function buildOvTipHtml(m, src){
-  const useBody=(src==='tri' && ovMode==='body');
+function getOvSpotData(m, src){
+  const useBody=(ovMode==='body')||(src==='tri'&&ovMode==='body');
   const space=(useBody && B.ternary[m])?'body':(C.ternary[m]?'cot':'body');
   const isCot=(space==='cot');
   const q=D[space].ternary[m];
-  const isPin=(pinnedModel===m);
-  const closeTitle=isPin?L('取消固定','Unpin'):L('关闭','Close');
+  const pool=(ovMode==='body')?visBody():visCot();
+  const prefQuick=['kimi_k32_flash','ds1214','dsv32','glm53','qwen4_max','dsr1_tb','opus5_tb4','gpt62_sol_tb4'];
+  const quickIds=[];
+  for(const qid of prefQuick){ if(pool.includes(qid)&&quickIds.length<5) quickIds.push(qid); }
+  for(const qid of pool){ if(!quickIds.includes(qid)&&quickIds.length<5) quickIds.push(qid); }
+
   if(!q){
-    return `<div class="insp-top"><span class="insp-name"><span class="tri-tip-dot" style="background:${colors[m]}"></span><span>${label(m)}</span></span><span class="insp-acts"><a href="#model/${m}">${L('详情','More')}</a><button type="button" id="inspUnpin" aria-label="${closeTitle}">✕</button></span></div>`;
+    return {m, col:colors[m], name:names[m], tip:'', verd:'', sims:[], traits:[], quickIds};
   }
   const ag=Math.round(q.aff_gpt??q.p_gpt*100), ao=Math.round(q.aff_opus??q.p_opus*100), agm=Math.round(q.aff_gemini??q.p_gemini*100);
   const ood=q.ood_min_bd??q.min_anchor_bd;
@@ -1009,52 +1019,37 @@ function buildOvTipHtml(m, src){
   }
   tipParts.push(L(`数据来源：${bt.short}（${isCot?'思考过程':'最终回复'}）。`,`Source: ${bt.short} (${isCot?'thinking':'final reply'}).`));
 
-  const simBars=[
-    ['GPT',ag,'#00a5a6'],
-    ['Opus',ao,'#ea4702'],
-    ['Gemini',agm,'#2e66fb']
-  ].map(([nm,v,col])=>`<div class="v1-bar-row"><span>${nm}</span><div class="v1-track"><div class="v1-fill" style="width:${Math.max(2,Math.min(100,v))}%;background:${col}"></div></div><span class="num">${v}%</span></div>`).join('');
+  const sims=[
+    {lbl:'GPT', pct:ag, val:ag, dec:0, suf:'%', col:'#00a5a6'},
+    {lbl:'Opus', pct:ao, val:ao, dec:0, suf:'%', col:'#ea4702'},
+    {lbl:'Gemini', pct:agm, val:agm, dec:0, suf:'%', col:'#2e66fb'},
+  ];
 
-  let traitBars='';
-  if(C.axes_3d[m]){
+  let traits=[];
+  const showBodyTraits=(useBody && B.profiles?.[m]?.metrics) || (!C.axes_3d[m] && B.profiles?.[m]?.metrics);
+  if(!showBodyTraits && C.axes_3d[m]){
     const ax=C.axes_3d[m];
-    traitBars=[
-      [L('简略度','Concise'), Math.round(ax.x_compress)],
-      [L('自问度','Reflect'), Math.round(ax.y_introspect)],
-      [L('排版度','Format'), Math.round(ax.z_structure)]
-    ].map(([nm,v])=>`<div class="v1-bar-row"><span>${nm}</span><div class="v1-track"><div class="v1-fill" style="width:${Math.max(2,Math.min(100,v))}%;background:#3a5258"></div></div><span class="num">${v}</span></div>`).join('');
+    const vx=Math.round(ax.x_compress), vy=Math.round(ax.y_introspect), vz=Math.round(ax.z_structure);
+    traits=[
+      {lbl:L('简略度','Concise'), pct:vx, val:vx, dec:0, suf:''},
+      {lbl:L('自问度','Reflect'), pct:vy, val:vy, dec:0, suf:''},
+      {lbl:L('排版度','Format'), pct:vz, val:vz, dec:0, suf:''},
+    ];
   }else if(B.profiles?.[m]?.metrics){
     const bm=B.profiles[m].metrics;
-    const lenPct=Math.min(100, Math.round((bm.median_words||0)/5));
+    const wMed=Math.round(bm.median_words||0);
+    const lenPct=Math.min(100, Math.round(wMed/5));
     const bulPct=Math.min(100, Math.round(bm.bullets_pct||0));
-    const hdrPct=Math.min(100, Math.round((bm.headers_1k||0)*5));
-    traitBars=[
-      [L('篇幅','Length'), lenPct, (bm.median_words||0)+L('词','w')],
-      [L('列表','Bullets'), bulPct, bulPct+'%'],
-      [L('标题','Headers'), hdrPct, fmt(bm.headers_1k||0,1)]
-    ].map(([nm,w,txt])=>`<div class="v1-bar-row"><span>${nm}</span><div class="v1-track"><div class="v1-fill" style="width:${Math.max(2,w)}%;background:#3a5258"></div></div><span class="num">${txt}</span></div>`).join('');
+    const hdr=Number(bm.headers_1k||0);
+    const hdrPct=Math.min(100, Math.round(hdr*5));
+    traits=[
+      {lbl:L('篇幅','Length'), pct:lenPct, val:wMed, dec:0, suf:L('词','w')},
+      {lbl:L('列表','Bullets'), pct:bulPct, val:bulPct, dec:0, suf:'%'},
+      {lbl:L('标题','Headers'), pct:hdrPct, val:hdr, dec:1, suf:''},
+    ];
   }
 
-  const verd=plainVerdict(q);
-  const pool=(ovMode==='body')?visBody():visCot();
-  const prefQuick=['kimi_k32_flash','ds1214','dsv32','glm53','qwen4_max','dsr1_tb','opus5_tb4','gpt62_sol_tb4'];
-  const quickIds=[];
-  for(const qid of prefQuick){ if(pool.includes(qid)&&quickIds.length<5) quickIds.push(qid); }
-  for(const qid of pool){ if(!quickIds.includes(qid)&&quickIds.length<5) quickIds.push(qid); }
-  const chips=quickIds.map(qid=>`<button type="button" class="v1-chip${qid===m?' on':''}" data-v1pick="${qid}">${names[qid]}</button>`).join('');
-
-  return `<div>
-    <div class="v1-spot-head">
-      <div class="v1-spot-name"><span class="tri-tip-dot" style="background:${colors[m]}"></span><span class="nm">${names[m]}</span>${qMark(tipParts.join(' '))}</div>
-      ${verd?`<span class="v1-badge">${verd}</span>`:''}
-    </div>
-    <div class="v1-bars" style="margin-top:15px">${simBars}</div>
-    ${traitBars?`<div class="v1-sep"></div><div class="v1-bars">${traitBars}</div>`:''}
-  </div>
-  <div class="v1-spot-foot">
-    <div class="v1-quick">${chips}</div>
-    <a class="v1-cta" href="#model/${m}">${L('查看详情 →','Full Dossier →')}</a>
-  </div>`;
+  return {m, col:colors[m], name:names[m], tip:tipParts.join(' '), verd:plainVerdict(q), sims, traits, quickIds};
 }
 function defaultSpotModel(){
   const pool=(ovMode==='body')?visBody():visCot();
@@ -1064,6 +1059,9 @@ function defaultSpotModel(){
   }
   return pool[0];
 }
+function fmtSpotVal(v, dec, suf){
+  return (dec>0?v.toFixed(dec):Math.round(v))+suf;
+}
 function renderOvInspector(){
   const insp=$('ovInspector');
   if(!insp) return;
@@ -1072,8 +1070,35 @@ function renderOvInspector(){
   const pool=(ovMode==='body')?visBody():visCot();
   if(m && pool.length && !pool.includes(m) && !hoverModel) m=fallback;
   const src=hoverModel?hoverSrc:(ovMode==='body'?'tri':(pinnedModel?pinnedSrc:'tri'));
-  if(m && D.meta[m]){
-    insp.innerHTML=buildOvTipHtml(m, src);
+  if(!m || !D.meta[m]){
+    if(insp._raf){ cancelAnimationFrame(insp._raf); insp._raf=0; }
+    insp.innerHTML=''; insp.dataset.schema=''; insp.dataset.model='';
+    return;
+  }
+  const d=getOvSpotData(m, src);
+  const schemaKey=lang+'|'+d.quickIds.join(',')+'|'+(d.sims.length?'1':'0')+'|'+(d.traits.length?'1':'0');
+  const firstMount=(insp.dataset.schema!==schemaKey);
+
+  if(firstMount){
+    if(insp._raf){ cancelAnimationFrame(insp._raf); insp._raf=0; }
+    const simHtml=d.sims.map((s,i)=>`<div class="v1-bar-row" data-v1sim="${i}"><span class="v1-lbl">${s.lbl}</span><div class="v1-track"><div class="v1-fill" style="width:${Math.max(2,Math.min(100,s.pct))}%;background:${s.col}"></div></div><span class="num">${fmtSpotVal(s.val,s.dec,s.suf)}</span></div>`).join('');
+    const trHtml=d.traits.map((t,i)=>`<div class="v1-bar-row" data-v1tr="${i}"><span class="v1-lbl">${t.lbl}</span><div class="v1-track"><div class="v1-fill" style="width:${Math.max(2,Math.min(100,t.pct))}%;background:#3a5258"></div></div><span class="num">${fmtSpotVal(t.val,t.dec,t.suf)}</span></div>`).join('');
+    const chips=d.quickIds.map(qid=>`<button type="button" class="v1-chip${qid===m?' on':''}" data-v1pick="${qid}">${names[qid]}</button>`).join('');
+    insp.innerHTML=`<div>
+      <div class="v1-spot-head">
+        <div class="v1-spot-name"><span class="tri-tip-dot" id="v1Dot" style="background:${d.col}"></span><span class="nm" id="v1Name">${d.name}</span><button type="button" class="qmark" id="v1Q" data-q="${esc(d.tip)}" aria-label="${L('查看说明','Info')}">?</button></div>
+        <span class="v1-badge" id="v1Badge" style="${d.verd?'':'display:none'}">${d.verd}</span>
+      </div>
+      ${simHtml?`<div class="v1-bars" style="margin-top:15px">${simHtml}</div>`:''}
+      ${trHtml?`<div class="v1-sep"></div><div class="v1-bars">${trHtml}</div>`:''}
+    </div>
+    <div class="v1-spot-foot">
+      <div class="v1-quick">${chips}</div>
+      <a class="v1-cta" id="v1Cta" href="#model/${m}">${L('查看详情 →','Full Dossier →')}</a>
+    </div>`;
+    insp.dataset.schema=schemaKey;
+    insp.dataset.model=m;
+    insp._curVals=[...d.sims.map(s=>s.val), ...d.traits.map(t=>t.val)];
     insp.querySelectorAll('[data-v1pick]').forEach(btn=>{
       btn.addEventListener('click',ev=>{
         ev.stopPropagation();
@@ -1082,9 +1107,67 @@ function renderOvInspector(){
         highlightModel(id);
       });
     });
-  }else{
-    insp.innerHTML='';
+    return;
   }
+
+  // Same schema -> patch IN PLACE so CSS width transitions & eased number tweens glide smoothly!
+  const changed=(insp.dataset.model!==m);
+  insp.dataset.model=m;
+  const dot=$('v1Dot'), nm=$('v1Name'), qBtn=$('v1Q'), bd=$('v1Badge'), cta=$('v1Cta');
+  if(dot) dot.style.background=d.col;
+  if(qBtn){ qBtn.dataset.q=d.tip; qBtn.style.display=d.tip?'':'none'; }
+  if(cta) cta.setAttribute('href','#model/'+m);
+  if(changed){
+    if(nm){ nm.textContent=d.name; nm.classList.remove('v1-swap'); void nm.offsetWidth; nm.classList.add('v1-swap'); }
+    if(bd){
+      bd.textContent=d.verd; bd.style.display=d.verd?'':'none';
+      bd.classList.remove('v1-swap'); void bd.offsetWidth; bd.classList.add('v1-swap');
+    }
+  }
+  insp.querySelectorAll('[data-v1pick]').forEach(btn=>{
+    btn.classList.toggle('on', btn.dataset.v1pick===m);
+  });
+
+  // Update CSS bar widths in-place (triggers smooth .44s cubic-bezier(.22,1,.36,1) glide!)
+  const items=[...d.sims, ...d.traits];
+  const numEls=[];
+  d.sims.forEach((s,i)=>{
+    const row=insp.querySelector(`[data-v1sim="${i}"]`);
+    if(!row) return;
+    const f=row.querySelector('.v1-fill'); if(f) f.style.width=Math.max(2,Math.min(100,s.pct))+'%';
+    numEls.push(row.querySelector('.num'));
+  });
+  d.traits.forEach((t,i)=>{
+    const row=insp.querySelector(`[data-v1tr="${i}"]`);
+    if(!row) return;
+    const lb=row.querySelector('.v1-lbl'); if(lb) lb.textContent=t.lbl;
+    const f=row.querySelector('.v1-fill'); if(f) f.style.width=Math.max(2,Math.min(100,t.pct))+'%';
+    numEls.push(row.querySelector('.num'));
+  });
+
+  // Smooth eased rAF number counter (interruptible if user sweeps rapidly across models)
+  const reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets=items.map(it=>it.val);
+  const starts=(insp._curVals && insp._curVals.length===targets.length)?[...insp._curVals]:[...targets];
+  if(insp._raf){ cancelAnimationFrame(insp._raf); insp._raf=0; }
+  if(!changed || reduce){
+    insp._curVals=[...targets];
+    items.forEach((it,i)=>{ if(numEls[i]) numEls[i].textContent=fmtSpotVal(it.val,it.dec,it.suf); });
+    return;
+  }
+  const t0=performance.now(), dur=320;
+  const tick=now=>{
+    const u=Math.min(1,(now-t0)/dur);
+    const e=1-Math.pow(1-u,3); // easeOutCubic
+    for(let i=0;i<items.length;i++){
+      const cur=starts[i]+(targets[i]-starts[i])*e;
+      insp._curVals[i]=cur;
+      if(numEls[i]) numEls[i].textContent=fmtSpotVal(cur,items[i].dec,items[i].suf);
+    }
+    if(u<1) insp._raf=requestAnimationFrame(tick);
+    else insp._raf=0;
+  };
+  insp._raf=requestAnimationFrame(tick);
 }
 function previewModel(m, src){
   hoverModel=m;
