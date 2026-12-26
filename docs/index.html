@@ -8,7 +8,7 @@
 <title>ThinkCompass · 大模型思考风格研究图谱</title>
 <style>
 :root{
-  --bg:#ffffff;--surface:#ffffff;--paper:#f7fcfb;
+  --bg:#f4f7f6;--surface:#ffffff;--paper:#f7fcfb;
   --fog-25:#f7fcfb;--fog-50:#f1f3f4;--fog-100:#e1e9ea;--fog-200:#cdd7d9;--fog-300:#bdc5c7;
   --fog-500:#859498;--fog-700:#5d6a6d;--fog-800:#4b575a;--fog-900:#3b4547;--fog-950:#2c3335;
   --ink:#000000;--ink-deep:#07171a;--muted:#5c737b;--soft:#5c737b;
@@ -34,7 +34,7 @@ button:hover,select:hover,.chip:hover{border-color:var(--teal-700);color:var(--i
 :focus-visible{outline:2px solid var(--teal-700);outline-offset:2px}
 
 /* Epoch AI Masthead & Floating Pill Navigation */
-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid #e6eded}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.90);backdrop-filter:blur(10px);border-bottom:1px solid #e2e9e9}
 nav,main,.ep-footer-in{width:min(1320px,92%);margin:auto}
 nav,.row,.controls,.tags,.groups,.bridge,.rail{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 nav{min-height:68px;justify-content:space-between;gap:16px}
@@ -70,20 +70,21 @@ small,.note,.lead{color:var(--muted);font-size:13px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid>*,.stack>*{min-width:0}
 
-/* Centered Hero Masthead */
-.ep-hero{text-align:center;max-width:780px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
-.ep-hero-title{display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.ep-hero h1{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.025em;line-height:1.18;color:var(--ink)}
-.ep-hero-ctrl{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+/* Version 1 Editorial Masthead */
+.ep-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:0 0 18px}
+.ep-hero-title{display:inline-flex;align-items:center;gap:6px}
+.ep-hero h1{font-size:clamp(24px,2.8vw,30px);letter-spacing:-.028em;line-height:1.18;color:var(--ink)}
+.ep-hero-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
-/* Asymmetric Stage (Minimal Left Inspector Rail + Clean Chart Right) */
-.ep-sec{position:relative;border-top:1px solid var(--fog-100);padding-top:24px;margin-top:14px}
-.ep-split{display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"head stage" "panel stage";gap:14px 28px;align-items:start}
-.ep-aside-head{grid-area:head;display:flex;align-items:center;gap:4px;padding-top:2px}
-.ep-aside-head h2{font-size:17px;line-height:1.35;letter-spacing:-.015em;font-weight:600;color:var(--ink)}
-.ep-aside-panel{grid-area:panel;display:flex;flex-direction:column;gap:12px;min-width:0}
-.ep-stage{grid-area:stage;min-width:0}
-.ep-split.wide{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"head" "stage";gap:16px}
+/* Version 1 Unified Gallery Frame (Left Large Stage + Right Always-Live Spotlight) */
+.ep-sec{position:relative;padding-top:0;margin-top:0}
+.ep-split{background:#ffffff;border:1px solid #dde5e6;border-radius:16px;box-shadow:0 1px 2px rgba(7,23,26,.03),0 16px 40px -20px rgba(7,23,26,.09);display:grid;grid-template-columns:minmax(0,1.85fr) 330px;grid-template-areas:"stage panel";gap:0;align-items:stretch;overflow:hidden}
+.ep-stage{grid-area:stage;min-width:0;padding:20px 24px 16px;background:radial-gradient(circle at 50% 42%,#fbfefd 0%,#ffffff 72%);display:flex;flex-direction:column;justify-content:center}
+.ep-aside-head{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.ep-aside-head h2{font-size:14px;line-height:1.35;letter-spacing:-.01em;font-weight:600;color:var(--ink)}
+.ep-aside-panel{grid-area:panel;min-width:0;border-left:1px solid #e6eded;background:#fafcfc;padding:22px 22px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.ep-split.wide{grid-template-columns:1fr;grid-template-areas:"stage";overflow:visible}
+.ep-split.wide .ep-stage{background:#ffffff;border-radius:16px;padding:22px 26px}
 .ep-split.wide .ep-aside-panel{display:none}
 
 /* Contextual ? Help Icon & Single-Style Floating Popover */
@@ -105,7 +106,7 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 
 /* Segmented Controls (Single Uniform Text Style) */
 .controls{gap:8px}
-.controls-seg{display:inline-flex;align-items:center;gap:2px;background:var(--fog-50);padding:3px;border-radius:var(--r-ctrl);flex-wrap:wrap;border:1px solid #e9eeee}
+.controls-seg{display:inline-flex;align-items:center;gap:2px;background:#e8efef;padding:3px;border-radius:9px;flex-wrap:wrap;border:1px solid #dfe7e7}
 .controls-seg button{border:none;background:transparent;border-radius:var(--r-btn);padding:6px 13px;font-size:13px;font-weight:500;color:var(--ink);line-height:1.35}
 .controls-seg button:hover{color:var(--teal-700);border-color:transparent}
 .controls-seg button.on{background:#ffffff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(7,23,26,.1)}
@@ -115,13 +116,13 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .chip.on,button.on{background:var(--ink);border-color:var(--ink);color:#ffffff;font-weight:500}
 .controls-seg button.on{background:#ffffff;border-color:transparent;color:var(--ink)}
 .tags{gap:6px;margin-top:14px}
-.ruler{border-top:1px solid var(--fog-100);padding-top:28px;margin-top:28px}
+.ruler{margin-top:16px;background:#ffffff;border:1px solid #dde5e6;border-radius:14px;padding:20px 24px;box-shadow:0 1px 2px rgba(7,23,26,.02)}
 .ruler-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .ruler-head-title{display:inline-flex;align-items:center;gap:4px}
 .ruler-head h2{font-size:17px;line-height:1.35;letter-spacing:-.015em;font-weight:600;color:var(--ink)}
 
 /* Overview Tri-Anchor & Pairwise Workbench (Strictly One Text Style Per Box) */
-.tri-wrap{position:relative;width:100%;max-width:860px;margin:0 auto}
+.tri-wrap{position:relative;width:100%;max-width:780px;margin:0 auto}
 .pair-workbench{display:flex;flex-direction:column;gap:14px}
 .pair-bar{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:var(--r-ctrl);background:var(--fog-25);border:1px solid var(--fog-100);font:400 13px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .pair-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -170,24 +171,26 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .tri-node:hover .tri-pill,.tri-node.hi .tri-pill{stroke:var(--ink);stroke-width:1.8}
 .tri-node.pinned .tri-pill{stroke:var(--ink);stroke-width:2.2}
 
-/* Docked Zero-Occlusion Model Inspector & Ruler Bar (Strictly One Text Style Per Box) */
-.ov-insp{display:none;background:#ffffff;border:1px solid var(--fog-200);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow-tip);font:400 13px/1.6 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
-.ov-insp.show{display:flex;flex-direction:column;gap:8px}
-.ov-insp.pinned{border-color:var(--ink)}
-.insp-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--fog-100)}
-.insp-name{display:inline-flex;align-items:center;gap:6px;min-width:0}
-.insp-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tri-tip-dot{width:8px;height:8px;border-radius:50%;flex:none}
-.insp-acts{display:inline-flex;align-items:center;gap:8px;flex:none}
-.insp-acts a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.insp-acts button{border:none;background:transparent;padding:0 2px;font:inherit;color:var(--ink);line-height:1}
-.insp-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.insp-bars{display:flex;flex-direction:column;gap:6px;padding:2px 0}
-.insp-bline{display:grid;grid-template-columns:54px 1fr 34px;align-items:center;gap:8px}
-.insp-btrack{height:4px;border-radius:99px;background:var(--fog-50);overflow:hidden}
-.insp-btrack i{display:block;height:100%;border-radius:99px}
-.insp-bval{text-align:right}
-.insp-meta{display:flex;flex-direction:column;gap:5px;padding-top:8px;border-top:1px solid var(--fog-100)}
+/* Version 1 Always-Live Right Spotlight Panel */
+.ov-insp{display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;font:400 13px/1.5 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.v1-spot-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:13px;border-bottom:1px solid #e6eded}
+.v1-spot-name{display:inline-flex;align-items:center;gap:8px;min-width:0;font:600 16px/1.25 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.v1-spot-name .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tri-tip-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.v1-badge{padding:3px 9px;border-radius:999px;font:500 12px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;background:#eaf4f4;color:var(--ink);white-space:nowrap;flex:none}
+.v1-bars{display:flex;flex-direction:column;gap:10px}
+.v1-bar-row{display:grid;grid-template-columns:56px 1fr 40px;align-items:center;gap:10px;font:400 12.5px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.v1-bar-row .num{text-align:right}
+.v1-track{height:7px;border-radius:999px;background:#e8efef;overflow:hidden}
+.v1-fill{height:100%;border-radius:999px;transition:width .2s ease}
+.v1-sep{height:1px;background:#e6eded;margin:16px 0}
+.v1-spot-foot{display:flex;flex-direction:column;gap:12px}
+.v1-quick{display:flex;flex-wrap:wrap;gap:6px}
+.v1-chip{padding:4px 10px;border-radius:999px;border:1px solid #d9e3e4;background:#ffffff;font:400 12px/1.35 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);transition:border-color .14s,background .14s,color .14s}
+.v1-chip:hover{border-color:var(--ink)}
+.v1-chip.on{background:var(--ink);border-color:var(--ink);color:#ffffff}
+.v1-cta{display:block;width:100%;padding:10px 14px;border-radius:9px;background:var(--ink);color:#ffffff;font:500 13px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;text-align:center;transition:background .14s}
+.v1-cta:hover{background:var(--teal-700);color:#ffffff}
 .ruler-bar{display:none;min-height:36px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:7px 12px;border-radius:8px;background:#ffffff;border:1px solid var(--fog-200);font:400 13px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .ruler-bar.active{display:flex}
 .ruler-bar.pinned{border-color:var(--ink)}
@@ -231,7 +234,7 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .msel{position:static;display:inline-block}
 .msel-btn{display:inline-flex;align-items:center;gap:6px;background:#ffffff;border:1px solid var(--fog-200);border-radius:var(--r-btn);padding:6px 12px;font:500 13px/1.35 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .msel-btn.filtered{background:var(--fog-25);border-color:var(--fog-300)}
-.msel-pop{display:none;position:absolute;left:50%;right:auto;top:calc(100% + 10px);transform:translateX(-50%);width:min(1100px,94vw);text-align:left;background:#fff;border:1px solid var(--fog-200);border-radius:var(--r-card);padding:16px 18px;box-shadow:var(--shadow-pop);z-index:45;font:400 12.5px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.msel-pop{display:none;position:absolute;right:0;left:auto;top:calc(100% - 8px);width:min(1060px,94vw);text-align:left;background:#fff;border:1px solid var(--fog-200);border-radius:var(--r-card);padding:16px 18px;box-shadow:var(--shadow-pop);z-index:45;font:400 12.5px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .msel.open .msel-pop{display:block}
 .msel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--fog-100)}
 .msel-presets{display:flex;flex-wrap:wrap;gap:6px}
@@ -386,9 +389,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .mth .pill.neu{background:var(--fog-50);color:var(--fog-800)}
 
 /* Responsive Breakpoints */
-@media(max-width:1100px){.card{padding:20px}nav{gap:12px}.brand-tag{display:none}.ep-split{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"head" "stage" "panel";gap:16px}}
+@media(max-width:1100px){.card{padding:20px}nav{gap:12px}.brand-tag{display:none}.ep-split{grid-template-columns:1fr;grid-template-areas:"stage" "panel"}.ep-aside-panel{border-left:none;border-top:1px solid #e6eded}}
 @media(max-width:1040px){.msel-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:960px){.grid,.mth .gate-grid,.mth .layer-grid{grid-template-columns:1fr}.ax-row{grid-template-columns:auto 1fr auto;gap:4px 10px}.ax-meta{grid-column:1/-1}}
+@media(max-width:960px){.grid,.mth .gate-grid,.mth .layer-grid{grid-template-columns:1fr}.ax-row{grid-template-columns:auto 1fr auto;gap:4px 10px}.ax-meta{grid-column:1/-1}.msel-pop{left:0;right:auto}}
 @media(max-width:720px){
   nav{padding:10px 0;min-height:auto;gap:10px}
   .nav-pills{width:100%;justify-content:space-between;overflow-x:auto}
@@ -913,12 +916,12 @@ function overview(keepSel=false){
 
   <section class="ep-sec" id="ovCard">
     <div class="ep-split" id="ovSplit">
-      <div class="ep-aside-head" id="ovAsideHead"></div>
+      <div class="ep-stage">
+        <div class="ep-aside-head" id="ovAsideHead"></div>
+        <div id="heroStage"></div>
+      </div>
       <div class="ep-aside-panel">
         <div class="ov-insp" id="ovInspector" aria-live="polite"></div>
-      </div>
-      <div class="ep-stage">
-        <div id="heroStage"></div>
       </div>
     </div>
 
@@ -1006,31 +1009,80 @@ function buildOvTipHtml(m, src){
   }
   tipParts.push(L(`数据来源：${bt.short}（${isCot?'思考过程':'最终回复'}）。`,`Source: ${bt.short} (${isCot?'thinking':'final reply'}).`));
 
-  const bars=[
+  const simBars=[
     ['GPT',ag,'#00a5a6'],
     ['Opus',ao,'#ea4702'],
     ['Gemini',agm,'#2e66fb']
-  ].map(([nm,v,col])=>`<div class="insp-bline"><span>${nm}</span><div class="insp-btrack"><i style="width:${Math.max(2,Math.min(100,v))}%;background:${col}"></i></div><span class="insp-bval">${v}%</span></div>`).join('');
+  ].map(([nm,v,col])=>`<div class="v1-bar-row"><span>${nm}</span><div class="v1-track"><div class="v1-fill" style="width:${Math.max(2,Math.min(100,v))}%;background:${col}"></div></div><span class="num">${v}%</span></div>`).join('');
 
-  const peerRow=isCot&&q.nearest_open?`<div class="insp-row"><span>${L('最像','Peer')}</span><span>${names[q.nearest_open]}</span></div>`:'';
+  let traitBars='';
+  if(C.axes_3d[m]){
+    const ax=C.axes_3d[m];
+    traitBars=[
+      [L('简略度','Concise'), Math.round(ax.x_compress)],
+      [L('自问度','Reflect'), Math.round(ax.y_introspect)],
+      [L('排版度','Format'), Math.round(ax.z_structure)]
+    ].map(([nm,v])=>`<div class="v1-bar-row"><span>${nm}</span><div class="v1-track"><div class="v1-fill" style="width:${Math.max(2,Math.min(100,v))}%;background:#3a5258"></div></div><span class="num">${v}</span></div>`).join('');
+  }else if(B.profiles?.[m]?.metrics){
+    const bm=B.profiles[m].metrics;
+    const lenPct=Math.min(100, Math.round((bm.median_words||0)/5));
+    const bulPct=Math.min(100, Math.round(bm.bullets_pct||0));
+    const hdrPct=Math.min(100, Math.round((bm.headers_1k||0)*5));
+    traitBars=[
+      [L('篇幅','Length'), lenPct, (bm.median_words||0)+L('词','w')],
+      [L('列表','Bullets'), bulPct, bulPct+'%'],
+      [L('标题','Headers'), hdrPct, fmt(bm.headers_1k||0,1)]
+    ].map(([nm,w,txt])=>`<div class="v1-bar-row"><span>${nm}</span><div class="v1-track"><div class="v1-fill" style="width:${Math.max(2,w)}%;background:#3a5258"></div></div><span class="num">${txt}</span></div>`).join('');
+  }
+
   const verd=plainVerdict(q);
-  const verdRow=verd?`<div class="insp-row"><span>${L('倾向','Style')}</span><span>${verd}</span></div>`:'';
-  return `<div class="insp-top"><span class="insp-name"><span class="tri-tip-dot" style="background:${colors[m]}"></span><span>${names[m]}</span>${qMark(tipParts.join(' '))}</span><span class="insp-acts"><a href="#model/${m}">${L('详情','More')}</a><button type="button" id="inspUnpin" aria-label="${closeTitle}">✕</button></span></div><div class="insp-bars">${bars}</div><div class="insp-meta">${peerRow}${verdRow}</div>`;
+  const pool=(ovMode==='body')?visBody():visCot();
+  const prefQuick=['kimi_k32_flash','ds1214','dsv32','glm53','qwen4_max','dsr1_tb','opus5_tb4','gpt62_sol_tb4'];
+  const quickIds=[];
+  for(const qid of prefQuick){ if(pool.includes(qid)&&quickIds.length<5) quickIds.push(qid); }
+  for(const qid of pool){ if(!quickIds.includes(qid)&&quickIds.length<5) quickIds.push(qid); }
+  const chips=quickIds.map(qid=>`<button type="button" class="v1-chip${qid===m?' on':''}" data-v1pick="${qid}">${names[qid]}</button>`).join('');
+
+  return `<div>
+    <div class="v1-spot-head">
+      <div class="v1-spot-name"><span class="tri-tip-dot" style="background:${colors[m]}"></span><span class="nm">${names[m]}</span>${qMark(tipParts.join(' '))}</div>
+      ${verd?`<span class="v1-badge">${verd}</span>`:''}
+    </div>
+    <div class="v1-bars" style="margin-top:15px">${simBars}</div>
+    ${traitBars?`<div class="v1-sep"></div><div class="v1-bars">${traitBars}</div>`:''}
+  </div>
+  <div class="v1-spot-foot">
+    <div class="v1-quick">${chips}</div>
+    <a class="v1-cta" href="#model/${m}">${L('查看详情 →','Full Dossier →')}</a>
+  </div>`;
+}
+function defaultSpotModel(){
+  const pool=(ovMode==='body')?visBody():visCot();
+  if(!pool.length) return null;
+  for(const cand of ['kimi_k32_flash','ds1214','opus5_tb4','glm53']){
+    if(pool.includes(cand)) return cand;
+  }
+  return pool[0];
 }
 function renderOvInspector(){
   const insp=$('ovInspector');
   if(!insp) return;
-  const m=hoverModel||pinnedModel||lastHoverModel;
-  const src=hoverModel?hoverSrc:(pinnedModel?(ovMode==='body'?'tri':pinnedSrc):lastHoverSrc);
+  const fallback=defaultSpotModel();
+  let m=hoverModel||pinnedModel||lastHoverModel||fallback;
+  const pool=(ovMode==='body')?visBody():visCot();
+  if(m && pool.length && !pool.includes(m) && !hoverModel) m=fallback;
+  const src=hoverModel?hoverSrc:(ovMode==='body'?'tri':(pinnedModel?pinnedSrc:'tri'));
   if(m && D.meta[m]){
-    const isPin=(pinnedModel===m);
     insp.innerHTML=buildOvTipHtml(m, src);
-    insp.classList.add('show');
-    insp.classList.toggle('pinned', isPin);
-    const ub=$('inspUnpin');
-    if(ub) ub.addEventListener('click',ev=>{ ev.stopPropagation(); clearAllSelection(); });
+    insp.querySelectorAll('[data-v1pick]').forEach(btn=>{
+      btn.addEventListener('click',ev=>{
+        ev.stopPropagation();
+        const id=btn.dataset.v1pick;
+        pinnedModel=id; pinnedSrc='tri'; hoverModel=null; lastHoverModel=id;
+        highlightModel(id);
+      });
+    });
   }else{
-    insp.classList.remove('show','pinned');
     insp.innerHTML='';
   }
 }
@@ -1512,24 +1564,36 @@ function renderHeroStage(mode, keepSel=false){
   }
 
   const isCot=mode==='cot', t=D[mode].ternary, ms=(isCot?visCot():visBody());
-  const V={gem:[480,48], op:[270,411.73], gpt:[690,411.73]};
-  const C0=[480,290.49];
+  const W=760, H=456, topY=52, botY=404, triH=botY-topY, halfBase=triH/Math.sqrt(3);
+  const V={gem:[W/2, topY], op:[W/2-halfBase, botY], gpt:[W/2+halfBase, botY]};
+  const C0=[W/2, (V.gem[1]+V.op[1]+V.gpt[1])/3];
+  const oodR=47;
   const gap=C.anchor_min_gap||1.24;
+  const isVertexAnchor=m=>{
+    const q=t[m];
+    if(isCot) return q?.ood_verdict==='anchor';
+    return q && q.min_anchor_bd===0 && (q.aff_gemini??0)>=99;
+  };
   const pos=m=>{
     const q=t[m];
     if(!isCot){
+      if(isVertexAnchor(m)) return V.gem;
       const wg=q.tri_gpt??q.p_gpt, wo=q.tri_opus??q.p_opus, wgm=q.tri_gemini??q.p_gemini;
       const wc=Math.max(0, 1 - wg - wo - wgm);
       return [wgm*V.gem[0]+wo*V.op[0]+wg*V.gpt[0]+wc*C0[0], wgm*V.gem[1]+wo*V.op[1]+wg*V.gpt[1]+wc*C0[1]];
     }
     const ag=q.aff_gpt??0, ao=q.aff_opus??0, am=q.aff_gemini??0;
+    // Lock the 3 CoT reference anchors strictly onto the 3 triangle vertices
+    if(q.ood_verdict==='anchor'){
+      if(ag>=ao && ag>=am) return V.gpt;
+      if(ao>=ag && ao>=am) return V.op;
+      return V.gem;
+    }
     const top1=Math.max(ag,ao,am);
-    // Subtract shared cross-pole floor so multi-pole non-OOD models (e.g. Kimi 3.2F) stay in their dominant sector
-    const base=q.ood_verdict==='anchor'?Math.min(ag,ao,am):Math.max(14,Math.min(ag,ao,am)*0.95);
+    const base=Math.max(14,Math.min(ag,ao,am)*0.95);
     const eg=Math.max(0,ag-base), eo=Math.max(0,ao-base), em=Math.max(0,am-base), esum=eg+eo+em;
     const dg=esum>1e-6?eg/esum:1/3, do_=esum>1e-6?eo/esum:1/3, dm=esum>1e-6?em/esum:1/3;
     const tx=dm*V.gem[0]+do_*V.op[0]+dg*V.gpt[0], ty=dm*V.gem[1]+do_*V.op[1]+dg*V.gpt[1];
-    // Combine max-pole affinity with continuous off-plane damping (minBD & orthBD) so OOD models land inside the center circle
     const affPull=Math.pow(Math.max(0,(top1-22)/78),1.05);
     const mbd=q.ood_min_bd??0, orth=q.orth_bd??0;
     const pen=3.2*Math.pow(Math.max(0,mbd/gap-0.72),2)+3.6*Math.pow(Math.max(0,orth-0.80),2);
@@ -1538,58 +1602,68 @@ function renderHeroStage(mode, keepSel=false){
   };
 
   let grids='';
-  for(const u of [0.2,0.4,0.6,0.8]){
+  for(const u of [0.25,0.5,0.75]){
     const l1=[V.op[0]+u*(V.gem[0]-V.op[0]), V.op[1]+u*(V.gem[1]-V.op[1])];
     const r1=[V.gpt[0]+u*(V.gem[0]-V.gpt[0]), V.gpt[1]+u*(V.gem[1]-V.gpt[1])];
     const b1=[V.op[0]+u*(V.gpt[0]-V.op[0]), V.op[1]];
     const b2=[V.gpt[0]-u*(V.gpt[0]-V.op[0]), V.gpt[1]];
-    grids+=`<line x1="${l1[0].toFixed(1)}" y1="${l1[1].toFixed(1)}" x2="${r1[0].toFixed(1)}" y2="${r1[1].toFixed(1)}" stroke="#e1e9ea" stroke-width="1"/>`;
-    grids+=`<line x1="${l1[0].toFixed(1)}" y1="${l1[1].toFixed(1)}" x2="${b1[0].toFixed(1)}" y2="${b1[1].toFixed(1)}" stroke="#e1e9ea" stroke-width="1"/>`;
-    grids+=`<line x1="${r1[0].toFixed(1)}" y1="${r1[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="#e1e9ea" stroke-width="1"/>`;
+    grids+=`<line x1="${l1[0].toFixed(1)}" y1="${l1[1].toFixed(1)}" x2="${r1[0].toFixed(1)}" y2="${r1[1].toFixed(1)}" stroke="#e4ecec" stroke-width="1"/>`;
+    grids+=`<line x1="${l1[0].toFixed(1)}" y1="${l1[1].toFixed(1)}" x2="${b1[0].toFixed(1)}" y2="${b1[1].toFixed(1)}" stroke="#e4ecec" stroke-width="1"/>`;
+    grids+=`<line x1="${r1[0].toFixed(1)}" y1="${r1[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="#e4ecec" stroke-width="1"/>`;
   }
   const midOG=[(V.op[0]+V.gpt[0])/2, V.op[1]];
   const midOGem=[(V.op[0]+V.gem[0])/2, (V.op[1]+V.gem[1])/2];
   const midGGem=[(V.gpt[0]+V.gem[0])/2, (V.gpt[1]+V.gem[1])/2];
 
   const offCot={
-    opus_raw:[-66,18], minimax_m4:[-92,-16], glm53:[-102,-40],
-    dsr1_tales:[118,-36], ds1017:[-4,66], dsr1_qa:[126,-8],
-    gemini4_neon:[0,30], dsv32:[-98,-54], ds1214:[62,-18], hy4:[14,72],
-    kimi_k31:[46,42], kimi_k32_flash:[68,-12], gpt6_astra_raw:[48,-24], gpt61_sol:[34,26],
-    qwen4_max:[-88,36], qwen38_27b:[-108,-68], qwen38_max:[-112,-46], glm54:[-88,62],
-    mimo_v26_flash:[-126,-16], qwen4_35b_a3b:[-118,8],
-    amazon_ergo:[-96,-80], muse_glimmer:[128,18], muse_glimmer15:[116,44]
+    gemini4_neon:[0,-26], opus_raw:[-48,26], gpt61_sol:[46,26],
+    kimi_k32_flash:[72,-10], dsv32:[-102,-56], dsr1_tales:[122,-34], dsr1_qa:[128,-4],
+    amazon_ergo:[-100,-82], muse_glimmer:[128,24], muse_glimmer15:[116,52],
+    ds1017:[-4,62], hy4:[18,66], ds1214:[68,-18], kimi_k31:[46,40], gpt6_astra_raw:[52,-26],
+    glm53:[-108,-38], minimax_m4:[-96,-14], qwen4_max:[-96,26], glm54:[-88,56],
+    qwen38_27b:[-110,-66], qwen38_max:[-116,-42], mimo_v26_flash:[-126,-12], qwen4_35b_a3b:[-116,6]
   };
   const offBody={
-    opus55_tb4:[-42,24], opus5_tb4:[-54,-10], minimax_m4:[-64,6], glm53:[-64,-12],
-    ds1017:[-68,8], gemini4_neon:[0,26], gemini4_argon:[60,-8], muse_wonder:[-2,-32],
-    ds1214:[66,-12], dsr1_tb:[-16,48], hy4:[8,52], kimi_k31:[64,-22], kimi_k32_flash:[-72,-16],
-    gpt6_astra_tb4:[70,-14], gpt61_sol:[66,4], gpt62_sol_tb4:[48,24],
-    qwen4_max:[-14,72], qwen38_27b:[-74,-34], qwen38_max:[-60,44], glm54:[56,36], mimo_v26_flash:[68,-34]
+    gemini4_neon:[0,-26], opus55_tb4:[-52,24], opus5_tb4:[-60,-10], minimax_m4:[-74,6], glm53:[-74,-16],
+    ds1017:[-74,10], gemini4_argon:[62,-8], muse_wonder:[-2,-32],
+    ds1214:[68,-12], dsr1_tb:[-16,48], hy4:[8,54], kimi_k31:[66,-22], kimi_k32_flash:[-72,-16],
+    gpt6_astra_tb4:[72,-14], gpt61_sol:[68,4], gpt62_sol_tb4:[52,24],
+    qwen4_max:[-14,68], qwen38_27b:[-76,-34], qwen38_max:[-64,44], glm54:[58,36], mimo_v26_flash:[70,-34]
   };
   const offMap=isCot?offCot:offBody;
 
   const coordsMap=new Map(ms.map(m=>[m,pos(m)]));
   const placedPills=[
-    {x:480,y:26,w:96,h:28},
-    {x:220,y:414,w:92,h:28},
-    {x:740,y:414,w:92,h:28},
-    ...(isCot?[{x:C0[0],y:C0[1]-36,w:50,h:18}]:[]),
+    {x:V.gem[0],y:V.gem[1]-26,w:110,h:24},
+    {x:V.op[0]-42,y:V.op[1]+26,w:110,h:24},
+    {x:V.gpt[0]+42,y:V.gpt[1]+26,w:110,h:24},
+    ...(isCot?[{x:C0[0],y:C0[1]-oodR+14,w:48,h:18}]:[]),
     ...ms.map(m=>{const [mx,my]=coordsMap.get(m); return {x:mx,y:my,w:18,h:18};}),
   ];
-  const collides=(tx,ty,pw)=>tx-pw/2<12||tx+pw/2>948||ty<44||ty>444||placedPills.some(p=>Math.abs(tx-p.x)<(pw+p.w)/2+5 && Math.abs(ty-p.y)<((p.h||22)+22)/2+3);
+  const collides=(tx,ty,pw)=>tx-pw/2<10||tx+pw/2>W-10||ty<18||ty>H-14||placedPills.some(p=>Math.abs(tx-p.x)<(pw+p.w)/2+5 && Math.abs(ty-p.y)<((p.h||22)+22)/2+3);
+
+  let hasGemAnc=false, hasOpAnc=false, hasGptAnc=false;
   let nodes='';
   for(const m of ms){
     const [x,y]=coordsMap.get(m), q=t[m], ood=q.ood_min_bd??q.min_anchor_bd??0;
-    const isAnc=D.meta[m].role==='Anchor';
+    const isVAnc=isVertexAnchor(m);
+    if(isVAnc){
+      if(Math.hypot(x-V.gem[0],y-V.gem[1])<2) hasGemAnc=true;
+      if(Math.hypot(x-V.op[0],y-V.op[1])<2) hasOpAnc=true;
+      if(Math.hypot(x-V.gpt[0],y-V.gpt[1])<2) hasGptAnc=true;
+    }
     const isOod=isCot && q.ood_verdict==='ood';
-    const rDot=isAnc?7.5:6;
-    const rHalo=ood>0.05?(isOod?Math.min(18,8+ood*5):Math.min(16,7+ood*6)):0;
-    const short=names[m], pillW=Math.max(54,short.length*7.3+18);
+    const isSpecialDs=(m==='dsr1_tb'||m==='dsv32');
+    const rDot=isVAnc?8.5:6;
+    const rHalo=isVAnc?14:(ood>0.05?(isOod?Math.min(18,8+ood*5):Math.min(16,7+ood*6)):0);
+    const short=names[m], pillW=Math.max(56,short.length*7.3+18);
     let [ox,oy]=offMap[m]||[0,-26];
-    if(!offMap[m] || collides(x+ox,y+oy,pillW)){
+    if(isVAnc){
+      ox=Math.hypot(x-V.gem[0],y-V.gem[1])<2?0:(Math.hypot(x-V.op[0],y-V.op[1])<2?-48:46);
+      oy=Math.hypot(x-V.gem[0],y-V.gem[1])<2?-26:26;
+    }else if(!offMap[m] || collides(x+ox,y+oy,pillW)){
       let found=false;
-      for(const rad of [30,48,68,90,114,140,168,198]){
+      for(const rad of [30,48,68,90,114,140,168,196]){
         for(let ai=0;ai<24;ai++){
           const ang=(ai*15-90)*Math.PI/180, cx=Math.cos(ang)*rad, cy=Math.sin(ang)*rad;
           if(!collides(x+cx,y+cy,pillW)){ [ox,oy]=[cx,cy]; found=true; break; }
@@ -1598,43 +1672,42 @@ function renderHeroStage(mode, keepSel=false){
       }
     }
     const lx=x+ox, ly=y+oy;
-    placedPills.push({x:lx,y:ly,w:pillW,h:22});
-    const leader=Math.hypot(ox,oy)>22?`<line pointer-events="none" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${isOod?'#f5b89e':'#cdd7d9'}" stroke-width="1" ${isOod?'stroke-dasharray="3 2"':''}/>`:'';
-    const isSpecialDs=(m==='dsr1_tb'||m==='dsv32');
+    if(!isVAnc) placedPills.push({x:lx,y:ly,w:pillW,h:22});
+    const leader=!isVAnc && Math.hypot(ox,oy)>22?`<line pointer-events="none" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${isOod?'#f2b399':'#cad5d7'}" stroke-width="1" ${isOod?'stroke-dasharray="3 2"':''}/>`:'';
     const haloCol=isSpecialDs?colors[m]:(isOod?'#ea4702':colors[m]);
     const starPts=(cx,cy,r1,r2,n)=>{const a=[];for(let i=0;i<n*2;i++){const r=i%2?r2:r1,ang=i*Math.PI/n-Math.PI/2;a.push(`${(cx+Math.cos(ang)*r).toFixed(1)},${(cy+Math.sin(ang)*r).toFixed(1)}`);}return a.join(' ');};
     const triPts=(cx,cy,r)=>{const a=[];for(let i=0;i<3;i++){const ang=i*2*Math.PI/3-Math.PI/2;a.push(`${(cx+Math.cos(ang)*r).toFixed(1)},${(cy+Math.sin(ang)*r).toFixed(1)}`);}return a.join(' ');};
     const markerSvg=m==='dsr1_tb'
       ? `<polygon points="${starPts(x,y,10.5,4.8,5)}" fill="${colors[m]}" stroke="#ffffff" stroke-width="1.6"/>`
       : m==='dsv32'
-        ? `<polygon points="${triPts(x,y,9.8)}" fill="${colors[m]}" stroke="#ffffff" stroke-width="1.6"/>`
+        ? `<polygon points="${triPts(x,y,9.8)}" fill="${colors[m]}" stroke="#ffffff" stroke-width="1.8"/>`
         : isOod
           ? `<polygon points="${x.toFixed(1)},${(y-8).toFixed(1)} ${(x+8).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y+8).toFixed(1)} ${(x-8).toFixed(1)},${y.toFixed(1)}" fill="#ffffff" stroke="#ea4702" stroke-width="2.2"/>`
-          : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rDot}" fill="${colors[m]}" stroke="#ffffff" stroke-width="2"/>`;
+          : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rDot}" fill="${colors[m]}" stroke="#ffffff" stroke-width="${isVAnc?'2.6':'2'}"/>`;
     nodes+=`<g class="tri-node" data-hl="${m}" data-m="${m}">
       ${leader}
-      ${rHalo?`<circle pointer-events="none" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rHalo.toFixed(1)}" fill="${haloCol}" fill-opacity="${isOod?'.09':'.10'}" stroke="${haloCol}" stroke-opacity="${isOod?'.60':'.30'}" stroke-width="${isOod?'1.3':'1'}" stroke-dasharray="3 2"/>`:''}
+      ${rHalo?`<circle pointer-events="none" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rHalo.toFixed(1)}" fill="${haloCol}" fill-opacity="${isVAnc?'.13':'.09'}" stroke="${haloCol}" stroke-opacity="${isVAnc?'.45':(isOod?'.55':'.28')}" stroke-width="${isVAnc?'1.4':'1'}" ${isVAnc?'':'stroke-dasharray="3 2"'}/>`:''}
       ${markerSvg}
-      <rect class="tri-pill" x="${(lx-pillW/2).toFixed(1)}" y="${(ly-10.5).toFixed(1)}" width="${pillW.toFixed(1)}" height="21" rx="10.5" fill="${isOod&&!isSpecialDs?'#fff2f0':'#ffffff'}" stroke="${isSpecialDs?colors[m]:(isOod?'#ea4702':colors[m])}" stroke-width="${isSpecialDs||isOod?'1.5':'1.2'}" ${isOod&&!isSpecialDs?'stroke-dasharray="4 2"':''}/>
-      <text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="500" fill="#07171a">${short}</text>
+      <rect class="tri-pill" x="${(lx-pillW/2).toFixed(1)}" y="${(ly-10.5).toFixed(1)}" width="${pillW.toFixed(1)}" height="21" rx="10.5" fill="${isVAnc?colors[m]:(isOod&&!isSpecialDs?'#fff3f0':'#ffffff')}" stroke="${isSpecialDs?colors[m]:(isOod?'#ea4702':colors[m])}" stroke-width="${isVAnc||isSpecialDs||isOod?'1.5':'1.2'}" ${isOod&&!isSpecialDs?'stroke-dasharray="4 2"':''}/>
+      <text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${isVAnc?'600':'500'}" fill="${isVAnc?'#ffffff':'#07171a'}">${short}</text>
     </g>`;
   }
 
   stage.innerHTML=`<div class="tri-wrap">
-    <svg class="tri-svg" viewBox="0 0 960 456" role="img" aria-label="${L('思考风格三角图','Thinking style triangle')}">
-      <polygon points="${V.gem[0]},${V.gem[1]} ${midOGem[0]},${midOGem[1]} ${C0[0]},${C0[1]} ${midGGem[0]},${midGGem[1]}" fill="#f4f7ff"/>
-      <polygon points="${V.op[0]},${V.op[1]} ${midOGem[0]},${midOGem[1]} ${C0[0]},${C0[1]} ${midOG[0]},${midOG[1]}" fill="#fff8f5"/>
-      <polygon points="${V.gpt[0]},${V.gpt[1]} ${midGGem[0]},${midGGem[1]} ${C0[0]},${C0[1]} ${midOG[0]},${midOG[1]}" fill="#f4fbfa"/>
+    <svg class="tri-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('思考风格三角图','Thinking style triangle')}">
+      <polygon points="${V.gem[0]},${V.gem[1]} ${midOGem[0]},${midOGem[1]} ${C0[0]},${C0[1]} ${midGGem[0]},${midGGem[1]}" fill="#f3f7ff"/>
+      <polygon points="${V.op[0]},${V.op[1]} ${midOGem[0]},${midOGem[1]} ${C0[0]},${C0[1]} ${midOG[0]},${midOG[1]}" fill="#fff7f3"/>
+      <polygon points="${V.gpt[0]},${V.gpt[1]} ${midGGem[0]},${midGGem[1]} ${C0[0]},${C0[1]} ${midOG[0]},${midOG[1]}" fill="#f2fbfa"/>
       ${grids}
-      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOG[0]}" y2="${midOG[1]}" stroke="#cdd7d9" stroke-dasharray="4 4"/>
-      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOGem[0]}" y2="${midOGem[1]}" stroke="#cdd7d9" stroke-dasharray="4 4"/>
-      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midGGem[0]}" y2="${midGGem[1]}" stroke="#cdd7d9" stroke-dasharray="4 4"/>
-      ${isCot?`<circle cx="${C0[0]}" cy="${C0[1]}" r="48" fill="rgba(234,71,2,.05)" stroke="#f5b89e" stroke-width="1.1" stroke-dasharray="4 3"/>
-      <text x="${C0[0]}" y="${(C0[1]-34).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#c81e1e" font-weight="500">${L('独立','Distinct')}</text>`:''}
-      <polygon points="${V.gem[0]},${V.gem[1]} ${V.op[0]},${V.op[1]} ${V.gpt[0]},${V.gpt[1]}" fill="none" stroke="#859498" stroke-width="1.4"/>
-      <text x="480" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="#16348c">Gemini</text>
-      <text x="252" y="418" text-anchor="end" font-size="14" font-weight="600" fill="#7c2400">Opus</text>
-      <text x="708" y="418" text-anchor="start" font-size="14" font-weight="600" fill="#033841">GPT</text>
+      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOG[0]}" y2="${midOG[1]}" stroke="#ccd7d9" stroke-dasharray="4 4"/>
+      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOGem[0]}" y2="${midOGem[1]}" stroke="#ccd7d9" stroke-dasharray="4 4"/>
+      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midGGem[0]}" y2="${midGGem[1]}" stroke="#ccd7d9" stroke-dasharray="4 4"/>
+      ${isCot?`<circle cx="${C0[0]}" cy="${C0[1]}" r="${oodR}" fill="rgba(234,71,2,.05)" stroke="#f2b399" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="${C0[0]}" y="${(C0[1]-oodR+14).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#c81e1e" font-weight="500">${L('独立','Distinct')}</text>`:''}
+      <polygon points="${V.gem[0]},${V.gem[1]} ${V.op[0]},${V.op[1]} ${V.gpt[0]},${V.gpt[1]}" fill="none" stroke="#809297" stroke-width="1.5"/>
+      ${hasGemAnc?'':`<text x="${V.gem[0]}" y="${V.gem[1]-18}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16348c">Gemini</text>`}
+      ${hasOpAnc?'':`<text x="${(V.op[0]-16).toFixed(1)}" y="${(V.op[1]+6).toFixed(1)}" text-anchor="end" font-size="13.5" font-weight="600" fill="#7c2400">Opus</text>`}
+      ${hasGptAnc?'':`<text x="${(V.gpt[0]+16).toFixed(1)}" y="${(V.gpt[1]+6).toFixed(1)}" text-anchor="start" font-size="13.5" font-weight="600" fill="#033841">GPT</text>`}
       ${nodes}
     </svg>
   </div>`;
