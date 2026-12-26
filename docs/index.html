@@ -1436,7 +1436,7 @@ function render3dCanvas(stage, ms3){
       const dx=e.clientX-lx, dy=e.clientY-ly;
       if(Math.hypot(e.clientX-sx, e.clientY-sy)>4) moved=true;
       lx=e.clientX; ly=e.clientY;
-      vAz=dx*0.0085; vEl=dy*0.0075;
+      vAz=-dx*0.0085; vEl=dy*0.0075;
       az+=vAz;
       el=Math.max(-1.15, Math.min(1.25, el+vEl));
       schedule();
