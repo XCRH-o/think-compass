@@ -250,6 +250,13 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .msel-item .tg{margin-left:auto;flex:none;white-space:nowrap}
 
 .plot{width:100%;min-width:0;margin-top:12px}
+.c3d-wrap{position:relative;width:100%;max-width:880px;margin:0 auto;user-select:none;touch-action:none}
+.c3d-canvas{width:100%;height:440px;display:block;cursor:grab;border-radius:10px;background:#ffffff}
+.c3d-canvas.dragging{cursor:grabbing}
+.c3d-reset{position:absolute;top:8px;right:8px;padding:4px 10px;border-radius:var(--r-pill);border:1px solid var(--fog-200);background:rgba(255,255,255,.94);color:var(--ink);font:500 12px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;cursor:pointer}
+.c3d-reset:hover{border-color:var(--ink);background:#ffffff}
+.c3d-tip{position:absolute;pointer-events:none;z-index:10;padding:6px 10px;border-radius:7px;background:#ffffff;border:1px solid var(--fog-200);box-shadow:var(--shadow-pop);font:400 12px/1.45 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);white-space:nowrap;display:none}
+.c3d-tip.show{display:block}
 .plotbox{display:flex;flex-direction:column}
 .plotbox .plot{margin-top:12px}
 .metrics{gap:12px}
@@ -503,7 +510,7 @@ function renderNoticeContent(){
   if(ok) ok.textContent=L('进入图谱','Continue');
   if(b) b.innerHTML=`
     <div class="dc-item">${L('1. 说句大实话，用强模型和人类专家生成解题过程来做后训练，这在行业里就是基操。算一笔账你就明白了：借鉴其他模型在特定领域的优质数据，本质上等于借力打力，完全不值得避讳，就连头部模型也是这么干的。','1. To be completely honest, using strong models and human experts to generate reasoning traces for post-training is standard industry practice. Doing the math, drawing on high-quality domain data from other models simply amounts to leveraging existing strengths, nothing to shy away from, and frontier models do the exact same thing.')}</div>
-    <div class="dc-item">${L('2. 值得注意的是，本站只衡量思考用词和表达习惯的相似度，这只能说明写法是否接近，并不代表模型之间存在数据复用，也不等于互相学习了训练轨迹，更不能证明一方直接使用了另一方的原始数据；同样地，风格接近不等于模型能力相同，也不能证明训练数据来源一致，而两个模型看起来不像，同样不能证明训练前没有把数据进行改写与清洗。','2. Notably, this site measures similarity in thinking word choice and expression habits only. This shows how close two writing styles are, but does not indicate data reuse, does not equal shared training traces, and cannot prove one model learned from another’s raw data. Likewise, similar style does not equal identical capability and cannot prove shared training sources, and looking different does not prove data was not rewritten or filtered before training.')}</div>
+    <div class="dc-item">${L('2. 值得注意的是，本站只衡量思考用词和表达习惯的相似度，这只能说明写法是否接近，并不代表模型之间存在数据复用，也不等于互相学习了训练轨迹，更不能证明一方直接使用了另一方的原始数据；同样的，风格接近不等于模型能力相同，也不能证明训练数据来源一致，而两个模型看起来不像，同样不能证明训练前没有把数据进行改写与清洗。','2. Notably, this site measures similarity in thinking word choice and expression habits only. This shows how close two writing styles are, but does not indicate data reuse, does not equal shared training traces, and cannot prove one model learned from another’s raw data. Likewise, similar style does not equal identical capability and cannot prove shared training sources, and looking different does not prove data was not rewritten or filtered before training.')}</div>
     <div class="dc-item">${L('3. 重磅！我们得到了一个极其重要的、顶刊级别的结论！在后训练或蒸馏项目中挑选教师模型时，选择与基座思考风格接近的教师，收敛速度与稳定性会比风格差异大的教师显著提升！','3. Breakthrough! We uncovered an extraordinarily important, top-journal-grade finding! When selecting a teacher model for post-training or distillation, picking one whose thinking style matches your base model delivers dramatically smoother and faster convergence than a mismatched teacher!')}</div>
     <div class="dc-item">${L('4. 我用最简洁最直白最不绕弯子的给你解释这个现象：2026 年后网上 AI 写的东西多了，人说话也跟着变了，长得像不一定是抄的。','4. Here is the shortest, most direct explanation: after 2026, AI text flooded the web and human writing shifted toward it too. Looking similar doesn’t mean it’s copied.')}</div>
     <div class="dc-item">${L('5. We can\'t complete this request due to safety risks related to frontier LLM.','5. We can\'t complete this request due to safety risks related to frontier LLM.')}</div>`;
@@ -880,8 +887,8 @@ function ovCopy(mode){
     '3d':{
       title:L('三维分布','3D View'),
       q:L(
-        '拖动旋转三维空间，从用词简略度 X、自问自答度 Y、排版结构度 Z 三个维度查看各模型位置。',
-        'Drag to rotate across three axes: Conciseness (X), Self-Reflection (Y), and Formatting (Z).'
+        '拖动旋转、滚轮缩放三维空间，点击圆点可进模型详情，从用词简略度 X、自问自答度 Y、排版结构度 Z 查看各模型位置。',
+        'Drag to rotate, scroll to zoom, and click any model to open its dossier across Conciseness (X), Self-Reflection (Y), and Formatting (Z).'
       )
     }
   };
@@ -1217,6 +1224,250 @@ function renderPairwiseCompare(){
   });
 }
 
+function render3dCanvas(stage, ms3){
+  stage.innerHTML=`<div class="c3d-wrap" id="c3dWrap"><canvas class="c3d-canvas" id="hero3dCanvas" aria-label="${L('三维风格分布','3D style space')}"></canvas><button type="button" class="c3d-reset" id="c3dReset">${L('重置视角','Reset')}</button><div class="c3d-tip" id="c3dTip"></div></div>`;
+  const wrap=$('c3dWrap'), cv=$('hero3dCanvas'), tip=$('c3dTip'), resetBtn=$('c3dReset');
+  const ctx=cv.getContext('2d');
+  const pts=ms3.map(m=>({
+    m, name:names[m], full:label(m), col:colors[m],
+    x:val(m,'x'), y:val(m,'y'), z:val(m,'z'),
+    isOod:C.ternary[m]?.ood_verdict==='ood',
+    isAnc:D.meta[m]?.role==='Anchor'
+  }));
+  let az=-0.68, el=0.38, zoom=1.0, vAz=0, vEl=0;
+  let W=860, H=440, dpr=1, rafId=0, dragging=false, moved=false, lx=0, ly=0, sx=0, sy=0, hov=null;
+  let screenPts=[];
+
+  const resize=()=>{
+    const r=wrap.getBoundingClientRect();
+    W=Math.max(320, Math.round(r.width||860));
+    H=W<560?360:440;
+    dpr=Math.min(window.devicePixelRatio||1, 2);
+    cv.style.height=H+'px';
+    cv.width=Math.round(W*dpr);
+    cv.height=Math.round(H*dpr);
+    schedule();
+  };
+
+  const proj=(x,y,z)=>{
+    const nx=(x-50)/50, ny=(y-50)/50, nz=(z-50)/50;
+    const ca=Math.cos(az), sa=Math.sin(az), ce=Math.cos(el), se=Math.sin(el);
+    const rx=nx*ca - ny*sa;
+    const ry=nx*sa + ny*ca;
+    const fy=ry*se - nz*ce;
+    const fz=ry*ce + nz*se;
+    const camD=3.65/zoom;
+    const p=1/(camD - fz*0.72);
+    const sc=Math.min(W,H)*0.92*p;
+    return {x:W*0.5+rx*sc, y:H*0.52+fy*sc, z:fz, s:p*camD};
+  };
+
+  const drawFrame=()=>{
+    rafId=0;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+
+    // Cube corners & subtle back planes
+    const C=[
+      [0,0,0],[100,0,0],[100,100,0],[0,100,0],
+      [0,0,100],[100,0,100],[100,100,100],[0,100,100]
+    ].map(c=>proj(c[0],c[1],c[2]));
+
+    // Soft floor Z=0
+    ctx.beginPath();
+    ctx.moveTo(C[0].x,C[0].y); ctx.lineTo(C[1].x,C[1].y); ctx.lineTo(C[2].x,C[2].y); ctx.lineTo(C[3].x,C[3].y);
+    ctx.closePath();
+    ctx.fillStyle='#f6fbfa';
+    ctx.fill();
+
+    // Floor grid lines
+    ctx.strokeStyle='#e4eeee';
+    ctx.lineWidth=1;
+    for(const t of [25,50,75]){
+      const a=proj(t,0,0), b=proj(t,100,0), c=proj(0,t,0), d=proj(100,t,0);
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.moveTo(c.x,c.y); ctx.lineTo(d.x,d.y); ctx.stroke();
+    }
+
+    // Back vertical grids (choose faces furthest from camera)
+    const faces=[
+      {z:(C[0].z+C[1].z+C[5].z+C[4].z)/4, fn:t=>[proj(t,0,0),proj(t,0,100),proj(0,0,t),proj(100,0,t)]},
+      {z:(C[3].z+C[2].z+C[6].z+C[7].z)/4, fn:t=>[proj(t,100,0),proj(t,100,100),proj(0,100,t),proj(100,100,t)]},
+      {z:(C[0].z+C[3].z+C[7].z+C[4].z)/4, fn:t=>[proj(0,t,0),proj(0,t,100),proj(0,0,t),proj(0,100,t)]},
+      {z:(C[1].z+C[2].z+C[6].z+C[5].z)/4, fn:t=>[proj(100,t,0),proj(100,t,100),proj(100,0,t),proj(100,100,t)]},
+    ].sort((a,b)=>a.z-b.z).slice(0,2);
+    ctx.strokeStyle='#eef3f4';
+    ctx.lineWidth=1;
+    for(const f of faces){
+      for(const t of [25,50,75]){
+        const [p1,p2,p3,p4]=f.fn(t);
+        ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.moveTo(p3.x,p3.y); ctx.lineTo(p4.x,p4.y); ctx.stroke();
+      }
+    }
+
+    // Cube wireframe edges
+    const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    for(let i=0;i<edges.length;i++){
+      const [a,b]=edges[i];
+      ctx.beginPath(); ctx.moveTo(C[a].x,C[a].y); ctx.lineTo(C[b].x,C[b].y);
+      ctx.strokeStyle=i<4?'#c5d3d5':'#dde6e8';
+      ctx.lineWidth=i<4?1.2:1;
+      ctx.stroke();
+    }
+
+    // Primary colored axes from origin (0,0,0)
+    const axDefs=[
+      {to:[100,0,0], lblPos:[114,0,0], col:'#00a5a6', txt:L('X · 用词简略','X · Conciseness')},
+      {to:[0,100,0], lblPos:[0,114,0], col:'#ea4702', txt:L('Y · 自问自答','Y · Reflection')},
+      {to:[0,0,100], lblPos:[0,0,112], col:'#2e66fb', txt:L('Z · 排版结构','Z · Formatting')},
+    ];
+    ctx.font='600 12px "Inter",-apple-system,"PingFang SC",sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    for(const ax of axDefs){
+      const p1=proj(...ax.to), pl=proj(...ax.lblPos);
+      ctx.beginPath(); ctx.moveTo(C[0].x,C[0].y); ctx.lineTo(p1.x,p1.y);
+      ctx.strokeStyle=ax.col; ctx.lineWidth=1.8; ctx.stroke();
+      ctx.fillStyle=ax.col; ctx.fillText(ax.txt, pl.x, pl.y);
+    }
+
+    // Project & depth-sort points (back to front)
+    const mapped=pts.map(p=>{
+      const q=proj(p.x,p.y,p.z), f=proj(p.x,p.y,0);
+      return {...p, px:q.x, py:q.y, pz:q.z, ps:q.s, fx:f.x, fy:f.y};
+    }).sort((a,b)=>a.pz-b.pz);
+    screenPts=mapped;
+
+    // 1st pass: drop lines & floor shadows
+    for(const p of mapped){
+      const isH=hov===p.m;
+      ctx.save();
+      ctx.setLineDash(isH?[]:[3,3]);
+      ctx.beginPath(); ctx.moveTo(p.px,p.py); ctx.lineTo(p.fx,p.fy);
+      ctx.strokeStyle=isH?p.col:'rgba(133,148,152,0.34)';
+      ctx.lineWidth=isH?1.5:1;
+      ctx.stroke();
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(p.fx,p.fy,isH?3.2:2.2,0,Math.PI*2);
+      ctx.fillStyle=isH?p.col:'rgba(7,23,26,0.16)';
+      ctx.fill();
+    }
+
+    // 2nd pass: markers & clean haloed labels (light label-overlap nudge)
+    const placed=[];
+    ctx.font='500 11px "Inter",-apple-system,"PingFang SC",sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='bottom';
+    for(const p of mapped){
+      const isH=hov===p.m;
+      const r=(p.isAnc?7.2:6.0)*Math.max(0.82,Math.min(1.22,p.ps))*(isH?1.35:1);
+      ctx.save();
+      if(p.m==='dsv32'){
+        ctx.beginPath();
+        for(let i=0;i<3;i++){const a=i*2*Math.PI/3-Math.PI/2; const xx=p.px+Math.cos(a)*(r+2.2), yy=p.py+Math.sin(a)*(r+2.2); i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}
+        ctx.closePath();
+        ctx.fillStyle=p.col; ctx.fill();
+        ctx.strokeStyle='#ffffff'; ctx.lineWidth=1.8; ctx.stroke();
+      }else if(p.isOod){
+        const d=r+1.6;
+        ctx.beginPath(); ctx.moveTo(p.px,p.py-d); ctx.lineTo(p.px+d,p.py); ctx.lineTo(p.px,p.py+d); ctx.lineTo(p.px-d,p.py); ctx.closePath();
+        ctx.fillStyle='#ffffff'; ctx.fill();
+        ctx.strokeStyle='#ea4702'; ctx.lineWidth=2.1; ctx.stroke();
+      }else{
+        ctx.beginPath(); ctx.arc(p.px,p.py,r,0,Math.PI*2);
+        ctx.fillStyle=p.col; ctx.fill();
+        ctx.strokeStyle='#ffffff'; ctx.lineWidth=isH?2.4:1.8; ctx.stroke();
+      }
+      ctx.restore();
+
+      // Label placement with light vertical nudge
+      const lw=ctx.measureText(p.name).width+8;
+      let ly=p.py-r-4;
+      for(let tries=0;tries<4;tries++){
+        if(!placed.some(b=>Math.abs(p.px-b.x)<(lw+b.w)/2 && Math.abs(ly-b.y)<13)) break;
+        ly-=13;
+      }
+      placed.push({x:p.px,y:ly,w:lw});
+      ctx.lineWidth=3.2; ctx.lineJoin='round'; ctx.strokeStyle='rgba(255,255,255,0.92)';
+      ctx.strokeText(p.name, p.px, ly);
+      ctx.fillStyle=isH?'#07171a':(p.isOod&&p.m!=='dsv32'?'#b93800':'#1e292c');
+      ctx.fillText(p.name, p.px, ly);
+    }
+
+    // Gentle inertia decay (stops automatically at rest -> 0 idle CPU)
+    if(!dragging && (Math.abs(vAz)>0.0008 || Math.abs(vEl)>0.0008)){
+      az+=vAz;
+      el=Math.max(-1.15, Math.min(1.25, el+vEl));
+      vAz*=0.90; vEl*=0.90;
+      rafId=requestAnimationFrame(drawFrame);
+    }
+  };
+
+  const schedule=()=>{ if(!rafId) rafId=requestAnimationFrame(drawFrame); };
+
+  const updateHover=(ev)=>{
+    const rect=cv.getBoundingClientRect();
+    const mx=ev.clientX-rect.left, my=ev.clientY-rect.top;
+    let best=null, bestD=24;
+    for(let i=screenPts.length-1;i>=0;i--){
+      const p=screenPts[i], d=Math.hypot(mx-p.px, my-p.py);
+      if(d<bestD){ bestD=d; best=p; }
+    }
+    const next=best?best.m:null;
+    if(next!==hov){ hov=next; cv.style.cursor=best?'pointer':'grab'; schedule(); }
+    if(best){
+      tip.textContent=`${best.name} · X ${fmt(best.x,1)} · Y ${fmt(best.y,1)} · Z ${fmt(best.z,1)}`;
+      tip.classList.add('show');
+      const tx=Math.max(8, Math.min(W-tip.offsetWidth-8, best.px+12));
+      const ty=Math.max(8, best.py-34);
+      tip.style.left=tx.toFixed(0)+'px';
+      tip.style.top=ty.toFixed(0)+'px';
+    }else{
+      tip.classList.remove('show');
+    }
+  };
+
+  cv.addEventListener('pointerdown',e=>{
+    dragging=true; moved=false; vAz=0; vEl=0;
+    lx=sx=e.clientX; ly=sy=e.clientY;
+    cv.classList.add('dragging');
+    tip.classList.remove('show');
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(dragging){
+      const dx=e.clientX-lx, dy=e.clientY-ly;
+      if(Math.hypot(e.clientX-sx, e.clientY-sy)>4) moved=true;
+      lx=e.clientX; ly=e.clientY;
+      vAz=dx*0.0085; vEl=dy*0.0075;
+      az+=vAz;
+      el=Math.max(-1.15, Math.min(1.25, el+vEl));
+      schedule();
+    }else{
+      updateHover(e);
+    }
+  });
+  const endDrag=e=>{
+    if(!dragging) return;
+    dragging=false;
+    cv.classList.remove('dragging');
+    if(cv.hasPointerCapture(e.pointerId)) cv.releasePointerCapture(e.pointerId);
+    if(!moved && hov){ location.hash='#model/'+hov; return; }
+    schedule();
+  };
+  cv.addEventListener('pointerup',endDrag);
+  cv.addEventListener('pointercancel',endDrag);
+  cv.addEventListener('pointerleave',()=>{ if(!dragging){ hov=null; tip.classList.remove('show'); schedule(); } });
+  cv.addEventListener('wheel',e=>{
+    e.preventDefault();
+    zoom=Math.max(0.72, Math.min(1.65, zoom*(1-e.deltaY*0.001)));
+    schedule();
+  },{passive:false});
+  resetBtn.addEventListener('click',()=>{ az=-0.68; el=0.38; zoom=1.0; vAz=0; vEl=0; schedule(); });
+
+  const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;
+  if(ro) ro.observe(wrap);
+  resize();
+  stage._cleanup3d=()=>{ if(rafId) cancelAnimationFrame(rafId); if(ro) ro.disconnect(); };
+}
+
 function renderHeroStage(mode, keepSel=false){
   ovMode=mode;
   if(!keepSel) hideOvTipNow();
@@ -1225,14 +1476,12 @@ function renderHeroStage(mode, keepSel=false){
   const ah=$('ovAsideHead');
   if(ah) ah.innerHTML=`<h2>${copy.title}</h2>${qMark(copy.q)}`;
   const stage=$('heroStage');
+  if(stage._cleanup3d){ stage._cleanup3d(); stage._cleanup3d=null; }
   if(mode==='map'){ renderPairwiseCompare(); return; }
   if(mode==='3d'){
     const ms3=visCot();
     if(!ms3.length){ stage.innerHTML=`<div class="notice">${L('请先在上方筛选至少 1 个模型。','Select at least 1 model above.')}</div>`; return; }
-    stage.innerHTML=`<div class="plot" id="hero3d" style="margin-top:0"></div>`;
-    const coord=k=>({...axis,range:[-5,105],title:axMeta(k)[0],backgroundcolor:'#f7fcfb'});
-    const traces=ms3.map(m=>({type:'scatter3d',mode:'markers+text',x:[val(m,'x')],y:[val(m,'y')],z:[val(m,'z')],text:[names[m]],textfont:{size:11,color:colors[m]},textposition:'top center',marker:{color:colors[m],size:7,line:{color:'#fff',width:1}},hovertemplate:`${label(m)}<br>${xyz(m)}<extra></extra>`}));
-    plot('hero3d',traces,{scene:{xaxis:coord('x'),yaxis:coord('y'),zaxis:coord('z'),camera:{eye:{x:1.5,y:1.4,z:1.1}}},margin:{t:0,l:0,r:0,b:0}},420);
+    render3dCanvas(stage, ms3);
     return;
   }
 
@@ -1265,11 +1514,27 @@ function renderHeroStage(mode, keepSel=false){
   const isCot=mode==='cot', t=D[mode].ternary, ms=(isCot?visCot():visBody());
   const V={gem:[480,48], op:[270,411.73], gpt:[690,411.73]};
   const C0=[480,290.49];
+  const gap=C.anchor_min_gap||1.24;
   const pos=m=>{
     const q=t[m];
-    const wg=q.tri_gpt??q.p_gpt, wo=q.tri_opus??q.p_opus, wgm=q.tri_gemini??q.p_gemini;
-    const wc=Math.max(0, 1 - wg - wo - wgm);
-    return [wgm*V.gem[0]+wo*V.op[0]+wg*V.gpt[0]+wc*C0[0], wgm*V.gem[1]+wo*V.op[1]+wg*V.gpt[1]+wc*C0[1]];
+    if(!isCot){
+      const wg=q.tri_gpt??q.p_gpt, wo=q.tri_opus??q.p_opus, wgm=q.tri_gemini??q.p_gemini;
+      const wc=Math.max(0, 1 - wg - wo - wgm);
+      return [wgm*V.gem[0]+wo*V.op[0]+wg*V.gpt[0]+wc*C0[0], wgm*V.gem[1]+wo*V.op[1]+wg*V.gpt[1]+wc*C0[1]];
+    }
+    const ag=q.aff_gpt??0, ao=q.aff_opus??0, am=q.aff_gemini??0;
+    const top1=Math.max(ag,ao,am);
+    // Subtract shared cross-pole floor so multi-pole non-OOD models (e.g. Kimi 3.2F) stay in their dominant sector
+    const base=q.ood_verdict==='anchor'?Math.min(ag,ao,am):Math.max(14,Math.min(ag,ao,am)*0.95);
+    const eg=Math.max(0,ag-base), eo=Math.max(0,ao-base), em=Math.max(0,am-base), esum=eg+eo+em;
+    const dg=esum>1e-6?eg/esum:1/3, do_=esum>1e-6?eo/esum:1/3, dm=esum>1e-6?em/esum:1/3;
+    const tx=dm*V.gem[0]+do_*V.op[0]+dg*V.gpt[0], ty=dm*V.gem[1]+do_*V.op[1]+dg*V.gpt[1];
+    // Combine max-pole affinity with continuous off-plane damping (minBD & orthBD) so OOD models land inside the center circle
+    const affPull=Math.pow(Math.max(0,(top1-22)/78),1.05);
+    const mbd=q.ood_min_bd??0, orth=q.orth_bd??0;
+    const pen=3.2*Math.pow(Math.max(0,mbd/gap-0.72),2)+3.6*Math.pow(Math.max(0,orth-0.80),2);
+    const scale=affPull/(1+pen);
+    return [C0[0]+(tx-C0[0])*scale, C0[1]+(ty-C0[1])*scale];
   };
 
   let grids='';
@@ -1287,11 +1552,13 @@ function renderHeroStage(mode, keepSel=false){
   const midGGem=[(V.gpt[0]+V.gem[0])/2, (V.gpt[1]+V.gem[1])/2];
 
   const offCot={
-    opus_raw:[-28,28], minimax_m4:[-48,-22], glm53:[-42,-52],
-    dsr1_tales:[-44,-64], ds1017:[-14,40], dsr1_qa:[-24,-46],
-    gemini4_neon:[0,28], dsv32:[8,-56], ds1214:[62,-26], hy4:[-8,42],
-    kimi_k31:[22,38], kimi_k32_flash:[64,-10], gpt6_astra_raw:[-26,-34], gpt61_sol:[26,28],
-    qwen4_max:[28,-48], qwen38_27b:[-52,-76], qwen38_max:[54,-18], glm54:[-60,8], mimo_v26_flash:[46,-40]
+    opus_raw:[-66,18], minimax_m4:[-92,-16], glm53:[-102,-40],
+    dsr1_tales:[118,-36], ds1017:[-4,66], dsr1_qa:[126,-8],
+    gemini4_neon:[0,30], dsv32:[-98,-54], ds1214:[62,-18], hy4:[14,72],
+    kimi_k31:[46,42], kimi_k32_flash:[68,-12], gpt6_astra_raw:[48,-24], gpt61_sol:[34,26],
+    qwen4_max:[-88,36], qwen38_27b:[-108,-68], qwen38_max:[-112,-46], glm54:[-88,62],
+    mimo_v26_flash:[-126,-16], qwen4_35b_a3b:[-118,8],
+    amazon_ergo:[-96,-80], muse_glimmer:[128,18], muse_glimmer15:[116,44]
   };
   const offBody={
     opus55_tb4:[-42,24], opus5_tb4:[-54,-10], minimax_m4:[-64,6], glm53:[-64,-12],
@@ -1302,26 +1569,29 @@ function renderHeroStage(mode, keepSel=false){
   };
   const offMap=isCot?offCot:offBody;
 
+  const coordsMap=new Map(ms.map(m=>[m,pos(m)]));
   const placedPills=[
     {x:480,y:26,w:96,h:28},
     {x:220,y:414,w:92,h:28},
     {x:740,y:414,w:92,h:28},
+    ...(isCot?[{x:C0[0],y:C0[1]-36,w:50,h:18}]:[]),
+    ...ms.map(m=>{const [mx,my]=coordsMap.get(m); return {x:mx,y:my,w:18,h:18};}),
   ];
-  const collides=(tx,ty,pw)=>tx-pw/2<14||tx+pw/2>946||ty<48||ty>452||placedPills.some(p=>Math.abs(tx-p.x)<(pw+p.w)/2+5 && Math.abs(ty-p.y)<((p.h||22)+22)/2+2);
+  const collides=(tx,ty,pw)=>tx-pw/2<12||tx+pw/2>948||ty<44||ty>444||placedPills.some(p=>Math.abs(tx-p.x)<(pw+p.w)/2+5 && Math.abs(ty-p.y)<((p.h||22)+22)/2+3);
   let nodes='';
   for(const m of ms){
-    const [x,y]=pos(m), q=t[m], ood=q.ood_min_bd??q.min_anchor_bd??0;
+    const [x,y]=coordsMap.get(m), q=t[m], ood=q.ood_min_bd??q.min_anchor_bd??0;
     const isAnc=D.meta[m].role==='Anchor';
     const isOod=isCot && q.ood_verdict==='ood';
     const rDot=isAnc?7.5:6;
-    const rHalo=ood>0.05?(isOod?Math.min(28,10+ood*10):Math.min(18,8+ood*7)):0;
+    const rHalo=ood>0.05?(isOod?Math.min(18,8+ood*5):Math.min(16,7+ood*6)):0;
     const short=names[m], pillW=Math.max(54,short.length*7.3+18);
     let [ox,oy]=offMap[m]||[0,-26];
     if(!offMap[m] || collides(x+ox,y+oy,pillW)){
       let found=false;
-      for(const rad of [28,42,56,72,88]){
-        for(let ai=0;ai<12;ai++){
-          const ang=(ai*30-90)*Math.PI/180, cx=Math.cos(ang)*rad, cy=Math.sin(ang)*rad;
+      for(const rad of [30,48,68,90,114,140,168,198]){
+        for(let ai=0;ai<24;ai++){
+          const ang=(ai*15-90)*Math.PI/180, cx=Math.cos(ang)*rad, cy=Math.sin(ang)*rad;
           if(!collides(x+cx,y+cy,pillW)){ [ox,oy]=[cx,cy]; found=true; break; }
         }
         if(found) break;
@@ -1359,8 +1629,8 @@ function renderHeroStage(mode, keepSel=false){
       <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOG[0]}" y2="${midOG[1]}" stroke="#cdd7d9" stroke-dasharray="4 4"/>
       <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOGem[0]}" y2="${midOGem[1]}" stroke="#cdd7d9" stroke-dasharray="4 4"/>
       <line x1="${C0[0]}" y1="${C0[1]}" x2="${midGGem[0]}" y2="${midGGem[1]}" stroke="#cdd7d9" stroke-dasharray="4 4"/>
-      <circle cx="${C0[0]}" cy="${C0[1]}" r="52" fill="rgba(234,71,2,.05)" stroke="#f5b89e" stroke-width="1.1" stroke-dasharray="4 3"/>
-      <text x="${C0[0]}" y="${C0[1]+4}" text-anchor="middle" font-size="11" fill="#c81e1e" font-weight="500">${L('独立','Distinct')}</text>
+      ${isCot?`<circle cx="${C0[0]}" cy="${C0[1]}" r="48" fill="rgba(234,71,2,.05)" stroke="#f5b89e" stroke-width="1.1" stroke-dasharray="4 3"/>
+      <text x="${C0[0]}" y="${(C0[1]-34).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#c81e1e" font-weight="500">${L('独立','Distinct')}</text>`:''}
       <polygon points="${V.gem[0]},${V.gem[1]} ${V.op[0]},${V.op[1]} ${V.gpt[0]},${V.gpt[1]}" fill="none" stroke="#859498" stroke-width="1.4"/>
       <text x="480" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="#16348c">Gemini</text>
       <text x="252" y="418" text-anchor="end" font-size="14" font-weight="600" fill="#7c2400">Opus</text>
@@ -2410,8 +2680,8 @@ function methodView(){
     <span class="kicker">DESIGN PRINCIPLE 02 · SCORING FORMULA</span>
     <h2>${L('三极独立相似度公式（0–100%，不强行归一）','Decoupled Tri-Anchor Scoring Formula (0–100%, Unnormalized)')}</h2>
     <p>${L(
-      '对任意含原生 RAW CoT 的模型 <code>m</code> 与三家基准锚点 <code>a ∈ {GPT-6.1, Opus 5 RAW, Gemini 4 Neon}</code>，彼此独立打分，不要求三项加起来等于 100%。每一极的相似度由空间接近度与特征过滤做几何乘积得出；在三角图里，超出通用英语底噪 22% 的部分才产生向顶点的拉力，三项都低时落入中央的低贴合独立区：',
-      'Every model <code>m</code> with native RAW CoT is scored independently against each anchor <code>a ∈ {GPT-6.1, Opus 5 RAW, Gemini 4 Neon}</code> without forcing scores to sum to 100%. Each pole combines spatial proximity and a per-anchor signature filter via a geometric product; on the triangle map, only affinity above 22% pulls toward a vertex, so low-affinity models settle inside the central OOD zone:'
+      '对任意含原生 RAW CoT 的模型 <code>m</code> 与三家基准锚点 <code>a ∈ {GPT-6.1, Opus 5 RAW, Gemini 4 Neon}</code>，彼此独立打分，不要求三项加起来等于 100%。每一极的相似度由空间接近度与特征过滤做几何乘积得出；在三角图里，方向由三家相似度的相对优势决定，距中心的远近同时受最高相似度与平面外距离衰减共同控制：离三家平面越远的独立模型会自然收回中央「独立」圈内，而非独立模型落在外围对应区域：',
+      'Every model <code>m</code> with native RAW CoT is scored independently against each anchor <code>a ∈ {GPT-6.1, Opus 5 RAW, Gemini 4 Neon}</code> without forcing scores to sum to 100%. Each pole combines spatial proximity and a per-anchor signature filter via a geometric product; on the triangle map, direction reflects relative pole advantage while radial distance combines peak affinity with continuous off-plane damping (minBD and orthBD), so independent models settle inside the central Distinct circle while non-OOD models stay outside in their matching sector:'
     )}</p>
     <div class="formula">
       <b>${L('① 空间接近度 Core(m, a)','① Spatial Proximity Core(m, a)')}</b><br>
