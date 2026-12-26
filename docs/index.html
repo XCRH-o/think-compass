@@ -107,9 +107,18 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 /* Segmented Controls (Single Uniform Text Style) */
 .controls{gap:8px}
 .controls-seg{display:inline-flex;align-items:center;gap:2px;background:#e8efef;padding:3px;border-radius:9px;flex-wrap:wrap;border:1px solid #dfe7e7}
-.controls-seg button{border:none;background:transparent;border-radius:var(--r-btn);padding:6px 13px;font-size:13px;font-weight:500;color:var(--ink);line-height:1.35}
+.controls-seg button{border:none;background:transparent;border-radius:var(--r-btn);padding:6px 13px;font-size:13px;font-weight:500;color:var(--fog-900);line-height:1.35;transition:color .2s ease}
 .controls-seg button:hover{color:var(--teal-700);border-color:transparent}
-.controls-seg button.on{background:#ffffff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(7,23,26,.1)}
+.controls-seg button.on,.controls-seg button.on:hover{background:#ffffff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(7,23,26,.1)}
+/* Gliding Segmented Pill Sliders (.nav-pills, .lang-sw, .controls-seg) */
+.nav-pills,.lang-sw,.controls-seg{position:relative}
+.nav-pills a,.lang-sw button,.controls-seg button{position:relative;z-index:1}
+.nav-pills a.on:hover,.lang-sw button.on:hover{color:#ffffff}
+.seg-thumb{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:var(--r-pill);background:var(--ink);transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1);will-change:transform,width}
+.controls-seg .seg-thumb{border-radius:var(--r-btn);background:#ffffff;box-shadow:0 1px 3px rgba(7,23,26,.11),0 0 0 .5px rgba(7,23,26,.04)}
+.seg-thumb.no-anim{transition:none !important}
+.nav-pills.has-thumb a.on,.lang-sw.has-thumb button.on{background:transparent !important}
+.controls-seg.has-thumb button.on,.controls-seg.has-thumb button.on:hover{background:transparent !important;box-shadow:none !important}
 
 .tag,.chip{display:inline-flex;align-items:center;gap:5px;background:var(--fog-50);padding:4px 10px;border-radius:var(--r-pill);font-size:12px;color:var(--fog-900);border:1px solid transparent}
 .chip{background:#fff;border-color:var(--fog-200);font-size:12.5px}
@@ -196,7 +205,7 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .v1-cta:active{transform:scale(.98)}
 @keyframes v1Swap{from{opacity:.48;transform:translateY(2px)}to{opacity:1;transform:none}}
 .v1-swap{animation:v1Swap .22s cubic-bezier(.22,1,.36,1)}
-@media(prefers-reduced-motion:reduce){.v1-fill,.tri-tip-dot,.tri-node,.tri-pill,.v1-chip,.v1-cta,.v1-swap{transition:none !important;animation:none !important}}
+@media(prefers-reduced-motion:reduce){.v1-fill,.tri-tip-dot,.tri-node,.tri-pill,.v1-chip,.v1-cta,.v1-swap,.seg-thumb{transition:none !important;animation:none !important}}
 .ruler-bar{display:none;min-height:36px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:7px 12px;border-radius:8px;background:#ffffff;border:1px solid var(--fog-200);font:400 13px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .ruler-bar.active{display:flex}
 .ruler-bar.pinned{border-color:var(--ink)}
@@ -543,6 +552,8 @@ function applyChromeLang(){
   });
   renderNoticeContent();
   initJump();
+  document.querySelectorAll('.lang-sw').forEach(sw=>syncSegSlider(sw, false));
+  syncSegSlider(document.querySelector('header .nav-pills'), false);
 }
 const _defGroups={warm:['opus_raw','opus5_tb4','opus55_tb4','glm53','glm54','minimax_m4','qwen4_max','qwen4_35b_a3b','qwen38_27b','qwen38_max','mimo_v26_flash','dsr1_tb','dsv32','ds1017'],ice:['gpt61_sol','gpt6_astra_raw','gpt6_astra_tb4','gpt62_sol_tb4','kimi_k31','ds1214','hy4'],iris:['gemini4_neon','gemini4_argon','muse_wonder','kimi_k32_flash']};
 const _defNames={dsr1_tb:'DS-R1',dsv32:'DS-V3.2',ds1017:'DS-1017',ds1214:'DS-1214',gpt61_sol:'GPT 6.1',gpt6_astra_raw:'Astra RAW',gpt6_astra_tb4:'Astra TB4',gpt62_sol_tb4:'GPT 6.2',opus_raw:'Opus 5 RAW',opus5_tb4:'Opus 5',opus55_tb4:'Opus 5.5',gemini4_neon:'Gemini Neon',gemini4_argon:'Gemini Argon',kimi_k31:'Kimi',kimi_k32_flash:'Kimi 3.2F',glm53:'GLM 5.3',glm54:'GLM 5.4',hy4:'Hunyuan 4',minimax_m4:'M4',muse_wonder:'Muse 1.0',qwen4_max:'Qwen4 Max',qwen38_27b:'Qwen3.8 27B',qwen38_max:'Qwen3.8 Max',mimo_v26_flash:'MiMo 2.6F'};
@@ -599,6 +610,33 @@ const axes={x:'x_compress',y:'y_introspect',z:'z_structure'};
 const val=(m,k)=>C.axes_3d[m][axes[k]];
 const xyz=m=>Object.keys(axes).map(k=>k.toUpperCase()+' '+fmt(val(m,k))).join(' · ');
 const controls=(key,items,activeVal)=>{const keys=Object.keys(items);const cur=(activeVal!==undefined&&items[activeVal]!==undefined)?activeVal:keys[0];return `<div class="controls-seg">${Object.entries(items).map(([v,l])=>`<button type="button" data-key="${key}" data-v="${v}" class="${v===cur?'on':''}" aria-pressed="${v===cur}">${l}</button>`).join('')}</div>`;};
+function syncSegSlider(box, instant=false){
+  if(!box) return;
+  const active=box.querySelector(':scope > .on');
+  if(!active || !active.offsetWidth) return;
+  let thumb=box.querySelector(':scope > .seg-thumb');
+  const isNew=!thumb;
+  if(isNew){
+    thumb=document.createElement('span');
+    thumb.className='seg-thumb no-anim';
+    thumb.setAttribute('aria-hidden','true');
+    box.insertBefore(thumb, box.firstChild);
+    box.classList.add('has-thumb');
+  }
+  const snap=instant || isNew || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(snap) thumb.classList.add('no-anim');
+  else thumb.classList.remove('no-anim');
+  thumb.style.width=active.offsetWidth+'px';
+  thumb.style.height=active.offsetHeight+'px';
+  thumb.style.transform=`translate3d(${active.offsetLeft}px,${active.offsetTop}px,0)`;
+  if(snap){
+    void thumb.offsetWidth;
+    thumb.classList.remove('no-anim');
+  }
+}
+function syncAllSliders(instant=false, rootEl=document){
+  rootEl.querySelectorAll('.nav-pills, .lang-sw, .controls-seg').forEach(b=>syncSegSlider(b, instant));
+}
 const axis={gridcolor:'#e1e9ea',zerolinecolor:'#859498',automargin:true};
 function _hexRgb(h){const m=String(h||'#00a5a6').replace('#','');const n=m.length===3?m.split('').map(c=>c+c).join(''):m;return [parseInt(n.slice(0,2),16)||0,parseInt(n.slice(2,4),16)||0,parseInt(n.slice(4,6),16)||0];}
 function _interpScale(sc,r){
@@ -3038,10 +3076,12 @@ function route(overrideHash,keepSel=false){
   const raw=h.slice(1), [view,sub]=raw.split('/');
   const navKey=(view==='model'||view==='compare'||view==='method')?view:'overview';
   document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+navKey));
+  syncSegSlider(document.querySelector('header .nav-pills'), false);
   if(view==='model') modelView(sub||activeModel,keepSel);
   else if(view==='compare') compareView(sub,keepSel);
   else if(view==='method') methodView();
   else overview(keepSel);
+  syncAllSliders(true, page);
   if(!keepSel) window.scrollTo({top:0,behavior:'instant'});
 }
 function setLang(next){
@@ -3112,6 +3152,7 @@ page.addEventListener('click',e=>{
   if(!btn) return;
   const k=btn.dataset.key, v=btn.dataset.v;
   btn.parentElement.querySelectorAll('button').forEach(b=>{const on=b===btn;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  syncSegSlider(btn.parentElement, false);
   if(k==='ovMode') renderHeroStage(v);
   else if(k==='rulerMode') renderParallelAxes(v);
   else if(k==='mHist') drawModelHistPlot(activeModel,v);
@@ -3149,6 +3190,7 @@ function openNoticeModal(){
   if(chk) chk.checked=readNoticePref();
   m.classList.add('open');
   document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>m.querySelectorAll('.lang-sw').forEach(sw=>syncSegSlider(sw, true)));
 }
 function closeNoticeModal(){
   const m=$('noticeModal'), chk=$('dcDontShow');
@@ -3169,9 +3211,12 @@ function initNoticeModal(){
 }
 
 window.addEventListener('hashchange',()=>route());
+window.addEventListener('resize',()=>syncAllSliders(true),{passive:true});
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>syncAllSliders(true));
 applyChromeLang();
 initLangSwitch();
 initQTip();
 route();
+syncAllSliders(true);
 initNoticeModal();
 </script></body></html>
