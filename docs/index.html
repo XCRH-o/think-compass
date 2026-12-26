@@ -8,18 +8,19 @@
 <title>ThinkCompass · 大模型思考风格研究图谱</title>
 <style>
 :root{
-  --bg:#f4f7f6;--surface:#ffffff;--paper:#f7fcfb;
-  --fog-25:#f7fcfb;--fog-50:#f1f3f4;--fog-100:#e1e9ea;--fog-200:#cdd7d9;--fog-300:#bdc5c7;
-  --fog-500:#859498;--fog-700:#5d6a6d;--fog-800:#4b575a;--fog-900:#3b4547;--fog-950:#2c3335;
-  --ink:#000000;--ink-deep:#07171a;--muted:#5c737b;--soft:#5c737b;
-  --line:#e1e9ea;--line-strong:#cdd7d9;
-  --teal-50:#ebf5f4;--teal-200:#74f0e0;--teal-300:#30dacf;--teal-500:#00a5a6;--teal-700:#04777e;--teal-900:#044c56;--teal-950:#033841;
-  --orange-500:#ea4702;--blue-500:#2e66fb;--lilac-800:#732db9;--green-600:#00692a;
-  --good-bg:#f4ffef;--good-fg:#00692a;--warn-bg:#fffbeb;--warn-fg:#92400e;--bad-bg:#fff2f0;--bad-fg:#c81e1e;
-  --accent:#04777e;--violet:#04777e;--pill:#ebf5f4;--title:#033841;
-  --shadow-tip:0 5px 15px -3px rgba(7,23,26,.14),0 1px 3px rgba(7,23,26,.06);
-  --shadow-pop:0 10px 28px -4px rgba(7,23,26,.14),0 2px 6px rgba(7,23,26,.06);
-  --r-card:10px;--r-ctrl:8px;--r-btn:6px;--r-pill:999px;
+  --bg:#f4f6f6;--surface:#ffffff;--paper:#f7f9f9;
+  --fog-25:#f7f9f9;--fog-50:#eef2f3;--fog-100:#e2e9ea;--fog-200:#cfd9db;--fog-300:#bcc8ca;
+  --fog-500:#7d8f94;--fog-700:#52666c;--fog-800:#425358;--fog-900:#2d3b3f;--fog-950:#142326;
+  --ink:#101c20;--ink-deep:#0c171b;--muted:#52666c;--soft:#52666c;
+  --line:#e2e9ea;--line-strong:#cfd9db;
+  --teal-50:#eaf4f4;--teal-200:#74e4de;--teal-300:#30cfc7;--teal-500:#008f91;--teal-700:#04777e;--teal-900:#044c56;--teal-950:#033841;
+  --orange-500:#d94a13;--blue-500:#3867ea;--lilac-800:#8b3d88;--green-600:#00692a;
+  --indep-col:#8b3d88;--indep-soft:rgba(139,61,136,.055);--indep-ring:#c89cc6;
+  --good-bg:#f4ffef;--good-fg:#00692a;--warn-bg:#fffbeb;--warn-fg:#92400e;--bad-bg:#fdf4ff;--bad-fg:#7a3077;
+  --accent:#007f83;--violet:#8b3d88;--pill:#eaf4f4;--title:#033841;
+  --shadow-tip:0 5px 15px -3px rgba(16,28,32,.11),0 1px 3px rgba(16,28,32,.05);
+  --shadow-pop:0 12px 30px -6px rgba(16,28,32,.14),0 2px 6px rgba(16,28,32,.06);
+  --r-card:12px;--r-ctrl:7px;--r-btn:7px;--r-pill:999px;
 }
 *{box-sizing:border-box}
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -36,24 +37,24 @@ button:hover,select:hover,.chip:hover{border-color:var(--teal-700);color:var(--i
 /* Epoch AI Masthead & Floating Pill Navigation */
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.90);backdrop-filter:blur(10px);border-bottom:1px solid #e2e9e9}
 nav,main,.ep-footer-in{width:min(1320px,92%);margin:auto}
-nav,.row,.controls,.tags,.groups,.bridge,.rail{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-nav{min-height:68px;justify-content:space-between;gap:16px}
-.brand{font:700 15.5px/1 "Inter",-apple-system,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-deep);display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.brand-tag{font:600 10px/1 "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-700);background:var(--teal-50);padding:4px 8px;border-radius:var(--r-pill);border:1px solid #cce8e6}
-.nav-pills{display:inline-flex;align-items:center;gap:3px;background:var(--fog-50);padding:4px;border-radius:var(--r-pill);border:1px solid #e9eeee}
-.nav-pills a{padding:7px 16px;border-radius:var(--r-pill);font-size:13.5px;font-weight:600;color:var(--fog-900);border:none;transition:background .15s,color .15s;white-space:nowrap}
+.row,.controls,.tags,.groups,.bridge,.rail{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:64px;gap:16px}
+.brand{justify-self:start;font:700 15px/1 "Inter",-apple-system,sans-serif;letter-spacing:.085em;text-transform:uppercase;color:var(--ink-deep);display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.brand-tag{font:600 10px/1 "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-700);background:var(--teal-50);padding:4px 8px;border-radius:4px;border:1px solid #cce8e6}
+.nav-pills{justify-self:center;display:inline-flex;align-items:center;gap:3px;background:var(--fog-50);padding:4px;border-radius:var(--r-pill);border:1px solid var(--fog-100)}
+.nav-pills a{padding:7px 16px;border-radius:var(--r-pill);font-size:13.5px;font-weight:600;color:var(--fog-800);border:none;transition:color .18s ease;white-space:nowrap}
 .nav-pills a:hover{color:var(--teal-700)}
-.nav-pills a.on{background:var(--ink);color:#ffffff}
-nav select{min-width:170px;max-width:225px;border-color:var(--fog-200);border-radius:var(--r-pill);padding:7px 14px;font-size:13px;color:var(--fog-900);background:#fff}
-.nav-right{display:inline-flex;align-items:center;gap:8px}
-.lang-sw{display:inline-flex;align-items:center;gap:2px;background:var(--fog-50);padding:3px;border-radius:var(--r-pill);border:1px solid #e9eeee;flex:none}
-.lang-sw button{border:none;background:transparent;border-radius:var(--r-pill);padding:5px 10px;font-size:12px;font-weight:600;color:var(--fog-800);line-height:1.1;transition:background .14s,color .14s}
+.nav-pills a.on{background:#ffffff;color:var(--ink)}
+nav select{min-width:155px;max-width:210px;border-color:var(--fog-200);border-radius:var(--r-btn);padding:6px 12px;font-size:13px;color:var(--fog-900);background:#fff}
+.nav-right{justify-self:end;display:inline-flex;align-items:center;gap:8px}
+.lang-sw{display:inline-flex;align-items:center;gap:2px;background:var(--fog-50);padding:3px;border-radius:var(--r-btn);border:1px solid var(--fog-100);flex:none}
+.lang-sw button{border:none;background:transparent;border-radius:5px;padding:5px 10px;font-size:12px;font-weight:600;color:var(--fog-700);line-height:1.1;transition:color .18s ease}
 .lang-sw button:hover{color:var(--teal-700)}
-.lang-sw button.on{background:var(--ink);color:#ffffff}
+.lang-sw button.on{background:#ffffff;color:var(--ink)}
 .lang-sw.sm button{padding:4px 8px;font-size:11.5px}
 
 /* Epoch AI Editorial Typography & Rhythm */
-main{padding:28px 0 88px}
+main{padding:26px 0 52px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{color:var(--ink);font-weight:600}
 h1{font-size:clamp(30px,3.6vw,44px);line-height:1.14;letter-spacing:-.035em;font-weight:700}
@@ -70,26 +71,31 @@ small,.note,.lead{color:var(--muted);font-size:13px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid>*,.stack>*{min-width:0}
 
-/* Version 1 Editorial Masthead */
-.ep-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:0 0 18px}
-.ep-hero-title{display:inline-flex;align-items:center;gap:6px}
-.ep-hero h1{font-size:clamp(24px,2.8vw,30px);letter-spacing:-.028em;line-height:1.18;color:var(--ink)}
+/* Scientific Instrument Masthead */
+.ep-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:2px 0 20px}
+.ep-hero-title{display:inline-flex;align-items:center;gap:7px}
+.ep-hero h1{font-size:clamp(24px,2.7vw,30px);letter-spacing:-.022em;line-height:1.2;color:var(--ink)}
+:lang(zh-CN) .ep-hero h1{letter-spacing:.012em}
 .ep-hero-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
-/* Version 1 Unified Gallery Frame (Left Large Stage + Right Always-Live Spotlight) */
+/* Unified Instrument Frame (Left Engineering Canvas + Right Live Inspector) */
 .ep-sec{position:relative;padding-top:0;margin-top:0}
-.ep-split{background:#ffffff;border:1px solid #dde5e6;border-radius:16px;box-shadow:0 1px 2px rgba(7,23,26,.03),0 16px 40px -20px rgba(7,23,26,.09);display:grid;grid-template-columns:minmax(0,1.85fr) 330px;grid-template-areas:"stage panel";gap:0;align-items:stretch;overflow:hidden}
-.ep-stage{grid-area:stage;min-width:0;padding:20px 24px 16px;background:radial-gradient(circle at 50% 42%,#fbfefd 0%,#ffffff 72%);display:flex;flex-direction:column;justify-content:center}
-.ep-aside-head{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.ep-split{background:#ffffff;border:1px solid var(--fog-100);border-radius:14px;box-shadow:0 1px 2px rgba(16,28,32,.025),0 14px 36px -22px rgba(16,28,32,.09);display:grid;grid-template-columns:minmax(0,1.92fr) 332px;grid-template-areas:"stage panel";gap:0;align-items:stretch;overflow:hidden}
+.ep-stage{position:relative;grid-area:stage;min-width:0;padding:16px 22px 14px;background:#ffffff;display:flex;flex-direction:column;justify-content:center}
+.ep-stage::before{content:'';position:absolute;inset:12px;pointer-events:none;background-image:radial-gradient(rgba(45,90,95,.075) .75px,transparent .75px);background-size:18px 18px;-webkit-mask-image:radial-gradient(ellipse 76% 74% at 50% 50%,#000 35%,transparent 96%);mask-image:radial-gradient(ellipse 76% 74% at 50% 50%,#000 35%,transparent 96%)}
+.ep-stage>*{position:relative;z-index:1}
+.ep-aside-head{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.ep-aside-head.hidden{display:none}
 .ep-aside-head h2{font-size:14px;line-height:1.35;letter-spacing:-.01em;font-weight:600;color:var(--ink)}
-.ep-aside-panel{grid-area:panel;min-width:0;border-left:1px solid #e6eded;background:#fafcfc;padding:22px 22px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.ep-aside-panel{grid-area:panel;min-width:0;border-left:1px solid var(--fog-100);background:var(--paper);padding:24px;display:flex;flex-direction:column}
 .ep-split.wide{grid-template-columns:1fr;grid-template-areas:"stage";overflow:visible}
-.ep-split.wide .ep-stage{background:#ffffff;border-radius:16px;padding:22px 26px}
+.ep-split.wide .ep-stage{background:#ffffff;border-radius:14px;padding:22px 24px}
+.ep-split.wide .ep-stage::before{display:none}
 .ep-split.wide .ep-aside-panel{display:none}
 
 /* Contextual ? Help Icon & Single-Style Floating Popover */
-.qmark{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border-radius:50%;border:1px solid var(--fog-200);background:#ffffff;color:var(--fog-700);font:600 10.5px/1 "Inter",system-ui,sans-serif;cursor:help;vertical-align:middle;flex:none;margin-left:4px;transition:background .13s,border-color .13s,color .13s}
-.qmark:hover,.qmark:focus-visible{background:var(--ink);border-color:var(--ink);color:#ffffff;outline:none}
+.qmark{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;padding:0;border-radius:50%;border:1px solid var(--fog-100);background:transparent;color:var(--fog-500);font:600 10.5px/1 "Inter",system-ui,sans-serif;cursor:help;vertical-align:middle;flex:none;margin-left:2px;transition:background-color .15s,border-color .15s,color .15s}
+.qmark:hover,.qmark:focus-visible,.qmark.open{background:var(--ink);border-color:var(--ink);color:#ffffff;outline:none}
 .qtip{position:fixed;z-index:120;max-width:300px;padding:10px 12px;border-radius:8px;background:#ffffff;border:1px solid var(--fog-200);box-shadow:var(--shadow-pop);font:400 12.5px/1.6 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s ease,transform .12s ease}
 .qtip.show{opacity:1;transform:none}
 
@@ -110,12 +116,13 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .controls-seg button{border:none;background:transparent;border-radius:var(--r-btn);padding:6px 13px;font-size:13px;font-weight:500;color:var(--fog-900);line-height:1.35;transition:color .2s ease}
 .controls-seg button:hover{color:var(--teal-700);border-color:transparent}
 .controls-seg button.on,.controls-seg button.on:hover{background:#ffffff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(7,23,26,.1)}
-/* Gliding Segmented Pill Sliders (.nav-pills, .lang-sw, .controls-seg) */
+/* Gliding Segmented Pill Sliders (220ms Unified Precision Timing) */
 .nav-pills,.lang-sw,.controls-seg{position:relative}
 .nav-pills a,.lang-sw button,.controls-seg button{position:relative;z-index:1}
-.nav-pills a.on:hover,.lang-sw button.on:hover{color:#ffffff}
-.seg-thumb{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:var(--r-pill);background:var(--ink);transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1);will-change:transform,width}
-.controls-seg .seg-thumb{border-radius:var(--r-btn);background:#ffffff;box-shadow:0 1px 3px rgba(7,23,26,.11),0 0 0 .5px rgba(7,23,26,.04)}
+.nav-pills a.on,.nav-pills a.on:hover,.lang-sw button.on,.lang-sw button.on:hover{color:var(--ink)}
+.seg-thumb{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:var(--r-pill);background:#ffffff;box-shadow:0 1px 3px rgba(16,28,32,.10),0 0 0 .5px rgba(16,28,32,.06);transition:transform .22s cubic-bezier(.22,1,.36,1),width .22s cubic-bezier(.22,1,.36,1),height .22s cubic-bezier(.22,1,.36,1);will-change:transform,width}
+.lang-sw .seg-thumb{border-radius:5px}
+.controls-seg .seg-thumb{border-radius:5px;background:#ffffff;box-shadow:0 1px 3px rgba(16,28,32,.11),0 0 0 .5px rgba(16,28,32,.05)}
 .seg-thumb.no-anim{transition:none !important}
 .nav-pills.has-thumb a.on,.lang-sw.has-thumb button.on{background:transparent !important}
 .controls-seg.has-thumb button.on,.controls-seg.has-thumb button.on:hover{background:transparent !important;box-shadow:none !important}
@@ -125,13 +132,13 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .chip.on,button.on{background:var(--ink);border-color:var(--ink);color:#ffffff;font-weight:500}
 .controls-seg button.on{background:#ffffff;border-color:transparent;color:var(--ink)}
 .tags{gap:6px;margin-top:14px}
-.ruler{margin-top:16px;background:#ffffff;border:1px solid #dde5e6;border-radius:14px;padding:20px 24px;box-shadow:0 1px 2px rgba(7,23,26,.02)}
+.ruler{margin-top:24px;background:#ffffff;border:1px solid var(--fog-100);border-radius:var(--r-card);padding:20px 24px}
 .ruler-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .ruler-head-title{display:inline-flex;align-items:center;gap:4px}
 .ruler-head h2{font-size:17px;line-height:1.35;letter-spacing:-.015em;font-weight:600;color:var(--ink)}
 
 /* Overview Tri-Anchor & Pairwise Workbench (Strictly One Text Style Per Box) */
-.tri-wrap{position:relative;width:100%;max-width:780px;margin:0 auto}
+.tri-wrap{position:relative;width:100%;max-width:860px;margin:0 auto}
 .pair-workbench{display:flex;flex-direction:column;gap:14px}
 .pair-bar{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:var(--r-ctrl);background:var(--fog-25);border:1px solid var(--fog-100);font:400 13px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .pair-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -176,74 +183,110 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .msw-chip.on{background:var(--ink);border-color:var(--ink);color:#ffffff;font-weight:600}
 .msw-chip .dot{width:7px;height:7px;border-radius:50%;flex:none}
 .tri-svg{width:100%;height:auto;display:block;overflow:visible}
-.tri-node{cursor:pointer;transition:opacity .22s cubic-bezier(.22,1,.36,1)}
-.tri-pill{transition:stroke-width .18s ease,filter .2s ease}
-.tri-node:hover .tri-pill,.tri-node.hi .tri-pill{stroke:var(--ink);stroke-width:1.8;filter:drop-shadow(0 3px 8px rgba(7,23,26,.12))}
-.tri-node.pinned .tri-pill{stroke:var(--ink);stroke-width:2.2}
+/* Scientific Illustration Triangle Layers & Gliding Compass Reticle */
+.tri-node{cursor:pointer;transition:opacity .16s ease}
+.tri-node.dim{opacity:.48 !important}
+.tri-node.is-anc.dim{opacity:.78 !important}
+.tri-lbl{transition:font-weight .14s ease,fill .14s ease,opacity .16s ease}
+.tri-node.hi .tri-lbl,.tri-node.pinned .tri-lbl{fill:#0c171b;font-weight:600}
+.tri-pill-bg{opacity:0;transition:opacity .16s ease}
+.tri-node.is-anc .tri-pill-bg,.tri-node.hi .tri-pill-bg,.tri-node.pinned .tri-pill-bg{opacity:1}
+.tri-leader{opacity:.48;transition:opacity .16s ease,stroke .16s ease}
+.tri-node.hi .tri-leader,.tri-node.pinned .tri-leader{opacity:1;stroke:#52666c}
+.tri-reticle{pointer-events:none;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s ease;opacity:0}
+.tri-reticle.on{opacity:1}
+.tri-reticle .ret-ring{transition:r .22s cubic-bezier(.22,1,.36,1),stroke-width .2s ease}
+.tri-reticle.locked .ret-outer{stroke:#101c20;stroke-opacity:.75}
+.tri-bearing{pointer-events:none;transition:opacity .2s ease;opacity:0}
+.tri-bearing.on{opacity:.55}
+@keyframes triDraw{from{stroke-dashoffset:1300}to{stroke-dashoffset:0}}
+.tri-frame-path{stroke-dasharray:1300;stroke-dashoffset:0;animation:triDraw .45s cubic-bezier(.22,1,.36,1) both}
 
-/* Version 1 Always-Live Right Spotlight Panel (Smooth Persistent-DOM Transitions) */
-.ov-insp{display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;font:400 13px/1.5 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
-.v1-spot-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:13px;border-bottom:1px solid #e6eded}
-.v1-spot-name{display:inline-flex;align-items:center;gap:8px;min-width:0;font:600 16px/1.25 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
-.v1-spot-name .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tri-tip-dot{width:9px;height:9px;border-radius:50%;flex:none;transition:background-color .28s ease,transform .22s cubic-bezier(.22,1,.36,1)}
-.v1-badge{padding:3px 9px;border-radius:999px;font:500 12px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;background:#eaf4f4;color:var(--ink);white-space:nowrap;flex:none;transition:background-color .22s ease}
-.v1-bars{display:flex;flex-direction:column;gap:10px}
-.v1-bar-row{display:grid;grid-template-columns:56px 1fr 44px;align-items:center;gap:10px;font:400 12.5px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
-.v1-bar-row .num{text-align:right;font-variant-numeric:tabular-nums}
-.v1-track{height:7px;border-radius:999px;background:#e8efef;overflow:hidden}
-.v1-fill{height:100%;border-radius:999px;transition:width .44s cubic-bezier(.22,1,.36,1),background-color .25s ease;will-change:width}
-.v1-sep{height:1px;background:#e6eded;margin:16px 0}
-.v1-spot-foot{display:flex;flex-direction:column;gap:12px}
-.v1-quick{display:flex;flex-wrap:wrap;gap:6px}
-.v1-chip{padding:4px 10px;border-radius:999px;border:1px solid #d9e3e4;background:#ffffff;font:400 12px/1.35 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);transition:border-color .16s ease,background-color .2s ease,color .2s ease,transform .14s cubic-bezier(.22,1,.36,1)}
-.v1-chip:hover{border-color:var(--ink)}
-.v1-chip:active{transform:scale(.96)}
-.v1-chip.on{background:var(--ink);border-color:var(--ink);color:#ffffff}
-.v1-cta{display:block;width:100%;padding:10px 14px;border-radius:9px;background:var(--ink);color:#ffffff;font:500 13px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;text-align:center;transition:background-color .18s ease,transform .14s cubic-bezier(.22,1,.36,1)}
+/* Right Precision Instrument Spotlight Panel */
+.ov-insp{display:flex;flex-direction:column;gap:24px;height:100%;font:400 13px/1.45 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.v1-stepper{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--fog-100)}
+.v1-step-btn{width:28px;height:28px;padding:0;border-radius:6px;border:1px solid var(--fog-100);background:#ffffff;color:var(--fog-800);display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s,color .15s,background-color .15s,transform .12s}
+.v1-step-btn:hover{border-color:var(--fog-300);color:var(--ink);background:#ffffff}
+.v1-step-btn:active{transform:scale(.94)}
+.v1-sel-wrap{position:relative;display:flex;align-items:center;gap:7px;min-width:0;padding:4px 8px;border-radius:6px;transition:background-color .14s}
+.v1-sel-wrap:hover{background:#eef3f4}
+.v1-sel-display{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:1;font:600 18px/1.25 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);letter-spacing:-.015em;pointer-events:none}
+.v1-sel-display .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v1-sel-chev{flex:none;color:var(--fog-500);pointer-events:none}
+.v1-sel-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;padding:0;margin:0;min-width:0;max-width:none;font-size:14px}
+.v1-meta-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.v1-meta-left{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.tri-tip-dot{width:9px;height:9px;border-radius:50%;flex:none;transition:background-color .22s ease}
+.v1-badge{padding:3px 8px;border-radius:4px;font:500 12px/1.25 "Inter",-apple-system,"PingFang SC",sans-serif;background:#e8f1f1;color:var(--fog-950);white-space:nowrap;flex:none}
+.v1-lock-btn{display:none;align-items:center;gap:4px;padding:3px 7px;border-radius:4px;border:1px solid var(--fog-200);background:#ffffff;color:var(--fog-700);font:500 11.5px/1.2 "Inter",-apple-system,"PingFang SC",sans-serif;transition:border-color .14s,color .14s}
+.v1-lock-btn.on{display:inline-flex}
+.v1-lock-btn:hover{border-color:var(--ink);color:var(--ink)}
+.v1-bars{display:flex;flex-direction:column;gap:14px}
+.v1-bar-row{display:grid;grid-template-columns:54px 1fr 44px;align-items:center;gap:12px;font:400 13px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--fog-900)}
+.v1-bar-row .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+.v1-track{height:8px;border-radius:4px;background:#e6ecee;overflow:hidden}
+.v1-fill{height:100%;border-radius:4px;transition:width .26s cubic-bezier(.22,1,.36,1),background-color .22s ease;will-change:width}
+/* Trait 5-Tick Precision Gauge (Distinct from Similarity Bars) */
+.v1-gauge{position:relative;height:16px;display:flex;align-items:center}
+.v1-gauge-rail{position:relative;width:100%;height:2px;background:#d6e0e2;border-radius:2px}
+.v1-gauge-ticks{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.v1-gauge-ticks i{width:1px;height:6px;background:#c2cfd2;display:block}
+.v1-gauge-mark{position:absolute;top:50%;width:9px;height:9px;border-radius:1.5px;background:var(--ink);border:1.5px solid #ffffff;box-shadow:0 0 0 1px rgba(16,28,32,.25);transform:translate(-50%,-50%) rotate(45deg);transition:left .26s cubic-bezier(.22,1,.36,1);will-change:left}
+.v1-sep{height:1px;background:var(--fog-100);margin:2px 0}
+.v1-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:42px;padding:0 14px;border-radius:8px;background:var(--ink);color:#ffffff;font:500 13.5px/1 "Inter",-apple-system,"PingFang SC",sans-serif;transition:background-color .16s ease,transform .12s ease}
 .v1-cta:hover{background:var(--teal-700);color:#ffffff}
-.v1-cta:active{transform:scale(.98)}
-@keyframes v1Swap{from{opacity:.48;transform:translateY(2px)}to{opacity:1;transform:none}}
-.v1-swap{animation:v1Swap .22s cubic-bezier(.22,1,.36,1)}
-@media(prefers-reduced-motion:reduce){.v1-fill,.tri-tip-dot,.tri-node,.tri-pill,.v1-chip,.v1-cta,.v1-swap,.seg-thumb{transition:none !important;animation:none !important}}
-.ruler-bar{display:none;min-height:36px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:7px 12px;border-radius:8px;background:#ffffff;border:1px solid var(--fog-200);font:400 13px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
-.ruler-bar.active{display:flex}
-.ruler-bar.pinned{border-color:var(--ink)}
-.ruler-bar-meta{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
-.ruler-bar-acts{display:inline-flex;align-items:center;gap:10px;flex:none}
-.ruler-bar-acts a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.ruler-bar-acts button{border:none;background:transparent;padding:0 2px;font:inherit;color:var(--ink);line-height:1}
+.v1-cta:active{transform:scale(.985)}
+@keyframes v1Swap{from{opacity:.45;transform:translateY(1.5px)}to{opacity:1;transform:none}}
+.v1-swap{animation:v1Swap .15s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){.v1-fill,.v1-gauge-mark,.tri-tip-dot,.tri-node,.tri-lbl,.tri-pill-bg,.tri-reticle,.tri-bearing,.tri-frame-path,.v1-cta,.v1-swap,.seg-thumb{transition:none !important;animation:none !important}}
+
+/* Inline Zero-Shift Ruler Status Readout */
+.ruler-head-l{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
+.ruler-bar{display:inline-flex;align-items:center;gap:8px;padding:3px 10px;border-radius:6px;background:var(--fog-25);border:1px solid var(--fog-100);font:400 12.5px/1.35 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .15s ease}
+.ruler-bar.active{opacity:1;pointer-events:auto}
+.ruler-bar.pinned{border-color:var(--fog-300);background:#ffffff}
+.ruler-bar-meta{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.ruler-bar-acts{display:inline-flex;align-items:center;gap:8px;flex:none}
+.ruler-bar-acts a{color:var(--teal-700);font-weight:500}
+.ruler-bar-acts button{border:none;background:transparent;padding:0 2px;font:inherit;color:var(--fog-700);line-height:1}
+.ruler-bar-acts button:hover{color:var(--ink)}
+.ruler-mob-tog{display:none;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;border:1px solid var(--fog-200);background:#ffffff;font:500 12px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .tip-go{flex:none;display:inline-flex;align-items:center;gap:3px;padding:4px 10px;border-radius:var(--r-pill);background:var(--teal-50);color:var(--teal-900);border:1px solid #c3e6e4;font-size:12px;font-weight:500;line-height:1.25;white-space:nowrap;transition:background .14s,color .14s}
 .tip-go:hover{background:var(--teal-700);border-color:var(--teal-700);color:#ffffff}
 
-/* Collision-Free Multi-Tier Parallel Rulers */
-.ax-stack{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-.ax-row{display:grid;grid-template-columns:126px 46px 1fr 48px;align-items:center;gap:10px}
-.ax-row:not(:last-child){padding-bottom:12px;border-bottom:1px solid #edf2f3}
-.ax-meta{display:flex;align-items:center;font:500 13px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);white-space:nowrap}
-.ax-track{position:relative;height:96px;margin-bottom:6px}
+/* Beeswarm-Style Clean Parallel Rulers (Anchors + Active Model Always Labeled, Others On-Demand) */
+.ax-stack{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.ax-row{display:grid;grid-template-columns:112px 42px 1fr 44px;align-items:center;gap:10px}
+.ax-row:not(:last-child){padding-bottom:10px;border-bottom:1px solid #edf2f3}
+.ax-meta{display:flex;align-items:center;gap:2px;font:500 13px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);white-space:nowrap}
+.ax-track{position:relative;height:70px;margin-bottom:4px}
 .ax-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .ax-line{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:3px;border-radius:var(--r-pill);background:var(--fog-200);z-index:1}
-.ax-dot{position:absolute;top:50%;width:12px;height:12px;padding:0;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 0 0 1px rgba(7,23,26,.18);cursor:pointer;transition:transform .14s,opacity .14s,box-shadow .14s;z-index:4}
-.ax-dot:hover,.ax-dot.hi{transform:translate(-50%,-50%) scale(1.38);z-index:8}
-.ax-dot.pinned{transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 3px rgba(0,165,166,.35),0 2px 6px rgba(7,23,26,.22);z-index:9}
-.ax-stem{stroke:var(--fog-300);stroke-width:1.1;vector-effect:non-scaling-stroke;transition:opacity .14s,stroke .14s}
-.ax-stem.hi,.ax-stem.pinned{stroke:var(--ink);stroke-width:1.6}
-.ax-lbl{position:absolute;transform:translateX(-50%);white-space:nowrap;font:500 11px/1.2 "Inter",-apple-system,"PingFang SC",sans-serif;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,.94);color:var(--ink);cursor:pointer;transition:opacity .14s,box-shadow .14s;z-index:3}
-.ax-lbl:hover,.ax-lbl.hi,.ax-lbl.pinned{background:#ffffff;box-shadow:0 0 0 1px var(--ink);z-index:10}
-.ax-pole{font:400 12px/1.25 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--fog-700);white-space:nowrap}
+.ax-dot{position:absolute;top:50%;width:11px;height:11px;padding:0;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 0 0 1px rgba(16,28,32,.18);cursor:pointer;transition:transform .15s cubic-bezier(.22,1,.36,1),opacity .15s,box-shadow .15s;z-index:4}
+.ax-dot:hover,.ax-dot.hi{transform:translate(-50%,-50%) scale(1.42);z-index:8}
+.ax-dot.pinned{transform:translate(-50%,-50%) scale(1.48);box-shadow:0 0 0 3px rgba(0,143,145,.32),0 2px 6px rgba(16,28,32,.2);z-index:9}
+.ax-dot.dim{opacity:.42 !important}
+.ax-dot.is-anc.dim{opacity:.75 !important}
+.ax-stem{stroke:var(--fog-300);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .15s,stroke .15s}
+.ax-stem.is-anc{opacity:.55}
+.ax-stem.hi,.ax-stem.pinned{opacity:1;stroke:var(--ink);stroke-width:1.4}
+.ax-lbl{position:absolute;transform:translateX(-50%);white-space:nowrap;font:500 11px/1.2 "Inter",-apple-system,"PingFang SC",sans-serif;padding:2px 5px;border-radius:4px;background:rgba(255,255,255,.94);color:var(--fog-800);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .15s,box-shadow .15s,color .15s;z-index:3}
+.ax-lbl.is-anc{opacity:.88;pointer-events:auto}
+.ax-lbl.is-anc.dim{opacity:.45 !important}
+.ax-lbl:hover,.ax-lbl.hi,.ax-lbl.pinned{opacity:1 !important;pointer-events:auto;background:#ffffff;color:var(--ink);box-shadow:0 0 0 1px var(--ink),0 3px 10px rgba(16,28,32,.1);z-index:12}
+.ax-pole{font:400 11.5px/1.25 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--fog-700);white-space:nowrap}
 .ax-pole.lo{text-align:right}
 .ax-pole.hi{text-align:left}
-.ax-sep{border-top:1px dashed var(--fog-200);margin-top:2px;padding-top:12px}
-.ax-zone{position:absolute;top:calc(50% - 10px);height:20px;border-radius:0 var(--r-pill) var(--r-pill) 0;background:rgba(234,71,2,.08);pointer-events:none;z-index:0}
-.ax-ref{position:absolute;top:36px;bottom:-2px;width:0;border-left:1px dashed var(--fog-300);pointer-events:none;z-index:1}
-.ax-ref.danger{border-color:var(--orange-500)}
-.ax-ref-lbl{position:absolute;top:100%;margin-top:2px;transform:translateX(-50%);font:500 10px/1.2 "Inter",sans-serif;color:var(--fog-500);white-space:nowrap;background:#fff;padding:0 3px}
-.ax-ref.danger .ax-ref-lbl{color:var(--bad-fg)}
-.ax-dot.ood-dia{border-radius:2px;width:11px;height:11px;background:#fff !important;border:2px solid var(--orange-500);transform:translate(-50%,-50%) rotate(45deg)}
-.ax-dot.ood-dia:hover,.ax-dot.ood-dia.hi{transform:translate(-50%,-50%) rotate(45deg) scale(1.34);border-color:var(--orange-500);z-index:8}
-.ax-dot.ood-dia.pinned{transform:translate(-50%,-50%) rotate(45deg) scale(1.42);box-shadow:0 0 0 3px rgba(234,71,2,.28);z-index:9}
-.dim{opacity:.18 !important}
+.ax-sep{border-top:1px dashed var(--fog-200);margin-top:2px;padding-top:10px}
+.ax-zone{position:absolute;top:calc(50% - 9px);height:18px;border-radius:0 4px 4px 0;background:var(--indep-soft);pointer-events:none;z-index:0}
+.ax-ref{position:absolute;top:24px;bottom:-2px;width:0;border-left:1px dashed var(--fog-200);pointer-events:none;z-index:1}
+.ax-ref.danger{border-color:var(--indep-col)}
+.ax-ref-lbl{position:absolute;top:100%;margin-top:1px;transform:translateX(-50%);font:500 10px/1.2 "Inter",sans-serif;color:var(--fog-500);white-space:nowrap;background:#fff;padding:0 3px}
+.ax-ref.danger .ax-ref-lbl{color:var(--indep-col)}
+.ax-dot.ood-dia{border-radius:2px;width:10.5px;height:10.5px;background:#fff !important;border:2px solid var(--indep-col);transform:translate(-50%,-50%) rotate(45deg)}
+.ax-dot.ood-dia:hover,.ax-dot.ood-dia.hi{transform:translate(-50%,-50%) rotate(45deg) scale(1.38);border-color:var(--indep-col);z-index:8}
+.ax-dot.ood-dia.pinned{transform:translate(-50%,-50%) rotate(45deg) scale(1.45);box-shadow:0 0 0 3px rgba(139,61,136,.26);z-index:9}
+.dim{opacity:.48 !important}
 
 /* Dropdown Model Selector (Single Text Style Button) */
 .msel{position:static;display:inline-block}
@@ -408,15 +451,33 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 @media(max-width:1040px){.msel-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){.grid,.mth .gate-grid,.mth .layer-grid{grid-template-columns:1fr}.ax-row{grid-template-columns:auto 1fr auto;gap:4px 10px}.ax-meta{grid-column:1/-1}.msel-pop{left:0;right:auto}}
 @media(max-width:720px){
-  nav{padding:10px 0;min-height:auto;gap:10px}
-  .nav-pills{width:100%;justify-content:space-between;overflow-x:auto}
-  .nav-pills a{padding:6px 10px;font-size:12.5px}
-  .nav-right{width:100%}
-  nav select{flex:1;min-width:0;max-width:none}
-  main{padding:20px 0 60px}
-  .ep-hero{margin:4px auto 0;gap:10px}
-  .ax-stack{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
-  .ax-row{min-width:640px;grid-template-columns:108px 42px 1fr 44px;gap:8px}
+  nav{grid-template-columns:1fr auto;grid-template-rows:auto auto;padding:8px 0 10px;min-height:auto;gap:8px 10px}
+  .brand{grid-column:1;grid-row:1;font-size:14px}
+  .nav-right{grid-column:2;grid-row:1;justify-self:end}
+  nav select{display:none}
+  .nav-pills{grid-column:1/-1;grid-row:2;width:100%;justify-content:space-between;padding:3px}
+  .nav-pills a{flex:1;text-align:center;padding:5px 8px;font-size:12.5px}
+  main{padding:14px 0 40px}
+  .ep-hero{padding:0 0 12px;gap:10px}
+  .ep-hero h1{font-size:21px}
+  .ep-hero-ctrl{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ep-hero-ctrl .controls-seg{flex-wrap:nowrap;flex:0 0 auto}
+  .ep-hero-ctrl .controls-seg button{padding:5px 9px;font-size:12px;white-space:nowrap}
+  .msel-btn{padding:5px 9px;font-size:12px;white-space:nowrap}
+  .ep-stage{padding:10px 8px 6px}
+  .ep-aside-panel{padding:16px}
+  .ov-insp{gap:16px}
+  .v1-stepper{padding-bottom:10px}
+  .v1-bars{gap:10px}
+  .v1-cta{height:38px}
+  .tri-node:not(.is-anc):not(.hi):not(.pinned) .tri-lbl,
+  .tri-node:not(.is-anc):not(.hi):not(.pinned) .tri-leader{opacity:0 !important;pointer-events:none}
+  .ruler{margin-top:14px;padding:14px 16px}
+  .ruler-mob-tog{display:inline-flex}
+  .ruler.mob-collapsed .ruler-ctrl,.ruler.mob-collapsed .ax-stack,.ruler.mob-collapsed .ruler-bar{display:none}
+  .ruler-bar{display:none !important}
+  .ax-stack{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-top:10px}
+  .ax-row{min-width:560px;grid-template-columns:92px 38px 1fr 40px;gap:8px}
   .ax-meta{grid-column:auto}
   .card{padding:16px}
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -577,11 +638,15 @@ const qMark=txt=>`<button type="button" class="qmark" data-q="${esc(txt)}" aria-
 function initQTip(){
   const tip=$('qTip');
   if(!tip) return;
-  let activeEl=null;
-  const show=el=>{
+  let activeEl=null, lastTouchTs=0, openedByHover=false, openedAt=0;
+  const show=(el, fromHover=false)=>{
     const txt=el.dataset.q;
     if(!txt) return;
+    if(activeEl && activeEl!==el) activeEl.classList.remove('open');
     activeEl=el;
+    openedByHover=fromHover;
+    openedAt=Date.now();
+    el.classList.add('open');
     tip.textContent=txt;
     tip.classList.add('show');
     const r=el.getBoundingClientRect(), tw=tip.offsetWidth||260, th=tip.offsetHeight||48;
@@ -592,15 +657,36 @@ function initQTip(){
     tip.style.left=left.toFixed(0)+'px';
     tip.style.top=top.toFixed(0)+'px';
   };
-  const hide=()=>{ activeEl=null; tip.classList.remove('show'); };
-  document.addEventListener('mouseover',e=>{ const q=e.target.closest('.qmark[data-q]'); if(q) show(q); });
-  document.addEventListener('mouseout',e=>{ const q=e.target.closest('.qmark[data-q]'); if(q&&!q.contains(e.relatedTarget)) hide(); });
-  document.addEventListener('focusin',e=>{ const q=e.target.closest('.qmark[data-q]'); if(q) show(q); });
-  document.addEventListener('focusout',e=>{ if(e.target.closest('.qmark[data-q]')) hide(); });
+  const hide=()=>{
+    if(activeEl) activeEl.classList.remove('open');
+    activeEl=null;
+    openedByHover=false;
+    tip.classList.remove('show');
+  };
+  document.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') lastTouchTs=Date.now(); },{passive:true});
+  document.addEventListener('pointerover',e=>{
+    if(e.pointerType!=='mouse' || Date.now()-lastTouchTs<500) return;
+    const q=e.target.closest('.qmark[data-q]');
+    if(q && activeEl!==q) show(q, true);
+  });
+  document.addEventListener('pointerout',e=>{
+    if(e.pointerType!=='mouse') return;
+    const q=e.target.closest('.qmark[data-q]');
+    if(q && openedByHover && !q.contains(e.relatedTarget)) hide();
+  });
+  document.addEventListener('focusin',e=>{
+    if(Date.now()-lastTouchTs<500) return;
+    const q=e.target.closest('.qmark[data-q]');
+    if(q && q.matches(':focus-visible')) show(q, true);
+  });
+  document.addEventListener('focusout',e=>{ if(e.target.closest('.qmark[data-q]') && openedByHover) hide(); });
   document.addEventListener('click',e=>{
     const q=e.target.closest('.qmark[data-q]');
-    if(q){ e.stopPropagation(); if(activeEl===q) hide(); else show(q); }
-    else if(activeEl) hide();
+    if(q){
+      e.stopPropagation();
+      if(activeEl===q && !openedByHover && Date.now()-openedAt>150) hide();
+      else show(q, false);
+    }else if(activeEl) hide();
   });
   window.addEventListener('scroll',hide,{passive:true});
 }
@@ -900,14 +986,16 @@ function applyModelSelection(currentView){
 }
 
 // OVERVIEW — Minimal Visual Style Atlas (<80 directly visible chars, single text style per box, ? hover explanations)
-let ovMode='cot', pairSel=['ds1214','gpt61_sol'], rulerMode='aff', pinnedModel=null, hoverModel=null, lastHoverModel=null, pinnedSrc='tri', hoverSrc='tri', lastHoverSrc='tri', tipHideTimer=null;
+let ovMode='cot', pairSel=['ds1214','gpt61_sol'], rulerMode='aff', pinnedModel=null, hoverModel=null, lastHoverModel=null, pinnedSrc='tri', hoverSrc='tri', lastHoverSrc='tri', tipHideTimer=null, hoverDebounceTimer=null, rulerMobOpen=false;
+const activeOvSpace=()=>ovMode==='body'?'body':'cot';
+const activeOvPool=()=>activeOvSpace()==='body'?visBody():visCot();
 function ovCopy(mode){
   const map={
     cot:{
       title:L('思考分布','Thinking Map'),
       q:L(
-        '越靠近某个角，思考表达越接近该参考模型：GPT 偏精简短句、Opus 偏完整长句与自问自答、Gemini 偏列表与强调。居中的橙红菱形代表风格独立，与三家差异都较大。悬停看摘要，点击可锁定。',
-        'Closer to a corner means a closer match: GPT is terse, Opus uses full reflective prose, Gemini favors lists and emphasis. Orange diamonds in the center indicate an independent style. Hover to preview; click to lock.'
+        '越靠近某个角，思考表达越接近该参考模型：GPT 偏精简短句、Opus 偏完整长句与自问自答、Gemini 偏列表与强调。居中的紫色空心菱形代表风格独立，与三家差异都较大。悬停看摘要，点击可锁定。',
+        'Closer to a corner means a closer match: GPT is terse, Opus uses full reflective prose, Gemini favors lists and emphasis. Purple hollow diamonds in the center indicate an independent style. Hover to preview; click to lock.'
       )
     },
     map:{
@@ -949,12 +1037,13 @@ function overview(keepSel=false){
     `Covers ${ALL_IDS.length} frontier models (${D.cot_models.length} thinking-trace profiles, ${D.body_models.length} final-reply profiles), comparing reasoning and writing habits independent of task topic.`
   );
   const rulerQ=L(
-    '按三家相似度或表达习惯展开全部模型。悬停任意点或名字可跨标尺同步高亮；点击可锁定并直达详情；空心菱形表示风格独立。',
-    'Compares every visible model along parallel tracks. Hover any dot or label to highlight across all rows; click to lock. Open diamonds mark independent styles.'
+    '按三家相似度或表达习惯展开全部模型。悬停任意点或名字可跨标尺同步高亮；点击可锁定并直达详情；紫色空心菱形表示风格独立。',
+    'Compares every visible model along parallel tracks. Hover any dot or label to highlight across all rows; click to lock. Purple hollow diamonds mark independent styles.'
   );
+  const isMob=window.innerWidth<=720;
   page.innerHTML=`
   <section class="ep-hero">
-    <div class="ep-hero-title"><h1>${L('模型思考风格图谱','LLM Thinking Style Atlas')}</h1>${qMark(heroQ)}</div>
+    <div class="ep-hero-title"><h1>${L('模型思考风格图谱','LLM Thinking Style Atlas')}</h1>${qMark(heroQ+' '+ovCopy(ovMode).q)}</div>
     <div class="ep-hero-ctrl">${controls('ovMode',{cot:L('思考图','Map'),map:L('两两比','Pairwise'),indep:L('三家分','Scores'),body:L('回复图','Replies'),'3d':L('三维','3D')},ovMode)}${modelSelectorHtml()}</div>
   </section>
 
@@ -969,12 +1058,17 @@ function overview(keepSel=false){
       </div>
     </div>
 
-    <div class="ruler" id="triRuler">
+    <div class="ruler${isMob&&!rulerMobOpen?' mob-collapsed':''}" id="triRuler">
       <div class="ruler-head">
-        <div class="ruler-head-title"><h2 id="rulerTitle">${L('分项排行','Breakdown')}</h2>${qMark(rulerQ)}</div>
-        ${controls('rulerMode',{aff:L('三家','Refs'),axes:L('维度','Traits')},rulerMode)}
+        <div class="ruler-head-l">
+          <div class="ruler-head-title"><h2 id="rulerTitle">${L('分项排行','Breakdown')}</h2>${qMark(rulerQ)}</div>
+          <div id="ovHint" class="ruler-bar"></div>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:8px">
+          <button type="button" class="ruler-mob-tog" id="rulerMobTog" aria-expanded="${!isMob||rulerMobOpen}">${(isMob&&!rulerMobOpen)?L('展开','Expand'):L('收起','Hide')}</button>
+          <div class="ruler-ctrl">${controls('rulerMode',{aff:L('三家','Refs'),axes:L('维度','Traits')},rulerMode)}</div>
+        </div>
       </div>
-      <div id="ovHint" class="ruler-bar"></div>
       <div class="ax-stack" id="axStack"></div>
     </div>
   </section>`;
@@ -1004,8 +1098,18 @@ function bindOvTipEvents(){
   const card=$('ovCard');
   if(card){
     card.addEventListener('click',ev=>{
-      if(ev.target.closest('.tri-node, .ax-dot, .ax-lbl, #ovInspector, #ovHint, .qmark, a, button')) return;
+      if(ev.target.closest('.tri-node, .ax-dot, .ax-lbl, #ovInspector, #ovHint, .qmark, a, button, select')) return;
       if(pinnedModel || lastHoverModel) clearAllSelection();
+    });
+  }
+  const mt=$('rulerMobTog');
+  if(mt){
+    mt.addEventListener('click',()=>{
+      const r=$('triRuler'); if(!r) return;
+      rulerMobOpen=!r.classList.toggle('mob-collapsed');
+      mt.textContent=rulerMobOpen?L('收起','Hide'):L('展开','Expand');
+      mt.setAttribute('aria-expanded',String(rulerMobOpen));
+      if(rulerMobOpen) syncAllSliders(true, r);
     });
   }
 }
@@ -1017,19 +1121,13 @@ function plainVerdict(q){
   if(q.ood_verdict==='hybrid') return `${poles[0][0]} + ${poles[1][0]}`;
   return L(`偏向 ${poles[0][0]}`,`Near ${poles[0][0]}`);
 }
-function getOvSpotData(m, src){
-  const useBody=(ovMode==='body')||(src==='tri'&&ovMode==='body');
-  const space=(useBody && B.ternary[m])?'body':(C.ternary[m]?'cot':'body');
+function getOvSpotData(m){
+  const space=activeOvSpace();
+  const pool=activeOvPool();
   const isCot=(space==='cot');
   const q=D[space].ternary[m];
-  const pool=(ovMode==='body')?visBody():visCot();
-  const prefQuick=['kimi_k32_flash','ds1214','dsv32','glm53','qwen4_max','dsr1_tb','opus5_tb4','gpt62_sol_tb4'];
-  const quickIds=[];
-  for(const qid of prefQuick){ if(pool.includes(qid)&&quickIds.length<5) quickIds.push(qid); }
-  for(const qid of pool){ if(!quickIds.includes(qid)&&quickIds.length<5) quickIds.push(qid); }
-
   if(!q){
-    return {m, col:colors[m], name:names[m], tip:'', verd:'', sims:[], traits:[], quickIds};
+    return {m, col:colors[m], name:names[m], tip:'', verd:'', sims:[], traits:[], pool};
   }
   const ag=Math.round(q.aff_gpt??q.p_gpt*100), ao=Math.round(q.aff_opus??q.p_opus*100), agm=Math.round(q.aff_gemini??q.p_gemini*100);
   const ood=q.ood_min_bd??q.min_anchor_bd;
@@ -1058,14 +1156,13 @@ function getOvSpotData(m, src){
   tipParts.push(L(`数据来源：${bt.short}（${isCot?'思考过程':'最终回复'}）。`,`Source: ${bt.short} (${isCot?'thinking':'final reply'}).`));
 
   const sims=[
-    {lbl:'GPT', pct:ag, val:ag, dec:0, suf:'%', col:'#00a5a6'},
-    {lbl:'Opus', pct:ao, val:ao, dec:0, suf:'%', col:'#ea4702'},
-    {lbl:'Gemini', pct:agm, val:agm, dec:0, suf:'%', col:'#2e66fb'},
+    {lbl:'GPT', pct:ag, val:ag, dec:0, suf:'%', col:'#008f91'},
+    {lbl:'Opus', pct:ao, val:ao, dec:0, suf:'%', col:'#d94a13'},
+    {lbl:'Gemini', pct:agm, val:agm, dec:0, suf:'%', col:'#3867ea'},
   ];
 
   let traits=[];
-  const showBodyTraits=(useBody && B.profiles?.[m]?.metrics) || (!C.axes_3d[m] && B.profiles?.[m]?.metrics);
-  if(!showBodyTraits && C.axes_3d[m]){
+  if(isCot && C.axes_3d[m]){
     const ax=C.axes_3d[m];
     const vx=Math.round(ax.x_compress), vy=Math.round(ax.y_introspect), vz=Math.round(ax.z_structure);
     traits=[
@@ -1087,10 +1184,10 @@ function getOvSpotData(m, src){
     ];
   }
 
-  return {m, col:colors[m], name:names[m], tip:tipParts.join(' '), verd:plainVerdict(q), sims, traits, quickIds};
+  return {m, col:colors[m], name:names[m], tip:tipParts.join(' '), verd:plainVerdict(q), sims, traits, pool};
 }
 function defaultSpotModel(){
-  const pool=(ovMode==='body')?visBody():visCot();
+  const pool=activeOvPool();
   if(!pool.length) return null;
   for(const cand of ['kimi_k32_flash','ds1214','opus5_tb4','glm53']){
     if(pool.includes(cand)) return cand;
@@ -1103,58 +1200,86 @@ function fmtSpotVal(v, dec, suf){
 function renderOvInspector(){
   const insp=$('ovInspector');
   if(!insp) return;
+  const pool=activeOvPool();
   const fallback=defaultSpotModel();
   let m=hoverModel||pinnedModel||lastHoverModel||fallback;
-  const pool=(ovMode==='body')?visBody():visCot();
-  if(m && pool.length && !pool.includes(m) && !hoverModel) m=fallback;
-  const src=hoverModel?hoverSrc:(ovMode==='body'?'tri':(pinnedModel?pinnedSrc:'tri'));
+  if(m && pool.length && !pool.includes(m)) m=fallback;
   if(!m || !D.meta[m]){
     if(insp._raf){ cancelAnimationFrame(insp._raf); insp._raf=0; }
     insp.innerHTML=''; insp.dataset.schema=''; insp.dataset.model='';
     return;
   }
-  const d=getOvSpotData(m, src);
-  const schemaKey=lang+'|'+d.quickIds.join(',')+'|'+(d.sims.length?'1':'0')+'|'+(d.traits.length?'1':'0');
+  const d=getOvSpotData(m);
+  const space=activeOvSpace();
+  const isPin=(pinnedModel===m);
+  const schemaKey=lang+'|'+space+'|'+pool.join(',')+'|'+(d.sims.length?'1':'0')+'|'+(d.traits.length?'1':'0');
   const firstMount=(insp.dataset.schema!==schemaKey);
 
   if(firstMount){
     if(insp._raf){ cancelAnimationFrame(insp._raf); insp._raf=0; }
     const simHtml=d.sims.map((s,i)=>`<div class="v1-bar-row" data-v1sim="${i}"><span class="v1-lbl">${s.lbl}</span><div class="v1-track"><div class="v1-fill" style="width:${Math.max(2,Math.min(100,s.pct))}%;background:${s.col}"></div></div><span class="num">${fmtSpotVal(s.val,s.dec,s.suf)}</span></div>`).join('');
-    const trHtml=d.traits.map((t,i)=>`<div class="v1-bar-row" data-v1tr="${i}"><span class="v1-lbl">${t.lbl}</span><div class="v1-track"><div class="v1-fill" style="width:${Math.max(2,Math.min(100,t.pct))}%;background:#3a5258"></div></div><span class="num">${fmtSpotVal(t.val,t.dec,t.suf)}</span></div>`).join('');
-    const chips=d.quickIds.map(qid=>`<button type="button" class="v1-chip${qid===m?' on':''}" data-v1pick="${qid}">${names[qid]}</button>`).join('');
+    const trHtml=d.traits.map((t,i)=>`<div class="v1-bar-row" data-v1tr="${i}"><span class="v1-lbl">${t.lbl}</span><div class="v1-gauge"><div class="v1-gauge-rail"><div class="v1-gauge-ticks"><i></i><i></i><i></i><i></i><i></i></div><div class="v1-gauge-mark" style="left:${Math.max(3,Math.min(97,t.pct))}%"></div></div></div><span class="num">${fmtSpotVal(t.val,t.dec,t.suf)}</span></div>`).join('');
+    const opts=pool.map(id=>`<option value="${id}"${id===m?' selected':''}>${names[id]}</option>`).join('');
+    const icoPrev='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8L10 12.5"/></svg>';
+    const icoNext='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8L6 12.5"/></svg>';
+    const icoChev='<svg class="v1-sel-chev" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6L8 10L12 6"/></svg>';
+    const icoLock='<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="9" height="6.5" rx="1.5"/><path d="M5.5 7.5V5.2a2.5 2.5 0 0 1 5 0v2.3"/></svg>';
+    const icoArr='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5"/></svg>';
     insp.innerHTML=`<div>
-      <div class="v1-spot-head">
-        <div class="v1-spot-name"><span class="tri-tip-dot" id="v1Dot" style="background:${d.col}"></span><span class="nm" id="v1Name">${d.name}</span><button type="button" class="qmark" id="v1Q" data-q="${esc(d.tip)}" aria-label="${L('查看说明','Info')}">?</button></div>
-        <span class="v1-badge" id="v1Badge" style="${d.verd?'':'display:none'}">${d.verd}</span>
+      <div class="v1-stepper">
+        <button type="button" class="v1-step-btn" id="v1Prev" aria-label="${L('上一个模型','Previous model')}">${icoPrev}</button>
+        <div class="v1-sel-wrap">
+          <span class="tri-tip-dot" id="v1Dot" style="background:${d.col}"></span>
+          <span class="v1-sel-display"><span class="nm" id="v1Name">${d.name}</span></span>
+          ${icoChev}
+          <select class="v1-sel-native" id="v1ModelSel" aria-label="${L('切换聚焦模型','Switch focused model')}">${opts}</select>
+        </div>
+        <button type="button" class="v1-step-btn" id="v1Next" aria-label="${L('下一个模型','Next model')}">${icoNext}</button>
       </div>
-      ${simHtml?`<div class="v1-bars" style="margin-top:15px">${simHtml}</div>`:''}
-      ${trHtml?`<div class="v1-sep"></div><div class="v1-bars">${trHtml}</div>`:''}
+      <div class="v1-meta-line">
+        <div class="v1-meta-left">
+          <span class="v1-badge" id="v1Badge" style="${d.verd?'':'display:none'}">${d.verd}</span>
+          <button type="button" class="qmark" id="v1Q" data-q="${esc(d.tip)}" aria-label="${L('查看说明','Info')}">?</button>
+        </div>
+        <button type="button" class="v1-lock-btn${isPin?' on':''}" id="v1LockBtn" title="${L('点击解除锁定 (Esc)','Click to unlock (Esc)')}">${icoLock}<span>${L('已锁定','Pinned')}</span></button>
+      </div>
     </div>
-    <div class="v1-spot-foot">
-      <div class="v1-quick">${chips}</div>
-      <a class="v1-cta" id="v1Cta" href="#model/${m}">${L('查看详情 →','Full Dossier →')}</a>
-    </div>`;
+    ${simHtml?`<div class="v1-bars">${simHtml}</div>`:''}
+    ${trHtml?`<div class="v1-sep"></div><div class="v1-bars">${trHtml}</div>`:''}
+    <a class="v1-cta" id="v1Cta" href="#model/${m}"><span>${L('查看详情','Full Dossier')}</span>${icoArr}</a>`;
     insp.dataset.schema=schemaKey;
     insp.dataset.model=m;
     insp._curVals=[...d.sims.map(s=>s.val), ...d.traits.map(t=>t.val)];
-    insp.querySelectorAll('[data-v1pick]').forEach(btn=>{
-      btn.addEventListener('click',ev=>{
-        ev.stopPropagation();
-        const id=btn.dataset.v1pick;
-        pinnedModel=id; pinnedSrc='tri'; hoverModel=null; lastHoverModel=id;
-        highlightModel(id);
-      });
+    const stepBy=delta=>{
+      const curPool=activeOvPool();
+      if(!curPool.length) return;
+      const curId=pinnedModel||lastHoverModel||defaultSpotModel();
+      const idx=Math.max(0, curPool.indexOf(curId));
+      const nxt=curPool[(idx+delta+curPool.length)%curPool.length];
+      pinnedModel=nxt; pinnedSrc='tri'; hoverModel=null; lastHoverModel=nxt;
+      highlightModel(nxt);
+    };
+    const prevBtn=$('v1Prev'), nextBtn=$('v1Next'), selEl=$('v1ModelSel'), lockBtn=$('v1LockBtn');
+    if(prevBtn) prevBtn.addEventListener('click',ev=>{ ev.stopPropagation(); stepBy(-1); });
+    if(nextBtn) nextBtn.addEventListener('click',ev=>{ ev.stopPropagation(); stepBy(1); });
+    if(selEl) selEl.addEventListener('change',ev=>{
+      ev.stopPropagation();
+      const id=ev.target.value;
+      if(id && D.meta[id]){ pinnedModel=id; pinnedSrc='tri'; hoverModel=null; lastHoverModel=id; highlightModel(id); }
     });
+    if(lockBtn) lockBtn.addEventListener('click',ev=>{ ev.stopPropagation(); clearAllSelection(); });
     return;
   }
 
-  // Same schema -> patch IN PLACE so CSS width transitions & eased number tweens glide smoothly!
+  // Same schema -> patch IN PLACE so bars, tick-scale gauges, and numbers glide smoothly!
   const changed=(insp.dataset.model!==m);
   insp.dataset.model=m;
-  const dot=$('v1Dot'), nm=$('v1Name'), qBtn=$('v1Q'), bd=$('v1Badge'), cta=$('v1Cta');
+  const dot=$('v1Dot'), nm=$('v1Name'), qBtn=$('v1Q'), bd=$('v1Badge'), cta=$('v1Cta'), selEl=$('v1ModelSel'), lockBtn=$('v1LockBtn');
   if(dot) dot.style.background=d.col;
   if(qBtn){ qBtn.dataset.q=d.tip; qBtn.style.display=d.tip?'':'none'; }
   if(cta) cta.setAttribute('href','#model/'+m);
+  if(selEl && selEl.value!==m) selEl.value=m;
+  if(lockBtn) lockBtn.classList.toggle('on', isPin);
   if(changed){
     if(nm){ nm.textContent=d.name; nm.classList.remove('v1-swap'); void nm.offsetWidth; nm.classList.add('v1-swap'); }
     if(bd){
@@ -1162,11 +1287,7 @@ function renderOvInspector(){
       bd.classList.remove('v1-swap'); void bd.offsetWidth; bd.classList.add('v1-swap');
     }
   }
-  insp.querySelectorAll('[data-v1pick]').forEach(btn=>{
-    btn.classList.toggle('on', btn.dataset.v1pick===m);
-  });
 
-  // Update CSS bar widths in-place (triggers smooth .44s cubic-bezier(.22,1,.36,1) glide!)
   const items=[...d.sims, ...d.traits];
   const numEls=[];
   d.sims.forEach((s,i)=>{
@@ -1179,11 +1300,10 @@ function renderOvInspector(){
     const row=insp.querySelector(`[data-v1tr="${i}"]`);
     if(!row) return;
     const lb=row.querySelector('.v1-lbl'); if(lb) lb.textContent=t.lbl;
-    const f=row.querySelector('.v1-fill'); if(f) f.style.width=Math.max(2,Math.min(100,t.pct))+'%';
+    const mk=row.querySelector('.v1-gauge-mark'); if(mk) mk.style.left=Math.max(3,Math.min(97,t.pct))+'%';
     numEls.push(row.querySelector('.num'));
   });
 
-  // Smooth eased rAF number counter (interruptible if user sweeps rapidly across models)
   const reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const targets=items.map(it=>it.val);
   const starts=(insp._curVals && insp._curVals.length===targets.length)?[...insp._curVals]:[...targets];
@@ -1193,10 +1313,10 @@ function renderOvInspector(){
     items.forEach((it,i)=>{ if(numEls[i]) numEls[i].textContent=fmtSpotVal(it.val,it.dec,it.suf); });
     return;
   }
-  const t0=performance.now(), dur=320;
+  const t0=performance.now(), dur=220;
   const tick=now=>{
     const u=Math.min(1,(now-t0)/dur);
-    const e=1-Math.pow(1-u,3); // easeOutCubic
+    const e=1-Math.pow(1-u,3);
     for(let i=0;i<items.length;i++){
       const cur=starts[i]+(targets[i]-starts[i])*e;
       insp._curVals[i]=cur;
@@ -1208,19 +1328,25 @@ function renderOvInspector(){
   insp._raf=requestAnimationFrame(tick);
 }
 function previewModel(m, src){
-  hoverModel=m;
-  hoverSrc=src;
-  if(!pinnedModel){
-    lastHoverModel=m;
-    lastHoverSrc=src;
-  }
-  highlightModel(m);
+  if(hoverDebounceTimer){ clearTimeout(hoverDebounceTimer); hoverDebounceTimer=null; }
+  hoverDebounceTimer=setTimeout(()=>{
+    hoverDebounceTimer=null;
+    hoverModel=m;
+    hoverSrc=src;
+    if(!pinnedModel){
+      lastHoverModel=m;
+      lastHoverSrc=src;
+    }
+    highlightModel(m);
+  }, 85);
 }
 function clearPreviewModel(){
+  if(hoverDebounceTimer){ clearTimeout(hoverDebounceTimer); hoverDebounceTimer=null; }
   hoverModel=null;
   highlightModel(pinnedModel);
 }
 function togglePinModel(m, src){
+  if(hoverDebounceTimer){ clearTimeout(hoverDebounceTimer); hoverDebounceTimer=null; }
   if(pinnedModel===m){
     clearAllSelection();
   }else{
@@ -1231,7 +1357,6 @@ function togglePinModel(m, src){
     highlightModel(m);
   }
 }
-
 function calcFusionDist(a, b){
   if(a===b) return 0;
   const M=C.matrices;
@@ -1641,13 +1766,33 @@ function render3dCanvas(stage, ms3){
   stage._cleanup3d=()=>{ if(rafId) cancelAnimationFrame(rafId); if(ro) ro.disconnect(); };
 }
 
+let _triCoords=new Map(), _triCenter=[380,282];
 function renderHeroStage(mode, keepSel=false){
+  const prevSpace=activeOvSpace();
   ovMode=mode;
-  if(!keepSel) hideOvTipNow();
+  const nextSpace=activeOvSpace();
+  const pool=activeOvPool();
+  if(pinnedModel && !pool.includes(pinnedModel)) pinnedModel=null;
+  if(lastHoverModel && !pool.includes(lastHoverModel)) lastHoverModel=null;
+  if(hoverModel && !pool.includes(hoverModel)) hoverModel=null;
+  if(!keepSel && prevSpace!==nextSpace) hideOvTipNow();
   const split=$('ovSplit'), copy=ovCopy(mode);
-  if(split) split.classList.toggle('wide', mode==='map'||mode==='indep'||mode==='3d');
+  const isWide=(mode==='map'||mode==='indep'||mode==='3d');
+  if(split) split.classList.toggle('wide', isWide);
   const ah=$('ovAsideHead');
-  if(ah) ah.innerHTML=`<h2>${copy.title}</h2>${qMark(copy.q)}`;
+  if(ah){
+    ah.classList.toggle('hidden', !isWide);
+    ah.innerHTML=isWide?`<h2>${copy.title}</h2>${qMark(copy.q)}`:'';
+  }
+  const titleQ=document.querySelector('.ep-hero-title .qmark');
+  if(titleQ){
+    const baseQ=L(
+      `共收录 ${ALL_IDS.length} 个主流模型（${D.cot_models.length} 组思考过程、${D.body_models.length} 组最终回复）。去除具体题目内容后，只按用词与表达习惯对比各模型的思考和回复风格。`,
+      `Covers ${ALL_IDS.length} frontier models (${D.cot_models.length} thinking-trace profiles, ${D.body_models.length} final-reply profiles), comparing reasoning and writing habits independent of task topic.`
+    );
+    titleQ.dataset.q=baseQ+' '+copy.q;
+  }
+  if(prevSpace!==nextSpace && $('axStack')) renderParallelAxes();
   const stage=$('heroStage');
   if(stage._cleanup3d){ stage._cleanup3d(); stage._cleanup3d=null; }
   if(mode==='map'){ renderPairwiseCompare(); return; }
@@ -1685,15 +1830,22 @@ function renderHeroStage(mode, keepSel=false){
   }
 
   const isCot=mode==='cot', t=D[mode].ternary, ms=(isCot?visCot():visBody());
-  const W=760, H=456, topY=52, botY=404, triH=botY-topY, halfBase=triH/Math.sqrt(3);
+  const W=760, H=444, topY=44, botY=394, triH=botY-topY, halfBase=triH/Math.sqrt(3);
   const V={gem:[W/2, topY], op:[W/2-halfBase, botY], gpt:[W/2+halfBase, botY]};
   const C0=[W/2, (V.gem[1]+V.op[1]+V.gpt[1])/3];
-  const oodR=47;
+  _triCenter=C0;
+  const oodR=46;
   const gap=C.anchor_min_gap||1.24;
   const isVertexAnchor=m=>{
     const q=t[m];
     if(isCot) return q?.ood_verdict==='anchor';
     return q && q.min_anchor_bd===0 && (q.aff_gemini??0)>=99;
+  };
+  const anchorFill=m=>{
+    if(m==='gpt61_sol') return '#04777e';
+    if(m==='opus_raw') return '#b93800';
+    if(m==='gemini4_neon') return '#2854d6';
+    return colors[m];
   };
   const pos=m=>{
     const q=t[m];
@@ -1704,7 +1856,6 @@ function renderHeroStage(mode, keepSel=false){
       return [wgm*V.gem[0]+wo*V.op[0]+wg*V.gpt[0]+wc*C0[0], wgm*V.gem[1]+wo*V.op[1]+wg*V.gpt[1]+wc*C0[1]];
     }
     const ag=q.aff_gpt??0, ao=q.aff_opus??0, am=q.aff_gemini??0;
-    // Lock the 3 CoT reference anchors strictly onto the 3 triangle vertices
     if(q.ood_verdict==='anchor'){
       if(ag>=ao && ag>=am) return V.gpt;
       if(ao>=ag && ao>=am) return V.op;
@@ -1728,45 +1879,53 @@ function renderHeroStage(mode, keepSel=false){
     const r1=[V.gpt[0]+u*(V.gem[0]-V.gpt[0]), V.gpt[1]+u*(V.gem[1]-V.gpt[1])];
     const b1=[V.op[0]+u*(V.gpt[0]-V.op[0]), V.op[1]];
     const b2=[V.gpt[0]-u*(V.gpt[0]-V.op[0]), V.gpt[1]];
-    grids+=`<line x1="${l1[0].toFixed(1)}" y1="${l1[1].toFixed(1)}" x2="${r1[0].toFixed(1)}" y2="${r1[1].toFixed(1)}" stroke="#e4ecec" stroke-width="1"/>`;
-    grids+=`<line x1="${l1[0].toFixed(1)}" y1="${l1[1].toFixed(1)}" x2="${b1[0].toFixed(1)}" y2="${b1[1].toFixed(1)}" stroke="#e4ecec" stroke-width="1"/>`;
-    grids+=`<line x1="${r1[0].toFixed(1)}" y1="${r1[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="#e4ecec" stroke-width="1"/>`;
+    grids+=`<line x1="${l1[0].toFixed(1)}" y1="${l1[1].toFixed(1)}" x2="${r1[0].toFixed(1)}" y2="${r1[1].toFixed(1)}" stroke="#e9efef" stroke-width=".9"/>`;
+    grids+=`<line x1="${l1[0].toFixed(1)}" y1="${l1[1].toFixed(1)}" x2="${b1[0].toFixed(1)}" y2="${b1[1].toFixed(1)}" stroke="#e9efef" stroke-width=".9"/>`;
+    grids+=`<line x1="${r1[0].toFixed(1)}" y1="${r1[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="#e9efef" stroke-width=".9"/>`;
   }
+  // Minimalist compass calibration ticks near the 3 vertices
+  const ticks=[
+    [V.gem[0]-6, V.gem[1]+26, V.gem[0]+6, V.gem[1]+26],
+    [V.op[0]+18, V.op[1]-10, V.op[0]+24, V.op[1]],
+    [V.gpt[0]-18, V.gpt[1]-10, V.gpt[0]-24, V.gpt[1]]
+  ].map(a=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${a[2].toFixed(1)}" y2="${a[3].toFixed(1)}" stroke="#b8c6c9" stroke-width="1"/>`).join('');
+
   const midOG=[(V.op[0]+V.gpt[0])/2, V.op[1]];
   const midOGem=[(V.op[0]+V.gem[0])/2, (V.op[1]+V.gem[1])/2];
   const midGGem=[(V.gpt[0]+V.gem[0])/2, (V.gpt[1]+V.gem[1])/2];
 
   const offCot={
-    gemini4_neon:[0,-26], opus_raw:[-48,26], gpt61_sol:[46,26],
-    kimi_k32_flash:[72,-10], dsv32:[-102,-56], dsr1_tales:[122,-34], dsr1_qa:[128,-4],
-    amazon_ergo:[-100,-82], muse_glimmer:[128,24], muse_glimmer15:[116,52],
-    ds1017:[-4,62], hy4:[18,66], ds1214:[68,-18], kimi_k31:[46,40], gpt6_astra_raw:[52,-26],
-    glm53:[-108,-38], minimax_m4:[-96,-14], qwen4_max:[-96,26], glm54:[-88,56],
-    qwen38_27b:[-110,-66], qwen38_max:[-116,-42], mimo_v26_flash:[-126,-12], qwen4_35b_a3b:[-116,6]
+    gemini4_neon:[0,-25], opus_raw:[-48,25], gpt61_sol:[46,25],
+    kimi_k32_flash:[68,-10], dsv32:[-94,-52], dsr1_tales:[118,-34], dsr1_qa:[124,-6],
+    amazon_ergo:[-98,-78], muse_glimmer:[124,22], muse_glimmer15:[112,48],
+    ds1017:[-4,58], hy4:[16,60], ds1214:[64,-18], kimi_k31:[44,36], gpt6_astra_raw:[50,-26],
+    glm53:[-102,-36], minimax_m4:[-92,-12], qwen4_max:[-92,24], glm54:[-84,52],
+    qwen38_27b:[-106,-62], qwen38_max:[-112,-38], mimo_v26_flash:[-120,-10], qwen4_35b_a3b:[-112,8]
   };
   const offBody={
-    gemini4_neon:[0,-26], opus55_tb4:[-52,24], opus5_tb4:[-60,-10], minimax_m4:[-74,6], glm53:[-74,-16],
-    ds1017:[-74,10], gemini4_argon:[62,-8], muse_wonder:[-2,-32],
-    ds1214:[68,-12], dsr1_tb:[-16,48], hy4:[8,54], kimi_k31:[66,-22], kimi_k32_flash:[-72,-16],
-    gpt6_astra_tb4:[72,-14], gpt61_sol:[68,4], gpt62_sol_tb4:[52,24],
-    qwen4_max:[-14,68], qwen38_27b:[-76,-34], qwen38_max:[-64,44], glm54:[58,36], mimo_v26_flash:[70,-34]
+    gemini4_neon:[0,-25], opus55_tb4:[-52,24], opus5_tb4:[-60,-10], minimax_m4:[-74,6], glm53:[-74,-16],
+    ds1017:[-74,10], gemini4_argon:[62,-8], muse_wonder:[-2,-30],
+    ds1214:[66,-12], dsr1_tb:[-16,46], hy4:[8,50], kimi_k31:[64,-22], kimi_k32_flash:[-70,-16],
+    gpt6_astra_tb4:[70,-14], gpt61_sol:[66,4], gpt62_sol_tb4:[50,24],
+    qwen4_max:[-14,62], qwen38_27b:[-74,-34], qwen38_max:[-64,42], glm54:[56,36], mimo_v26_flash:[68,-34]
   };
   const offMap=isCot?offCot:offBody;
 
   const coordsMap=new Map(ms.map(m=>[m,pos(m)]));
+  _triCoords=coordsMap;
   const placedPills=[
-    {x:V.gem[0],y:V.gem[1]-26,w:110,h:24},
-    {x:V.op[0]-42,y:V.op[1]+26,w:110,h:24},
-    {x:V.gpt[0]+42,y:V.gpt[1]+26,w:110,h:24},
-    ...(isCot?[{x:C0[0],y:C0[1]-oodR+14,w:48,h:18}]:[]),
+    {x:V.gem[0],y:V.gem[1]-25,w:112,h:24},
+    {x:V.op[0]-42,y:V.op[1]+25,w:112,h:24},
+    {x:V.gpt[0]+42,y:V.gpt[1]+25,w:112,h:24},
+    ...(isCot?[{x:C0[0],y:C0[1]-oodR+14,w:46,h:18}]:[]),
     ...ms.map(m=>{const [mx,my]=coordsMap.get(m); return {x:mx,y:my,w:18,h:18};}),
   ];
-  const collides=(tx,ty,pw)=>tx-pw/2<10||tx+pw/2>W-10||ty<18||ty>H-14||placedPills.some(p=>Math.abs(tx-p.x)<(pw+p.w)/2+5 && Math.abs(ty-p.y)<((p.h||22)+22)/2+3);
+  const collides=(tx,ty,pw)=>tx-pw/2<10||tx+pw/2>W-10||ty<16||ty>H-14||placedPills.some(p=>Math.abs(tx-p.x)<(pw+p.w)/2+5 && Math.abs(ty-p.y)<((p.h||22)+22)/2+3);
 
   let hasGemAnc=false, hasOpAnc=false, hasGptAnc=false;
   let nodes='';
   for(const m of ms){
-    const [x,y]=coordsMap.get(m), q=t[m], ood=q.ood_min_bd??q.min_anchor_bd??0;
+    const [x,y]=coordsMap.get(m), q=t[m];
     const isVAnc=isVertexAnchor(m);
     if(isVAnc){
       if(Math.hypot(x-V.gem[0],y-V.gem[1])<2) hasGemAnc=true;
@@ -1775,16 +1934,15 @@ function renderHeroStage(mode, keepSel=false){
     }
     const isOod=isCot && q.ood_verdict==='ood';
     const isSpecialDs=(m==='dsr1_tb'||m==='dsv32');
-    const rDot=isVAnc?8.5:6;
-    const rHalo=isVAnc?14:(ood>0.05?(isOod?Math.min(18,8+ood*5):Math.min(16,7+ood*6)):0);
-    const short=names[m], pillW=Math.max(56,short.length*7.3+18);
-    let [ox,oy]=offMap[m]||[0,-26];
+    const rDot=isVAnc?7.8:5.4;
+    const short=names[m], pillW=Math.max(58,short.length*7.6+18);
+    let [ox,oy]=offMap[m]||[0,-24];
     if(isVAnc){
       ox=Math.hypot(x-V.gem[0],y-V.gem[1])<2?0:(Math.hypot(x-V.op[0],y-V.op[1])<2?-48:46);
-      oy=Math.hypot(x-V.gem[0],y-V.gem[1])<2?-26:26;
+      oy=Math.hypot(x-V.gem[0],y-V.gem[1])<2?-25:25;
     }else if(!offMap[m] || collides(x+ox,y+oy,pillW)){
       let found=false;
-      for(const rad of [30,48,68,90,114,140,168,196]){
+      for(const rad of [28,46,66,88,112,138,166,194]){
         for(let ai=0;ai<24;ai++){
           const ang=(ai*15-90)*Math.PI/180, cx=Math.cos(ang)*rad, cy=Math.sin(ang)*rad;
           if(!collides(x+cx,y+cy,pillW)){ [ox,oy]=[cx,cy]; found=true; break; }
@@ -1794,49 +1952,61 @@ function renderHeroStage(mode, keepSel=false){
     }
     const lx=x+ox, ly=y+oy;
     if(!isVAnc) placedPills.push({x:lx,y:ly,w:pillW,h:22});
-    const leader=!isVAnc && Math.hypot(ox,oy)>22?`<line pointer-events="none" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${isOod?'#f2b399':'#cad5d7'}" stroke-width="1" ${isOod?'stroke-dasharray="3 2"':''}/>`:'';
-    const haloCol=isSpecialDs?colors[m]:(isOod?'#ea4702':colors[m]);
+    const leader=!isVAnc && Math.hypot(ox,oy)>18?`<line class="tri-leader" pointer-events="none" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${isOod?'#b888b6':'#aebec2'}" stroke-width=".95" ${isOod?'stroke-dasharray="3 2"':''}/>`:'';
     const starPts=(cx,cy,r1,r2,n)=>{const a=[];for(let i=0;i<n*2;i++){const r=i%2?r2:r1,ang=i*Math.PI/n-Math.PI/2;a.push(`${(cx+Math.cos(ang)*r).toFixed(1)},${(cy+Math.sin(ang)*r).toFixed(1)}`);}return a.join(' ');};
     const triPts=(cx,cy,r)=>{const a=[];for(let i=0;i<3;i++){const ang=i*2*Math.PI/3-Math.PI/2;a.push(`${(cx+Math.cos(ang)*r).toFixed(1)},${(cy+Math.sin(ang)*r).toFixed(1)}`);}return a.join(' ');};
+    const dotCol=isVAnc?anchorFill(m):colors[m];
     const markerSvg=m==='dsr1_tb'
-      ? `<polygon points="${starPts(x,y,10.5,4.8,5)}" fill="${colors[m]}" stroke="#ffffff" stroke-width="1.6"/>`
+      ? `<polygon points="${starPts(x,y,10,4.6,5)}" fill="${colors[m]}" stroke="#ffffff" stroke-width="1.5"/>`
       : m==='dsv32'
-        ? `<polygon points="${triPts(x,y,9.8)}" fill="${colors[m]}" stroke="#ffffff" stroke-width="1.8"/>`
+        ? `<polygon points="${triPts(x,y,9.2)}" fill="${colors[m]}" stroke="#ffffff" stroke-width="1.6"/>`
         : isOod
-          ? `<polygon points="${x.toFixed(1)},${(y-8).toFixed(1)} ${(x+8).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y+8).toFixed(1)} ${(x-8).toFixed(1)},${y.toFixed(1)}" fill="#ffffff" stroke="#ea4702" stroke-width="2.2"/>`
-          : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rDot}" fill="${colors[m]}" stroke="#ffffff" stroke-width="${isVAnc?'2.6':'2'}"/>`;
-    nodes+=`<g class="tri-node" data-hl="${m}" data-m="${m}">
+          ? `<polygon points="${x.toFixed(1)},${(y-7.4).toFixed(1)} ${(x+7.4).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y+7.4).toFixed(1)} ${(x-7.4).toFixed(1)},${y.toFixed(1)}" fill="#ffffff" stroke="#8b3d88" stroke-width="2.1"/>`
+          : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rDot}" fill="${dotCol}" stroke="#ffffff" stroke-width="${isVAnc?'2.4':'1.8'}"/>`;
+    const lblStroke=isVAnc?'none':'rgba(255,255,255,0.92)';
+    nodes+=`<g class="tri-node${isVAnc?' is-anc':''}" data-hl="${m}" data-m="${m}">
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="transparent"/>
       ${leader}
-      ${rHalo?`<circle pointer-events="none" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rHalo.toFixed(1)}" fill="${haloCol}" fill-opacity="${isVAnc?'.13':'.09'}" stroke="${haloCol}" stroke-opacity="${isVAnc?'.45':(isOod?'.55':'.28')}" stroke-width="${isVAnc?'1.4':'1'}" ${isVAnc?'':'stroke-dasharray="3 2"'}/>`:''}
       ${markerSvg}
-      <rect class="tri-pill" x="${(lx-pillW/2).toFixed(1)}" y="${(ly-10.5).toFixed(1)}" width="${pillW.toFixed(1)}" height="21" rx="10.5" fill="${isVAnc?colors[m]:(isOod&&!isSpecialDs?'#fff3f0':'#ffffff')}" stroke="${isSpecialDs?colors[m]:(isOod?'#ea4702':colors[m])}" stroke-width="${isVAnc||isSpecialDs||isOod?'1.5':'1.2'}" ${isOod&&!isSpecialDs?'stroke-dasharray="4 2"':''}/>
-      <text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${isVAnc?'600':'500'}" fill="${isVAnc?'#ffffff':'#07171a'}">${short}</text>
+      <rect class="tri-pill tri-pill-bg" x="${(lx-pillW/2).toFixed(1)}" y="${(ly-10.5).toFixed(1)}" width="${pillW.toFixed(1)}" height="21" rx="4" fill="${isVAnc?dotCol:'#ffffff'}" stroke="${isVAnc?dotCol:'#101c20'}" stroke-width="${isVAnc?'0':'1.25'}"/>
+      <text class="tri-lbl" x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="11.8" font-weight="${isVAnc?'600':'500'}" fill="${isVAnc?'#ffffff':(isOod&&!isSpecialDs?'#6c2c69':'#1c2c30')}" stroke="${lblStroke}" stroke-width="${isVAnc?'0':'3.4'}" paint-order="stroke" stroke-linejoin="round">${short}</text>
     </g>`;
   }
 
+  // Gliding precision compass reticle + centroid bearing line
+  const initM=hoverModel||pinnedModel||lastHoverModel||defaultSpotModel();
+  const initXY=(initM&&coordsMap.get(initM))||C0;
+  const showRet=Boolean(initM && coordsMap.has(initM));
+
   stage.innerHTML=`<div class="tri-wrap">
     <svg class="tri-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('思考风格三角图','Thinking style triangle')}">
-      <polygon points="${V.gem[0]},${V.gem[1]} ${midOGem[0]},${midOGem[1]} ${C0[0]},${C0[1]} ${midGGem[0]},${midGGem[1]}" fill="#f3f7ff"/>
-      <polygon points="${V.op[0]},${V.op[1]} ${midOGem[0]},${midOGem[1]} ${C0[0]},${C0[1]} ${midOG[0]},${midOG[1]}" fill="#fff7f3"/>
-      <polygon points="${V.gpt[0]},${V.gpt[1]} ${midGGem[0]},${midGGem[1]} ${C0[0]},${C0[1]} ${midOG[0]},${midOG[1]}" fill="#f2fbfa"/>
+      <polygon points="${V.gem[0]},${V.gem[1]} ${midOGem[0]},${midOGem[1]} ${C0[0]},${C0[1]} ${midGGem[0]},${midGGem[1]}" fill="#f4f7ff"/>
+      <polygon points="${V.op[0]},${V.op[1]} ${midOGem[0]},${midOGem[1]} ${C0[0]},${C0[1]} ${midOG[0]},${midOG[1]}" fill="#fff8f5"/>
+      <polygon points="${V.gpt[0]},${V.gpt[1]} ${midGGem[0]},${midGGem[1]} ${C0[0]},${C0[1]} ${midOG[0]},${midOG[1]}" fill="#f3fbfa"/>
       ${grids}
-      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOG[0]}" y2="${midOG[1]}" stroke="#ccd7d9" stroke-dasharray="4 4"/>
-      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOGem[0]}" y2="${midOGem[1]}" stroke="#ccd7d9" stroke-dasharray="4 4"/>
-      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midGGem[0]}" y2="${midGGem[1]}" stroke="#ccd7d9" stroke-dasharray="4 4"/>
-      ${isCot?`<circle cx="${C0[0]}" cy="${C0[1]}" r="${oodR}" fill="rgba(234,71,2,.05)" stroke="#f2b399" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <text x="${C0[0]}" y="${(C0[1]-oodR+14).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#c81e1e" font-weight="500">${L('独立','Distinct')}</text>`:''}
-      <polygon points="${V.gem[0]},${V.gem[1]} ${V.op[0]},${V.op[1]} ${V.gpt[0]},${V.gpt[1]}" fill="none" stroke="#809297" stroke-width="1.5"/>
-      ${hasGemAnc?'':`<text x="${V.gem[0]}" y="${V.gem[1]-18}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16348c">Gemini</text>`}
-      ${hasOpAnc?'':`<text x="${(V.op[0]-16).toFixed(1)}" y="${(V.op[1]+6).toFixed(1)}" text-anchor="end" font-size="13.5" font-weight="600" fill="#7c2400">Opus</text>`}
-      ${hasGptAnc?'':`<text x="${(V.gpt[0]+16).toFixed(1)}" y="${(V.gpt[1]+6).toFixed(1)}" text-anchor="start" font-size="13.5" font-weight="600" fill="#033841">GPT</text>`}
+      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOG[0]}" y2="${midOG[1]}" stroke="#d6e0e2" stroke-dasharray="3 4"/>
+      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOGem[0]}" y2="${midOGem[1]}" stroke="#d6e0e2" stroke-dasharray="3 4"/>
+      <line x1="${C0[0]}" y1="${C0[1]}" x2="${midGGem[0]}" y2="${midGGem[1]}" stroke="#d6e0e2" stroke-dasharray="3 4"/>
+      ${ticks}
+      ${isCot?`<circle cx="${C0[0]}" cy="${C0[1]}" r="${oodR}" fill="rgba(139,61,136,.045)" stroke="#c89cc6" stroke-width="1.15" stroke-dasharray="4 3"/>
+      <text x="${C0[0]}" y="${(C0[1]-oodR+14).toFixed(1)}" text-anchor="middle" font-size="11" fill="#7a3077" font-weight="500">${L('独立','Distinct')}</text>`:''}
+      <polygon class="tri-frame-path" points="${V.gem[0]},${V.gem[1]} ${V.op[0]},${V.op[1]} ${V.gpt[0]},${V.gpt[1]}" fill="none" stroke="#85979c" stroke-width="1.35"/>
+      <line id="triBearing" class="tri-bearing${showRet?' on':''}" x1="${C0[0].toFixed(1)}" y1="${C0[1].toFixed(1)}" x2="${initXY[0].toFixed(1)}" y2="${initXY[1].toFixed(1)}" stroke="#101c20" stroke-width=".95" stroke-dasharray="2 3"/>
+      ${hasGemAnc?'':`<text x="${V.gem[0]}" y="${V.gem[1]-18}" text-anchor="middle" font-size="13" font-weight="600" fill="#2854d6">Gemini</text>`}
+      ${hasOpAnc?'':`<text x="${(V.op[0]-16).toFixed(1)}" y="${(V.op[1]+6).toFixed(1)}" text-anchor="end" font-size="13" font-weight="600" fill="#b93800">Opus</text>`}
+      ${hasGptAnc?'':`<text x="${(V.gpt[0]+16).toFixed(1)}" y="${(V.gpt[1]+6).toFixed(1)}" text-anchor="start" font-size="13" font-weight="600" fill="#04777e">GPT</text>`}
       ${nodes}
+      <g id="triReticle" class="tri-reticle${showRet?' on':''}${pinnedModel?' locked':''}" style="transform:translate(${initXY[0].toFixed(1)}px,${initXY[1].toFixed(1)}px)">
+        <circle class="ret-ring ret-outer" cx="0" cy="0" r="14.5" fill="none" stroke="#101c20" stroke-opacity=".42" stroke-width="1.1" stroke-dasharray="3 2"/>
+        <path d="M0 -18V-13M0 13V18M-18 0H-13M13 0H18" stroke="#101c20" stroke-opacity=".55" stroke-width="1.1"/>
+      </g>
     </svg>
   </div>`;
 
   stage.querySelectorAll('.tri-node').forEach(el=>{
     const m=el.dataset.m;
-    el.addEventListener('mouseenter',()=>previewModel(m, 'tri'));
-    el.addEventListener('mouseleave',clearPreviewModel);
+    el.addEventListener('pointerenter',ev=>{ if(ev.pointerType==='mouse') previewModel(m, 'tri'); });
+    el.addEventListener('pointerleave',ev=>{ if(ev.pointerType==='mouse') clearPreviewModel(); });
     el.addEventListener('click',ev=>{
       ev.stopPropagation();
       togglePinModel(m, 'tri');
@@ -1887,56 +2057,76 @@ function layoutRulerLabels(items){
 
 function renderRulerTrack(items){
   const laid=layoutRulerLabels(items);
-  const tierTop=[2, 20, 62, 80];
-  const tierWireY=[17, 35, 62, 80];
-  const wires=laid.map(it=>`<line class="ax-stem" data-hl="${it.m}" x1="${(it.p*10).toFixed(1)}" y1="49" x2="${(it.lx*10).toFixed(1)}" y2="${tierWireY[it.tier]}"/>`).join('');
-  const els=laid.map(it=>`<button type="button" class="ax-dot ${it.isOod?'ood-dia':''}" data-hl="${it.m}" data-m="${it.m}" style="left:${it.p.toFixed(1)}%;background:${colors[it.m]}" aria-label="${label(it.m)}"></button>
-    <span class="ax-lbl" data-hl="${it.m}" data-m="${it.m}" style="left:${it.lx.toFixed(1)}%;top:${tierTop[it.tier]}px">${it.lbl}</span>`).join('');
-  return `<svg class="ax-wires" viewBox="0 0 1000 98" preserveAspectRatio="none" aria-hidden="true">${wires}</svg>${els}`;
+  const tierTop=[2, 16, 46, 56];
+  const tierWireY=[15, 29, 46, 56];
+  const wires=laid.map(it=>`<line class="ax-stem${it.isAnc?' is-anc':''}" data-hl="${it.m}" x1="${(it.p*10).toFixed(1)}" y1="35" x2="${(it.lx*10).toFixed(1)}" y2="${tierWireY[it.tier]}"/>`).join('');
+  const els=laid.map(it=>`<button type="button" class="ax-dot${it.isOod?' ood-dia':''}${it.isAnc?' is-anc':''}" data-hl="${it.m}" data-m="${it.m}" style="left:${it.p.toFixed(1)}%;background:${colors[it.m]}" aria-label="${label(it.m)}"></button>
+    <span class="ax-lbl${it.isAnc?' is-anc':''}" data-hl="${it.m}" data-m="${it.m}" style="left:${it.lx.toFixed(1)}%;top:${tierTop[it.tier]}px">${it.lbl}</span>`).join('');
+  return `<svg class="ax-wires" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">${wires}</svg>${els}`;
 }
 
 function renderParallelAxes(mode){
   if(mode) rulerMode=mode;
-  const defs=rulerMode==='aff'?[
-    {k:'aff_gpt', name:L('像 GPT','GPT'), q:L('与 GPT-6.1 的独立相似度，0–100%，考察短句、少冠词、省略 to 的 "need" 等特征，65% 以上为接近。','Independent 0–100% similarity to GPT-6.1: terse phrasing, low articles, bare "need". Above 65% = close match.'), lo:'0%', hi:'100%', grad:'linear-gradient(90deg,#f1f3f4,#74f0e0,#00a5a6)', get:m=>C.ternary[m].aff_gpt, refs:[{v:45,lbl:'45%'},{v:65,lbl:'65%'}]},
-    {k:'aff_opus', name:L('像 Opus','Opus'), q:L('与 Opus 5 的独立相似度（0–100%）：考察完整长句及 Let me、Hmm、破折号等用法。65% 以上为明显接近。','Independent 0–100% similarity to Opus 5: full prose plus Let me, Hmm, and em-dash usage. Above 65% = close match.'), lo:'0%', hi:'100%', grad:'linear-gradient(90deg,#f1f3f4,#f9c9b2,#ea4702)', get:m=>C.ternary[m].aff_opus, refs:[{v:45,lbl:'45%'},{v:65,lbl:'65%'}]},
-    {k:'aff_gemini', name:L('像 Gemini','Gemini'), q:L('与 Gemini Neon 的独立相似度（0–100%）：考察列表排版、粗体、感叹号与全大写强调。65% 以上为明显接近。','Independent 0–100% similarity to Gemini Neon: bullet lists, bold text, exclamation marks, and ALL-CAPS emphasis. Above 65% = close match.'), lo:'0%', hi:'100%', grad:'linear-gradient(90deg,#f1f3f4,#c3d4fe,#2e66fb)', get:m=>C.ternary[m].aff_gemini, refs:[{v:45,lbl:'45%'},{v:65,lbl:'65%'}]},
-  ]:[
-    {k:'x', name:L('简略度','Concise'), q:L('句子精简程度：越靠右越像短句笔记（少冠词、少连接词），越靠左越接近完整自然长句。','Sentence conciseness: right = clipped note-taking style, left = full natural prose.'), lo:L('长句','Full'), hi:L('短句','Terse'), grad:'linear-gradient(90deg,#f9c9b2,#cdd7d9,#74f0e0)', get:m=>val(m,'x'), refs:[]},
-    {k:'y', name:L('反思度','Reflect'), q:L('第一人称自问自答倾向：越靠右越常用 Let me、Hmm、Actually 等自言自语式推演。','First-person self-reflection: right = frequent Let me, Hmm, Actually inner monologue.'), lo:L('直接','Direct'), hi:L('反思','Reflect'), grad:'linear-gradient(90deg,#bceee8,#cdd7d9,#f9c9b2)', get:m=>val(m,'y'), refs:[]},
-    {k:'z', name:L('排版度','Format'), q:L('结构化与强调程度：越靠右越爱用分点列表、粗体、感叹号和全大写词。','Formatting and emphasis: right = heavy bullet lists, bold text, exclamations, and ALL-CAPS.'), lo:L('平实','Plain'), hi:L('列表','Lists'), grad:'linear-gradient(90deg,#e1e9ea,#c3d4fe,#2e66fb)', get:m=>val(m,'z'), refs:[]},
-  ];
-  const activeCot=visCot();
-  const gap=C.anchor_min_gap||1.150;
-  const oodModels=activeCot.filter(m=>C.ternary[m].ood_verdict!=='anchor');
-  const maxOod=Math.max(1.75,...D.cot_models.filter(m=>C.ternary[m].ood_verdict!=='anchor').map(m=>C.ternary[m].ood_min_bd*1.08));
-  const pctOf=v=>Math.min(98,Math.max(2,(v/maxOod)*100));
-  const oodItems=[...oodModels].sort((a,b)=>C.ternary[a].ood_min_bd-C.ternary[b].ood_min_bd).map(m=>{
-    const q=C.ternary[m];
-    return {m, p:pctOf(q.ood_min_bd), isOod:q.ood_verdict==='ood', lbl:`${names[m]} (${fmt(q.ood_min_bd,2)})`};
-  });
-  const pTight=pctOf(0.75), pGap=pctOf(gap);
-  const oodQ=L(
-    `衡量模型离三家基准有多远（常用虚词距离）。0.75 以下代表非常接近；超过阈值 ${fmt(gap,2)} 说明风格独立、与三家差异都较大。`,
-    `Measures how far a model sits from the closest Big-Three reference (function-word distance). Below 0.75 = very close; past ${fmt(gap,2)} = independent style.`
-  );
-  const oodRow=`<div class="ax-sep"><div class="ax-row">
-    <div class="ax-meta"><span>${L('独立度','Distinct')}</span>${qMark(oodQ)}</div>
-    <div class="ax-pole lo">${L('近','Near')}</div>
-    <div class="ax-track">
-      <div class="ax-zone" style="left:${pGap.toFixed(1)}%;right:0"></div>
-      <div class="ax-line" style="background:linear-gradient(90deg,#bbf7d0,#e1e9ea ${pGap.toFixed(0)}%,#f9c9b2)"></div>
-      <div class="ax-ref" style="left:${pTight.toFixed(1)}%"><span class="ax-ref-lbl">0.75</span></div>
-      <div class="ax-ref danger" style="left:${pGap.toFixed(1)}%"><span class="ax-ref-lbl">${fmt(gap,2)}</span></div>
-      ${renderRulerTrack(oodItems)}
-    </div>
-    <div class="ax-pole hi">${L('远','Far')}</div>
-  </div></div>`;
+  const space=activeOvSpace();
+  const isCot=(space==='cot');
+  const pool=activeOvPool();
+  const tern=D[space].ternary;
+  const isAnchor=m=>isCot ? tern[m]?.ood_verdict==='anchor' : (m==='gpt61_sol'||m==='opus5_tb4'||m==='gemini4_neon');
+
+  let defs=[];
+  if(rulerMode==='aff'){
+    defs=[
+      {k:'aff_gpt', name:L('像 GPT','GPT'), q:L('与 GPT 基准的独立相似度（0–100%）。65% 以上为接近。','Independent 0–100% similarity to GPT reference. Above 65% = close match.'), lo:'0%', hi:'100%', grad:'linear-gradient(90deg,#eef2f3,#74e4de,#008f91)', get:m=>tern[m]?.aff_gpt??0, refs:[{v:45,lbl:'45%'},{v:65,lbl:'65%'}], fmtV:v=>Math.round(v)+'%'},
+      {k:'aff_opus', name:L('像 Opus','Opus'), q:L('与 Opus 基准的独立相似度（0–100%）。65% 以上为接近。','Independent 0–100% similarity to Opus reference. Above 65% = close match.'), lo:'0%', hi:'100%', grad:'linear-gradient(90deg,#eef2f3,#f7c3ad,#d94a13)', get:m=>tern[m]?.aff_opus??0, refs:[{v:45,lbl:'45%'},{v:65,lbl:'65%'}], fmtV:v=>Math.round(v)+'%'},
+      {k:'aff_gemini', name:L('像 Gemini','Gemini'), q:L('与 Gemini 基准的独立相似度（0–100%）。65% 以上为接近。','Independent 0–100% similarity to Gemini reference. Above 65% = close match.'), lo:'0%', hi:'100%', grad:'linear-gradient(90deg,#eef2f3,#bfd2fe,#3867ea)', get:m=>tern[m]?.aff_gemini??0, refs:[{v:45,lbl:'45%'},{v:65,lbl:'65%'}], fmtV:v=>Math.round(v)+'%'},
+    ];
+  }else if(isCot){
+    defs=[
+      {k:'x', name:L('简略度','Concise'), q:L('句子精简程度：越靠右越像短句笔记，越靠左越接近完整长句。','Sentence conciseness: right = terse note style, left = full natural prose.'), lo:L('长句','Full'), hi:L('短句','Terse'), grad:'linear-gradient(90deg,#f7c3ad,#cfd9db,#74e4de)', get:m=>val(m,'x'), refs:[], fmtV:v=>Math.round(v)},
+      {k:'y', name:L('自问度','Reflect'), q:L('第一人称自问自答倾向：越靠右越常用 Let me、Hmm、Actually 等推演。','First-person self-reflection: right = frequent Let me, Hmm, Actually monologue.'), lo:L('直接','Direct'), hi:L('反思','Reflect'), grad:'linear-gradient(90deg,#bceee8,#cfd9db,#f7c3ad)', get:m=>val(m,'y'), refs:[], fmtV:v=>Math.round(v)},
+      {k:'z', name:L('排版度','Format'), q:L('结构化与强调程度：越靠右越爱用列表、粗体、感叹号和全大写词。','Formatting and emphasis: right = heavy bullet lists, bold, exclamations, ALL-CAPS.'), lo:L('平实','Plain'), hi:L('列表','Lists'), grad:'linear-gradient(90deg,#e2e9ea,#bfd2fe,#3867ea)', get:m=>val(m,'z'), refs:[], fmtV:v=>Math.round(v)},
+    ];
+  }else{
+    defs=[
+      {k:'len', name:L('回复篇幅','Length'), q:L('最终回复的中位词数（0–500+ 词）。','Median word count of final delivered responses (0–500+ words).'), lo:L('简短','Brief'), hi:L('详尽','Long'), grad:'linear-gradient(90deg,#74e4de,#cfd9db,#f7c3ad)', get:m=>Math.min(100,(B.profiles?.[m]?.metrics?.median_words||0)/5), refs:[], fmtV:(_,m)=>Math.round(B.profiles?.[m]?.metrics?.median_words||0)+L('词','w')},
+      {k:'bul', name:L('列表占比','Bullets'), q:L('最终回复中采用分点列表行的比例（%）。','Share of lines formatted as bullet items in final responses (%).'), lo:'0%', hi:'100%', grad:'linear-gradient(90deg,#eef2f3,#bfd2fe,#3867ea)', get:m=>B.profiles?.[m]?.metrics?.bullets_pct||0, refs:[], fmtV:v=>Math.round(v)+'%'},
+      {k:'hdr', name:L('标题密度','Headers'), q:L('最终回复中每千词含 Markdown 标题的个数。','Markdown headings per 1k words in final responses.'), lo:L('无','None'), hi:L('密','Dense'), grad:'linear-gradient(90deg,#eef2f3,#c9d8dc,#52666c)', get:m=>Math.min(100,(B.profiles?.[m]?.metrics?.headers_1k||0)*5), refs:[], fmtV:(_,m)=>fmt(B.profiles?.[m]?.metrics?.headers_1k||0,1)},
+    ];
+  }
+
+  let oodRow='';
+  if(isCot){
+    const gap=C.anchor_min_gap||1.150;
+    const oodModels=pool.filter(m=>C.ternary[m].ood_verdict!=='anchor');
+    const maxOod=Math.max(1.75,...D.cot_models.filter(m=>C.ternary[m].ood_verdict!=='anchor').map(m=>C.ternary[m].ood_min_bd*1.08));
+    const pctOf=v=>Math.min(98,Math.max(2,(v/maxOod)*100));
+    const oodItems=[...oodModels].sort((a,b)=>C.ternary[a].ood_min_bd-C.ternary[b].ood_min_bd).map(m=>{
+      const q=C.ternary[m];
+      return {m, p:pctOf(q.ood_min_bd), isOod:q.ood_verdict==='ood', isAnc:false, lbl:`${names[m]} ${fmt(q.ood_min_bd,2)}`};
+    });
+    const pTight=pctOf(0.75), pGap=pctOf(gap);
+    const oodQ=L(
+      `衡量模型离三家基准有多远（常用虚词距离）。0.75 以下代表非常接近；超过阈值 ${fmt(gap,2)} 说明风格独立、与三家差异都较大。`,
+      `Measures how far a model sits from the closest Big-Three reference (function-word distance). Below 0.75 = very close; past ${fmt(gap,2)} = independent style.`
+    );
+    oodRow=`<div class="ax-sep"><div class="ax-row">
+      <div class="ax-meta"><span>${L('独立度','Distinct')}</span>${qMark(oodQ)}</div>
+      <div class="ax-pole lo">${L('近','Near')}</div>
+      <div class="ax-track">
+        <div class="ax-zone" style="left:${pGap.toFixed(1)}%;right:0"></div>
+        <div class="ax-line" style="background:linear-gradient(90deg,#bbf7d0,#e2e9ea ${pGap.toFixed(0)}%,#d8b4d6)"></div>
+        <div class="ax-ref" style="left:${pTight.toFixed(1)}%"><span class="ax-ref-lbl">0.75</span></div>
+        <div class="ax-ref danger" style="left:${pGap.toFixed(1)}%"><span class="ax-ref-lbl">${fmt(gap,2)}</span></div>
+        ${renderRulerTrack(oodItems)}
+      </div>
+      <div class="ax-pole hi">${L('远','Far')}</div>
+    </div></div>`;
+  }
 
   $('axStack').innerHTML=defs.map(ax=>{
-    const items=[...activeCot].sort((a,b)=>ax.get(a)-ax.get(b)).map(m=>{
-      const rawV=ax.get(m), p=Math.min(98,Math.max(2,rawV)), isOod=C.ternary[m]?.ood_verdict==='ood';
-      return {m, p, isOod, lbl:rulerMode==='aff'?`${names[m]} ${Math.round(rawV)}%`:names[m]};
+    const items=[...pool].sort((a,b)=>ax.get(a)-ax.get(b)).map(m=>{
+      const rawV=ax.get(m), p=Math.min(98,Math.max(2,rawV)), isOod=isCot && C.ternary[m]?.ood_verdict==='ood';
+      return {m, p, isOod, isAnc:isAnchor(m), lbl:`${names[m]} ${ax.fmtV(rawV,m)}`};
     });
     const refHtml=(ax.refs||[]).map(rf=>`<div class="ax-ref" style="left:${rf.v}%"><span class="ax-ref-lbl">${rf.lbl}</span></div>`).join('');
     return `<div class="ax-row">
@@ -1949,8 +2139,8 @@ function renderParallelAxes(mode){
 
   $('axStack').querySelectorAll('.ax-dot, .ax-lbl').forEach(el=>{
     const m=el.dataset.m;
-    el.addEventListener('mouseenter',()=>previewModel(m, 'ax'));
-    el.addEventListener('mouseleave',clearPreviewModel);
+    el.addEventListener('pointerenter',ev=>{ if(ev.pointerType==='mouse') previewModel(m, 'ax'); });
+    el.addEventListener('pointerleave',ev=>{ if(ev.pointerType==='mouse') clearPreviewModel(); });
     el.addEventListener('click',ev=>{
       ev.stopPropagation();
       togglePinModel(m, 'ax');
@@ -1962,13 +2152,16 @@ function renderParallelAxes(mode){
 function updatePinHint(){
   const box=$('ovHint');
   if(!box) return;
-  const active=hoverModel||pinnedModel||lastHoverModel;
+  const space=activeOvSpace();
+  const pool=activeOvPool();
+  let active=hoverModel||pinnedModel||lastHoverModel;
+  if(active && !pool.includes(active)) active=null;
   const isPin=!!pinnedModel && active===pinnedModel;
-  const key=(active||'')+'|'+(isPin?'1':'0')+'|'+ovMode+'|'+lang;
+  const key=(active||'')+'|'+(isPin?'1':'0')+'|'+space+'|'+lang;
   if(box.dataset.pin===key) return;
   box.dataset.pin=key;
   if(active && D.meta[active]){
-    const q=C.ternary[active]||B.ternary[active];
+    const q=D[space].ternary[active];
     let stat='';
     if(q){
       const ag=Math.round(q.aff_gpt??q.p_gpt*100), ao=Math.round(q.aff_opus??q.p_opus*100), agm=Math.round(q.aff_gemini??q.p_gemini*100);
@@ -1984,15 +2177,44 @@ function updatePinHint(){
   }
 }
 
+function updateTriReticle(target){
+  const ret=$('triReticle'), bear=$('triBearing');
+  if(!ret) return;
+  const m=target||defaultSpotModel();
+  const xy=m&&_triCoords.get(m);
+  if(xy){
+    ret.style.transform=`translate(${xy[0].toFixed(1)}px,${xy[1].toFixed(1)}px)`;
+    ret.classList.add('on');
+    ret.classList.toggle('locked', !!pinnedModel && m===pinnedModel);
+    if(bear){
+      bear.setAttribute('x2', xy[0].toFixed(1));
+      bear.setAttribute('y2', xy[1].toFixed(1));
+      bear.classList.add('on');
+    }
+  }else{
+    ret.classList.remove('on','locked');
+    if(bear) bear.classList.remove('on');
+  }
+}
+
 function highlightModel(m){
   const active=m||pinnedModel;
+  const spotTarget=hoverModel||pinnedModel||lastHoverModel||defaultSpotModel();
   document.querySelectorAll('.tri-node, .ax-dot, .ax-lbl, .ax-stem').forEach(el=>{
     const hm=el.dataset.hl;
     el.classList.toggle('pinned', !!pinnedModel && hm===pinnedModel);
-    if(!active){ el.classList.remove('dim','hi'); }
-    else if(hm===active){ el.classList.remove('dim'); el.classList.add('hi'); }
-    else { el.classList.add('dim'); el.classList.remove('hi'); }
+    if(!active){
+      el.classList.remove('dim');
+      el.classList.toggle('hi', hm===spotTarget);
+    }else if(hm===active){
+      el.classList.remove('dim');
+      el.classList.add('hi');
+    }else{
+      el.classList.add('dim');
+      el.classList.remove('hi');
+    }
   });
+  updateTriReticle(spotTarget);
   renderOvInspector();
   updatePinHint();
 }
@@ -3206,7 +3428,7 @@ function initNoticeModal(){
   if(x) x.addEventListener('click',closeNoticeModal);
   if(reopen) reopen.addEventListener('click',openNoticeModal);
   m.addEventListener('click',e=>{ if(e.target===m) closeNoticeModal(); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeNoticeModal(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const nm=$('noticeModal'); if(nm&&nm.classList.contains('open')) closeNoticeModal(); else if(pinnedModel||lastHoverModel) clearAllSelection(); } });
   if(!readNoticePref()) openNoticeModal();
 }
 
