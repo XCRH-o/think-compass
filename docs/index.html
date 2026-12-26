@@ -69,102 +69,89 @@ small,.note,.lead{color:var(--muted);font-size:13px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid>*,.stack>*{min-width:0}
 
-/* Epoch AI Centered Hero Masthead */
-.ep-hero{text-align:center;max-width:820px;margin:10px auto 4px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.ep-meta-pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--fog-800)}
-.ep-meta-pill::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--ink-deep);flex:none}
-.ep-hero h1{font-size:clamp(32px,4.2vw,48px);letter-spacing:-.038em;line-height:1.1;color:var(--ink)}
-.ep-hero .lead{max-width:680px;margin:0;font-size:16px;line-height:1.65;color:var(--fog-800)}
-.ep-hero-ctrl{margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.ep-hero-ctrl-lbl{font-size:12.5px;font-weight:600;color:var(--ink)}
-.ep-hero-ctrl-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+/* Centered Hero Masthead */
+.ep-hero{text-align:center;max-width:780px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ep-hero-title{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ep-hero h1{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.025em;line-height:1.18;color:var(--ink)}
+.ep-hero-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 
-/* Epoch AI Asymmetric Editorial Section (Narrative/Inspector Left + Open Figure Right) */
-.ep-sec{position:relative;border-top:1px solid var(--fog-100);padding-top:28px;margin-top:14px}
-.ep-split{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"head stage" "panel stage";gap:12px 40px;align-items:start}
-.ep-aside-head{grid-area:head;display:flex;flex-direction:column;gap:8px;padding-top:6px}
-.ep-aside-head h2{font-size:clamp(22px,2.2vw,28px);line-height:1.24;letter-spacing:-.028em;font-weight:600;color:var(--ink)}
-.ep-aside-panel{grid-area:panel;display:flex;flex-direction:column;gap:14px;min-width:0}
-.ep-aside-panel p{margin:0;font-size:14.5px;line-height:1.72;color:var(--fog-800)}
-.ep-aside-note{padding:12px 14px;border-radius:8px;background:var(--fog-25);border:1px solid var(--fog-100);border-left:3px solid var(--teal-500);font-size:12.5px;line-height:1.6;color:var(--fog-900)}
-.ep-aside-note b{color:var(--ink)}
-.ep-cta{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--teal-700);margin-top:4px;width:fit-content}
-.ep-cta:hover{color:var(--ink);text-decoration:underline}
+/* Asymmetric Stage (Minimal Left Inspector Rail + Clean Chart Right) */
+.ep-sec{position:relative;border-top:1px solid var(--fog-100);padding-top:24px;margin-top:14px}
+.ep-split{display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"head stage" "panel stage";gap:14px 28px;align-items:start}
+.ep-aside-head{grid-area:head;display:flex;align-items:center;gap:4px;padding-top:2px}
+.ep-aside-head h2{font-size:17px;line-height:1.35;letter-spacing:-.015em;font-weight:600;color:var(--ink)}
+.ep-aside-panel{grid-area:panel;display:flex;flex-direction:column;gap:12px;min-width:0}
 .ep-stage{grid-area:stage;min-width:0}
-.ep-split.wide{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"head" "stage";gap:18px}
-.ep-split.wide .ep-aside-head{max-width:860px;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.ep-split.wide{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"head" "stage";gap:16px}
 .ep-split.wide .ep-aside-panel{display:none}
 
-/* Epoch AI Flat Hairline Cards & Tinted Editorial Banners */
+/* Contextual ? Help Icon & Single-Style Floating Popover */
+.qmark{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border-radius:50%;border:1px solid var(--fog-200);background:#ffffff;color:var(--fog-700);font:600 10.5px/1 "Inter",system-ui,sans-serif;cursor:help;vertical-align:middle;flex:none;margin-left:4px;transition:background .13s,border-color .13s,color .13s}
+.qmark:hover,.qmark:focus-visible{background:var(--ink);border-color:var(--ink);color:#ffffff;outline:none}
+.qtip{position:fixed;z-index:120;max-width:300px;padding:10px 12px;border-radius:8px;background:#ffffff;border:1px solid var(--fog-200);box-shadow:var(--shadow-pop);font:400 12.5px/1.6 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s ease,transform .12s ease}
+.qtip.show{opacity:1;transform:none}
+
+/* Flat Hairline Cards & Footer */
 .card,.tile{background:#ffffff;border:1px solid var(--fog-100);border-radius:12px;padding:26px 28px;box-shadow:none;transition:border-color .16s}
 .tint{background:var(--bg);border-color:var(--edge)}
 .tint h2,.tint h3,.chip.on,.tag{color:var(--title)}
-.fig-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:12px;border-top:1px solid var(--fog-100);font-size:11.5px;color:var(--fog-500);letter-spacing:.03em}
-.fig-foot-brand{display:inline-flex;align-items:center;gap:7px;font-weight:700;letter-spacing:.08em;color:var(--fog-700);text-transform:uppercase}
-.fig-foot b{color:var(--fog-800);font-weight:600}
-footer.ep-footer{border-top:1px solid var(--fog-100);background:var(--fog-25);padding:26px 0;margin-top:24px;font-size:12.5px;color:var(--fog-700)}
+footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:20px 0;margin-top:24px;font:400 13px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--fog-700)}
 .ep-footer-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
 .ep-footer-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.ep-footer-links a{color:var(--fog-800);font-weight:500}
-.ep-footer-links a:hover{color:var(--teal-700)}
+.ep-footer-links a,.ep-footer-btn{color:var(--fog-700);font:inherit;background:none;border:none;padding:0}
+.ep-footer-links a:hover,.ep-footer-btn:hover{color:var(--ink)}
+.fig-foot-brand{display:inline-flex;align-items:center;gap:7px;font:inherit;color:var(--fog-700)}
 
-/* Epoch AI Segmented Controls */
+/* Segmented Controls (Single Uniform Text Style) */
 .controls{gap:8px}
-.controls-seg{display:inline-flex;align-items:center;gap:3px;background:var(--fog-50);padding:4px;border-radius:var(--r-ctrl);flex-wrap:wrap;border:1px solid #e9eeee}
-.controls-seg button{border:none;background:transparent;border-radius:var(--r-btn);padding:6px 13px;font-size:13px;font-weight:500;color:var(--fog-700);line-height:1.35}
-.controls-seg button:hover{color:var(--ink);border-color:transparent}
-.controls-seg button.on{background:#ffffff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(7,23,26,.1)}
+.controls-seg{display:inline-flex;align-items:center;gap:2px;background:var(--fog-50);padding:3px;border-radius:var(--r-ctrl);flex-wrap:wrap;border:1px solid #e9eeee}
+.controls-seg button{border:none;background:transparent;border-radius:var(--r-btn);padding:6px 13px;font-size:13px;font-weight:500;color:var(--ink);line-height:1.35}
+.controls-seg button:hover{color:var(--teal-700);border-color:transparent}
+.controls-seg button.on{background:#ffffff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(7,23,26,.1)}
 
 .tag,.chip{display:inline-flex;align-items:center;gap:5px;background:var(--fog-50);padding:4px 10px;border-radius:var(--r-pill);font-size:12px;color:var(--fog-900);border:1px solid transparent}
 .chip{background:#fff;border-color:var(--fog-200);font-size:12.5px}
-.chip.on,button.on{background:var(--ink);border-color:var(--ink);color:#ffffff;font-weight:600}
+.chip.on,button.on{background:var(--ink);border-color:var(--ink);color:#ffffff;font-weight:500}
 .controls-seg button.on{background:#ffffff;border-color:transparent;color:var(--ink)}
 .tags{gap:6px;margin-top:14px}
-.ruler{border-top:1px solid var(--fog-100);padding-top:40px;margin-top:40px}
+.ruler{border-top:1px solid var(--fog-100);padding-top:28px;margin-top:28px}
+.ruler-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ruler-head-title{display:inline-flex;align-items:center;gap:4px}
+.ruler-head h2{font-size:17px;line-height:1.35;letter-spacing:-.015em;font-weight:600;color:var(--ink)}
 
-/* Overview Tri-Anchor & Pairwise Workbench */
+/* Overview Tri-Anchor & Pairwise Workbench (Strictly One Text Style Per Box) */
 .tri-wrap{position:relative;width:100%;max-width:860px;margin:0 auto}
-.tri-cap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px;padding:8px 14px;border-radius:var(--r-btn);background:var(--fog-25);border:1px solid var(--fog-100);font-size:12px;color:var(--fog-700)}
-.pair-workbench{display:flex;flex-direction:column;gap:16px}
-.pair-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 16px;border-radius:var(--r-ctrl);background:var(--fog-50);border:1px solid var(--fog-100)}
-.pair-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;flex:1 1 320px;min-width:0}
-.pair-pick select{padding:7px 11px;border-radius:var(--r-btn);font-size:13px;font-weight:600;flex:1 1 180px;min-width:0;max-width:100%;border-color:var(--fog-200)}
-.pair-presets{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;padding-top:10px;border-top:1px solid var(--fog-200);font-size:12px;color:var(--fog-700)}
-.pair-presets button{padding:4px 11px;border-radius:var(--r-pill);font-size:12px;background:#fff;border:1px solid var(--fog-200);color:var(--fog-900)}
-.pair-presets button:hover{border-color:var(--teal-700);color:var(--teal-700);background:var(--teal-50)}
-.pair-hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:18px 22px;border-radius:var(--r-card);background:var(--fog-25);border:1px solid var(--fog-100)}
-.pair-sides{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
-.pair-side{display:flex;align-items:center;gap:9px;padding:8px 13px;border-radius:var(--r-ctrl);background:#fff;border:1px solid var(--fog-100)}
-.pair-side .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.pair-side b{font-size:14px;color:var(--ink);display:block;line-height:1.25}
-.pair-side small{font-size:11.5px;color:var(--muted);display:block}
-.pair-score{display:flex;align-items:center;gap:14px}
-.pair-score .big{font-size:36px;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1}
+.pair-workbench{display:flex;flex-direction:column;gap:14px}
+.pair-bar{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:var(--r-ctrl);background:var(--fog-25);border:1px solid var(--fog-100);font:400 13px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.pair-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pair-pick select{padding:6px 11px;border-radius:var(--r-btn);font:inherit;color:var(--ink);flex:1 1 200px;min-width:0;max-width:300px;border-color:var(--fog-200);background:#ffffff}
+.pair-pick button{padding:6px 10px;font:inherit;color:var(--ink);border-color:var(--fog-200);background:#ffffff}
+.pair-presets{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pair-presets button{padding:4px 10px;border-radius:var(--r-pill);font:inherit;background:#ffffff;border:1px solid var(--fog-200);color:var(--ink)}
+.pair-presets button:hover{border-color:var(--ink)}
+.pair-hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:14px 18px;border-radius:var(--r-ctrl);background:#ffffff;border:1px solid var(--fog-100);font:500 14px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.pair-sides{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pair-side{display:inline-flex;align-items:center;gap:7px}
+.pair-side .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.pair-score{display:inline-flex;align-items:center;gap:6px}
 .pair-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
-.pair-kpi{background:#fff;border:1px solid var(--fog-100);border-radius:var(--r-ctrl);padding:14px 15px;display:flex;flex-direction:column;gap:5px}
+.pair-kpi{background:#ffffff;border:1px solid var(--fog-100);border-radius:var(--r-ctrl);padding:13px 15px;display:flex;flex-direction:column;gap:9px;font:500 13px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .pair-kpi:hover{border-color:var(--fog-300)}
-.pk-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--fog-900)}
-.pk-tag{padding:2px 8px;border-radius:var(--r-pill);font-size:11px;font-weight:600;white-space:nowrap}
-.pk-tag.hi{background:var(--good-bg);color:var(--good-fg)}
-.pk-tag.mid{background:var(--teal-50);color:var(--teal-700)}
-.pk-tag.avg{background:var(--warn-bg);color:var(--warn-fg)}
-.pk-tag.lo{background:var(--bad-bg);color:var(--bad-fg)}
-.pk-val{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.pk-val strong{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-.pk-val em{font-style:normal;font-size:11px;color:var(--muted)}
-.pk-bar-wrap{display:flex;align-items:center;gap:8px;margin:2px 0}
-.pk-bar{flex:1;height:5px;border-radius:var(--r-pill);background:var(--fog-50);overflow:hidden}
+.pk-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pk-title{display:inline-flex;align-items:center}
+.pk-bar{height:4px;border-radius:var(--r-pill);background:var(--fog-50);overflow:hidden}
 .pk-bar i{display:block;height:100%;border-radius:var(--r-pill)}
-.pk-pct{font-size:10.5px;font-weight:600;color:var(--fog-700);white-space:nowrap}
-.pk-desc{font-size:11.5px;color:var(--muted);line-height:1.48}
-.pair-dna{background:#fff;border:1px solid var(--fog-100);border-radius:var(--r-card);padding:16px 18px}
-.pair-dna-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pair-dna{background:#ffffff;border:1px solid var(--fog-100);border-radius:var(--r-ctrl);padding:15px 18px;font:400 13px/1.45 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.pair-dna-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--fog-100)}
+.pair-dna-leg{display:inline-flex;align-items:center;gap:14px}
+.pair-dna-leg span{display:inline-flex;align-items:center;gap:5px}
+.pair-dna-leg i{display:inline-block;width:8px;height:8px;border-radius:50%}
 .pair-dna-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
-.pd-row{display:flex;flex-direction:column;gap:5px;font-size:12.5px}
-.pd-top{display:flex;justify-content:space-between;gap:8px;color:var(--fog-950)}
-.pd-top b{font-weight:600}
+.pd-row{display:flex;flex-direction:column;gap:5px}
+.pd-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pd-lbl{display:inline-flex;align-items:center}
 .pd-bars{display:flex;flex-direction:column;gap:3px}
-.pd-track{height:6px;border-radius:var(--r-pill);background:var(--fog-50);overflow:hidden}
+.pd-track{height:5px;border-radius:var(--r-pill);background:var(--fog-50);overflow:hidden}
 .pd-track i{display:block;height:100%;border-radius:var(--r-pill)}
 @media(max-width:920px){.pair-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pair-dna-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.pair-kpis{grid-template-columns:1fr}}
@@ -180,43 +167,42 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:var(--fog-25);pa
 .tri-svg{width:100%;height:auto;display:block;overflow:visible}
 .tri-node{cursor:pointer;transition:opacity .16s}
 .tri-node:hover .tri-pill,.tri-node.hi .tri-pill{stroke:var(--ink);stroke-width:1.8}
-.tri-node.pinned .tri-pill{stroke:var(--ink);stroke-width:2.3;filter:drop-shadow(0 2px 6px rgba(7,23,26,.16))}
+.tri-node.pinned .tri-pill{stroke:var(--ink);stroke-width:2.2}
 
-/* Docked Zero-Occlusion Model Inspector & Ruler Summary Bar */
-.ov-insp{display:none;background:#ffffff;border:1px solid #d7e7e6;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-tip);font-size:12.5px;color:var(--fog-950)}
-.ov-insp.show{display:block}
-.ov-insp.pinned{border-color:var(--teal-500);box-shadow:0 6px 20px -4px rgba(0,165,166,.16),0 1px 4px rgba(7,23,26,.06)}
-.tri-tip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:var(--teal-50);border-bottom:1px solid #dceceb}
-.tri-tip-body{padding:11px 13px;line-height:1.58}
-.tri-tip-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
-.tri-tip-dot{width:9px;height:9px;border-radius:50%;flex:none}
-.tri-tip-head b{color:var(--ink-deep);font-size:13.5px;font-weight:650;line-height:1.3;margin:0}
-.tri-tip-acts{display:inline-flex;align-items:center;gap:6px;flex:none}
-.pin-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:var(--r-pill);background:var(--ink);color:#fff;font-size:10px;font-weight:600;white-space:nowrap}
-.pin-badge.prev{background:#ffffff;color:var(--teal-700);border:1px solid #b5dedc}
-.tip-go{flex:none;display:inline-flex;align-items:center;gap:3px;padding:4px 10px;border-radius:var(--r-pill);background:var(--teal-200);color:var(--teal-950);border:none;font-size:11.5px;font-weight:600;line-height:1.25;white-space:nowrap;transition:background .14s,color .14s}
-.tip-go:hover{background:var(--teal-900);color:#ffffff}
-.insp-unpin{width:22px;height:22px;border-radius:50%;border:1px solid #c2dedc;background:#ffffff;color:var(--fog-700);display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;padding:0}
-.insp-unpin:hover{border-color:var(--ink);color:var(--ink);background:var(--fog-50)}
-.tri-tip-foot{margin-top:9px;padding-top:7px;border-top:1px solid var(--fog-100);font-size:11px;color:var(--fog-500);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.ruler-bar{min-height:36px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px;padding:6px 12px;border-radius:8px;background:var(--fog-25);border:1px solid var(--fog-100);font-size:12px;color:var(--fog-800)}
-.ruler-bar.active{background:#f3faf9;border-color:#c6e4e2}
-.ruler-bar.pinned{background:#eef8f7;border-color:var(--teal-500)}
-.ruler-bar-meta{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
-.pin-bar{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);background:var(--ink);color:#ffffff;font-size:11.5px;font-weight:600}
-.pin-bar.prev{background:#ffffff;color:var(--ink);border:1px solid var(--fog-200)}
-.pin-bar button{padding:0 4px;border:none;background:transparent;color:var(--teal-200);font-size:11.5px;font-weight:700;line-height:1}
-.pin-bar button:hover{color:#ffffff}
-.pin-bar.prev button{color:var(--fog-500)}
-.pin-bar.prev button:hover{color:var(--ink)}
+/* Docked Zero-Occlusion Model Inspector & Ruler Bar (Strictly One Text Style Per Box) */
+.ov-insp{display:none;background:#ffffff;border:1px solid var(--fog-200);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow-tip);font:400 13px/1.6 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.ov-insp.show{display:flex;flex-direction:column;gap:8px}
+.ov-insp.pinned{border-color:var(--ink)}
+.insp-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--fog-100)}
+.insp-name{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.insp-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tri-tip-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.insp-acts{display:inline-flex;align-items:center;gap:8px;flex:none}
+.insp-acts a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.insp-acts button{border:none;background:transparent;padding:0 2px;font:inherit;color:var(--ink);line-height:1}
+.insp-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.insp-bars{display:flex;flex-direction:column;gap:6px;padding:2px 0}
+.insp-bline{display:grid;grid-template-columns:54px 1fr 34px;align-items:center;gap:8px}
+.insp-btrack{height:4px;border-radius:99px;background:var(--fog-50);overflow:hidden}
+.insp-btrack i{display:block;height:100%;border-radius:99px}
+.insp-bval{text-align:right}
+.insp-meta{display:flex;flex-direction:column;gap:5px;padding-top:8px;border-top:1px solid var(--fog-100)}
+.ruler-bar{display:none;min-height:36px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:7px 12px;border-radius:8px;background:#ffffff;border:1px solid var(--fog-200);font:400 13px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.ruler-bar.active{display:flex}
+.ruler-bar.pinned{border-color:var(--ink)}
+.ruler-bar-meta{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.ruler-bar-acts{display:inline-flex;align-items:center;gap:10px;flex:none}
+.ruler-bar-acts a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ruler-bar-acts button{border:none;background:transparent;padding:0 2px;font:inherit;color:var(--ink);line-height:1}
+.tip-go{flex:none;display:inline-flex;align-items:center;gap:3px;padding:4px 10px;border-radius:var(--r-pill);background:var(--teal-50);color:var(--teal-900);border:1px solid #c3e6e4;font-size:12px;font-weight:500;line-height:1.25;white-space:nowrap;transition:background .14s,color .14s}
+.tip-go:hover{background:var(--teal-700);border-color:var(--teal-700);color:#ffffff}
 
 /* Collision-Free Multi-Tier Parallel Rulers */
-.ax-stack{display:flex;flex-direction:column;gap:18px;margin-top:16px}
-.ax-row{display:grid;grid-template-columns:182px 74px 1fr 84px;align-items:center;gap:12px}
-.ax-row:not(:last-child){padding-bottom:16px;border-bottom:1px solid #edf2f3}
-.ax-meta b{display:block;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
-.ax-meta small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
-.ax-track{position:relative;height:98px;margin-bottom:10px}
+.ax-stack{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.ax-row{display:grid;grid-template-columns:126px 46px 1fr 48px;align-items:center;gap:10px}
+.ax-row:not(:last-child){padding-bottom:12px;border-bottom:1px solid #edf2f3}
+.ax-meta{display:flex;align-items:center;font:500 13px/1.3 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);white-space:nowrap}
+.ax-track{position:relative;height:96px;margin-bottom:6px}
 .ax-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .ax-line{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:3px;border-radius:var(--r-pill);background:var(--fog-200);z-index:1}
 .ax-dot{position:absolute;top:50%;width:12px;height:12px;padding:0;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 0 0 1px rgba(7,23,26,.18);cursor:pointer;transition:transform .14s,opacity .14s,box-shadow .14s;z-index:4}
@@ -224,44 +210,43 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:var(--fog-25);pa
 .ax-dot.pinned{transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 3px rgba(0,165,166,.35),0 2px 6px rgba(7,23,26,.22);z-index:9}
 .ax-stem{stroke:var(--fog-300);stroke-width:1.1;vector-effect:non-scaling-stroke;transition:opacity .14s,stroke .14s}
 .ax-stem.hi,.ax-stem.pinned{stroke:var(--ink);stroke-width:1.6}
-.ax-lbl{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;font-weight:600;line-height:1.2;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,.94);color:var(--fog-900);cursor:pointer;transition:opacity .14s,box-shadow .14s;z-index:3}
-.ax-lbl:hover,.ax-lbl.hi,.ax-lbl.pinned{font-weight:700;background:#ffffff;box-shadow:0 0 0 1px var(--fog-200);z-index:10}
-.ax-pole{font-size:11.5px;font-weight:600;line-height:1.25;white-space:nowrap}
-.ax-pole.lo{text-align:right;color:var(--fog-700)}
+.ax-lbl{position:absolute;transform:translateX(-50%);white-space:nowrap;font:500 11px/1.2 "Inter",-apple-system,"PingFang SC",sans-serif;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,.94);color:var(--ink);cursor:pointer;transition:opacity .14s,box-shadow .14s;z-index:3}
+.ax-lbl:hover,.ax-lbl.hi,.ax-lbl.pinned{background:#ffffff;box-shadow:0 0 0 1px var(--ink);z-index:10}
+.ax-pole{font:400 12px/1.25 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--fog-700);white-space:nowrap}
+.ax-pole.lo{text-align:right}
 .ax-pole.hi{text-align:left}
-.ax-sep{border-top:1px dashed var(--fog-200);margin-top:2px;padding-top:18px}
+.ax-sep{border-top:1px dashed var(--fog-200);margin-top:2px;padding-top:12px}
 .ax-zone{position:absolute;top:calc(50% - 10px);height:20px;border-radius:0 var(--r-pill) var(--r-pill) 0;background:rgba(234,71,2,.08);pointer-events:none;z-index:0}
 .ax-ref{position:absolute;top:36px;bottom:-2px;width:0;border-left:1px dashed var(--fog-300);pointer-events:none;z-index:1}
 .ax-ref.danger{border-color:var(--orange-500)}
-.ax-ref-lbl{position:absolute;top:100%;margin-top:2px;transform:translateX(-50%);font-size:9.5px;color:var(--fog-500);white-space:nowrap;font-weight:600;background:#fff;padding:0 3px;line-height:1.2}
+.ax-ref-lbl{position:absolute;top:100%;margin-top:2px;transform:translateX(-50%);font:500 10px/1.2 "Inter",sans-serif;color:var(--fog-500);white-space:nowrap;background:#fff;padding:0 3px}
 .ax-ref.danger .ax-ref-lbl{color:var(--bad-fg)}
 .ax-dot.ood-dia{border-radius:2px;width:11px;height:11px;background:#fff !important;border:2px solid var(--orange-500);transform:translate(-50%,-50%) rotate(45deg)}
 .ax-dot.ood-dia:hover,.ax-dot.ood-dia.hi{transform:translate(-50%,-50%) rotate(45deg) scale(1.34);border-color:var(--orange-500);z-index:8}
 .ax-dot.ood-dia.pinned{transform:translate(-50%,-50%) rotate(45deg) scale(1.42);box-shadow:0 0 0 3px rgba(234,71,2,.28);z-index:9}
 .dim{opacity:.18 !important}
 
-/* Dropdown Model Selector */
+/* Dropdown Model Selector (Single Text Style Button) */
 .msel{position:relative;display:inline-block}
-.msel-btn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--fog-200);border-radius:var(--r-btn);padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink)}
-.msel-btn.filtered{background:var(--teal-50);border-color:#9cd6d4;color:var(--teal-950)}
-.msel-btn .cnt{background:var(--fog-50);color:var(--fog-800);border-radius:var(--r-pill);padding:1px 7px;font-size:11.5px;font-weight:600}
-.msel-btn.filtered .cnt{background:#fff;color:var(--teal-700)}
-.msel-pop{display:none;position:absolute;right:0;top:calc(100% + 8px);width:min(780px,92vw);background:#fff;border:1px solid var(--fog-200);border-radius:var(--r-card);padding:16px 18px;box-shadow:var(--shadow-pop);z-index:45}
+.msel-btn{display:inline-flex;align-items:center;gap:6px;background:#ffffff;border:1px solid var(--fog-200);border-radius:var(--r-btn);padding:6px 12px;font:500 13px/1.35 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+.msel-btn.filtered{background:var(--fog-25);border-color:var(--fog-300)}
+.msel-pop{display:none;position:absolute;right:0;top:calc(100% + 8px);width:min(780px,92vw);background:#fff;border:1px solid var(--fog-200);border-radius:var(--r-card);padding:16px 18px;box-shadow:var(--shadow-pop);z-index:45;font:400 12.5px/1.4 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .msel.open .msel-pop{display:block}
 .msel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--fog-100)}
 .msel-presets{display:flex;flex-wrap:wrap;gap:6px}
-.msel-presets button{padding:4px 11px;font-size:12px;border-radius:var(--r-pill);background:var(--fog-50);border-color:transparent;color:var(--fog-900)}
+.msel-presets button{padding:4px 10px;font:inherit;border-radius:var(--r-pill);background:var(--fog-50);border-color:transparent;color:var(--ink)}
 .msel-presets button:hover{background:var(--ink);color:#ffffff}
 .msel-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.msel-col{padding:11px 12px;border-radius:var(--r-ctrl);border:1px solid var(--edge);background:var(--bg)}
-.msel-col h4{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--title);display:flex;justify-content:space-between;align-items:center}
+.msel-col{padding:11px 12px;border-radius:var(--r-ctrl);border:1px solid var(--fog-100);background:var(--fog-25)}
+.msel-col h4{margin:0 0 8px;font:inherit;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.msel-col h4 small{font:inherit;color:inherit}
 .msel-list{display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
-.msel-item{display:flex;align-items:center;gap:7px;padding:4px 6px;border-radius:5px;background:rgba(255,255,255,.82);font-size:12px;color:var(--ink-deep);cursor:pointer;user-select:none}
-.msel-item:hover{background:#fff}
-.msel-item input{margin:0;accent-color:var(--teal-700);cursor:pointer}
+.msel-item{display:flex;align-items:center;gap:7px;padding:4px 6px;border-radius:5px;background:#ffffff;font:inherit;color:var(--ink);cursor:pointer;user-select:none}
+.msel-item:hover{background:var(--fog-50)}
+.msel-item input{margin:0;accent-color:var(--ink);cursor:pointer}
 .msel-item .dot{width:7px;height:7px;border-radius:50%;flex:none}
-.msel-item .nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.msel-item .tg{margin-left:auto;font-size:10px;color:var(--fog-500);white-space:nowrap}
+.msel-item .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msel-item .tg{margin-left:auto;white-space:nowrap}
 
 .plot{width:100%;min-width:0;margin-top:12px}
 .plotbox{display:flex;flex-direction:column}
@@ -402,12 +387,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   .nav-right{width:100%}
   nav select{flex:1;min-width:0;max-width:none}
   main{padding:20px 0 60px}
-  .ep-hero{margin:8px auto 0;gap:10px}
-  .ep-meta-pill{font-size:12px;justify-content:center;text-align:center}
-  .ep-meta-pill::before{display:none}
-  .ep-hero .lead{font-size:14.5px}
+  .ep-hero{margin:4px auto 0;gap:10px}
   .ax-stack{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
-  .ax-row{min-width:680px;grid-template-columns:148px 62px 1fr 72px;gap:8px}
+  .ax-row{min-width:640px;grid-template-columns:108px 42px 1fr 44px;gap:8px}
   .ax-meta{grid-column:auto}
   .card{padding:16px}
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -429,26 +411,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .dc-x{width:30px;height:30px;border-radius:8px;border:1px solid var(--fog-200);background:#ffffff;color:var(--fog-700);display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;flex:none;transition:border-color .14s,color .14s,background .14s}
 .dc-x:hover{border-color:var(--ink);color:var(--ink);background:var(--fog-50)}
 .dc-body{padding:16px 24px;display:flex;flex-direction:column;gap:10px}
-.dc-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding:13px 15px;border-radius:10px;background:var(--fog-25);border:1px solid var(--fog-100)}
-.dc-num{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:700 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.02em;flex:none;margin-top:1px}
-.dc-num.c1{background:#e7f8f6;color:#04777e}
-.dc-num.c2{background:#fff0e8;color:#c2410c}
-.dc-num.c3{background:#e8efff;color:#1d4ed8}
-.dc-item h3{font-size:14px;font-weight:650;color:var(--ink);margin:0 0 4px;line-height:1.35}
-.dc-item p{font-size:13px;line-height:1.62;color:var(--fog-800);margin:0}
-.dc-item b{color:var(--ink);font-weight:600}
+.dc-item{padding:12px 14px;border-radius:8px;background:var(--fog-25);border:1px solid var(--fog-100);font:400 13px/1.65 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink)}
 .dc-foot{padding:14px 24px 18px;border-top:1px solid var(--fog-100);background:#fafdfd;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.dc-chk{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--fog-800);cursor:pointer;user-select:none}
-.dc-chk input{width:15px;height:15px;accent-color:var(--teal-700);cursor:pointer;margin:0}
-.dc-ok{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:var(--r-pill);background:var(--ink);color:#ffffff;border:1px solid var(--ink);font-size:13.5px;font-weight:600;transition:background .14s,border-color .14s}
+.dc-chk{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);cursor:pointer;user-select:none}
+.dc-chk input{width:15px;height:15px;accent-color:var(--ink);cursor:pointer;margin:0}
+.dc-ok{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:var(--r-pill);background:var(--ink);color:#ffffff;border:1px solid var(--ink);font-size:13px;font-weight:500;transition:background .14s,border-color .14s}
 .dc-ok:hover{background:var(--teal-700);border-color:var(--teal-700)}
-.ep-footer-btn{background:none;border:none;padding:0;color:var(--fog-800);font-weight:500}
-.ep-footer-btn:hover{color:var(--teal-700)}
 @media(max-width:640px){
   .dc-backdrop{padding:12px}
   .dc-head{padding:16px 16px 12px}
   .dc-body{padding:12px 16px}
-  .dc-item{padding:11px 12px;gap:10px}
+  .dc-item{padding:11px 12px}
   .dc-foot{padding:12px 16px 16px;flex-direction:column;align-items:stretch}
   .dc-ok{width:100%;justify-content:center}
 }
@@ -457,37 +430,35 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 </head>
 <body>
 <header><nav>
-  <a class="brand" id="navBrand" href="#overview" aria-label="ThinkCompass 首页"><svg width="26" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 8.2L15.5 2L17.4 5.1L3.9 11.3Z" fill="#30dacf"/><path d="M2 15.2L22.5 5.8L24.4 8.9L3.9 18.3Z" fill="#00a5a6"/><path d="M7.5 19.6L24.2 11.9L26 15L9.3 22.7Z" fill="#04777e"/></svg><span>ThinkCompass</span></a>
-  <div class="nav-pills" role="navigation" aria-label="Primary Navigation"><a id="navOverview" href="#overview">总览</a><a id="navModel" href="#model">单模型深度分析</a><a id="navCompare" href="#compare">横向对比</a><a id="navMethod" href="#method">评分方法</a></div>
+  <a class="brand" id="navBrand" href="#overview" aria-label="ThinkCompass"><svg width="26" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 8.2L15.5 2L17.4 5.1L3.9 11.3Z" fill="#30dacf"/><path d="M2 15.2L22.5 5.8L24.4 8.9L3.9 18.3Z" fill="#00a5a6"/><path d="M7.5 19.6L24.2 11.9L26 15L9.3 22.7Z" fill="#04777e"/></svg><span>ThinkCompass</span></a>
+  <div class="nav-pills" role="navigation" aria-label="Primary Navigation"><a id="navOverview" href="#overview">总览</a><a id="navModel" href="#model">模型</a><a id="navCompare" href="#compare">对比</a><a id="navMethod" href="#method">方法</a></div>
   <div class="nav-right">
-    <select id="jump" aria-label="Quick jump to model profile"></select>
-    <div class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <select id="jump" aria-label="Quick jump to model"></select>
+    <div class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </nav></header>
 <main class="stack" id="page"></main>
 <footer class="ep-footer"><div class="ep-footer-in">
-  <span class="fig-foot-brand"><svg width="16" height="14" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 8.2L15.5 2L17.4 5.1L3.9 11.3Z" fill="#859498"/><path d="M2 15.2L22.5 5.8L24.4 8.9L3.9 18.3Z" fill="#5d6a6d"/><path d="M7.5 19.6L24.2 11.9L26 15L9.3 22.7Z" fill="#3b4547"/></svg>ThinkCompass · Topic-Free CoT Stylometry</span>
-  <div class="ep-footer-links"><a id="ftOverview" href="#overview">总览图谱</a><a id="ftModel" href="#model">单模型档案</a><a id="ftCompare" href="#compare">横向对比矩阵</a><a id="ftMethod" href="#method">算法与防误伤方法论</a><button type="button" class="ep-footer-btn" id="openNoticeBtn">阅读声明</button></div>
+  <span class="fig-foot-brand"><svg width="16" height="14" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 8.2L15.5 2L17.4 5.1L3.9 11.3Z" fill="#859498"/><path d="M2 15.2L22.5 5.8L24.4 8.9L3.9 18.3Z" fill="#5d6a6d"/><path d="M7.5 19.6L24.2 11.9L26 15L9.3 22.7Z" fill="#3b4547"/></svg>ThinkCompass</span>
+  <div class="ep-footer-links"><a id="ftMethod" href="#method">方法</a><button type="button" class="ep-footer-btn" id="openNoticeBtn">声明</button></div>
 </div></footer>
 <div class="dc-backdrop" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="dcTitle">
   <div class="dc-dialog">
     <div class="dc-head">
-      <div>
-        <span class="kicker" id="dcKicker" style="margin-bottom:6px">阅读前说明 · 研究定位与边界</span>
-        <h2 id="dcTitle">浏览图谱前的三点说明</h2>
-      </div>
+      <h2 id="dcTitle">阅读前说明</h2>
       <div style="display:inline-flex;align-items:center;gap:8px;flex:none">
-        <div class="lang-sw sm" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <div class="lang-sw sm" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
         <button type="button" class="dc-x" id="dcClose" aria-label="Close">✕</button>
       </div>
     </div>
     <div class="dc-body" id="dcBody"></div>
     <div class="dc-foot">
-      <label class="dc-chk"><input type="checkbox" id="dcDontShow"><span id="dcDontShowTxt">下次访问不再弹出</span></label>
-      <button type="button" class="dc-ok" id="dcConfirm">我已知悉，进入图谱</button>
+      <label class="dc-chk"><input type="checkbox" id="dcDontShow"><span id="dcDontShowTxt">下次不再弹出</span></label>
+      <button type="button" class="dc-ok" id="dcConfirm">进入图谱</button>
     </div>
   </div>
 </div>
+<div class="qtip" id="qTip" role="tooltip"></div>
 <script src="assets/plotly.min.js"></script>
 <script>if(typeof Plotly==='undefined'){document.write('<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"><\/script>');}</script>
 <script>
@@ -510,48 +481,40 @@ function detectLang(){
 let lang=detectLang();
 const isEn=()=>lang==='en';
 const L=(zh,en)=>lang==='en'?en:zh;
-const famName=g=>({warm:L('Opus · 完整语法','Opus · Full Prose'),ice:L('GPT · 电报体','GPT · Telegraphic'),iris:L('Gemini · 结构张力','Gemini · Structured Tension')}[g]||'');
-const oodLabel=lbl=>!isEn()?lbl:({'御三家锚点':'Big-Three Anchor','单极强贴合':'Single-Pole Match','双极混合型':'Dual-Pole Hybrid','独立派 (OOD)':'Independent (OOD)','单极偏向型':'Mild Single-Pole Bias'}[lbl]||lbl);
+const famName=g=>({warm:L('Opus 风格（完整长句）','Opus Style (Full Prose)'),ice:L('GPT 风格（精简短句）','GPT Style (Concise)'),iris:L('Gemini 风格（重排版）','Gemini Style (Structured)')}[g]||'');
+const oodLabel=lbl=>({
+  '御三家锚点':L('参考基准','Reference'),
+  '单极强贴合':L('偏向单家','Single-Pole'),
+  '双极混合型':L('混合风格','Mixed'),
+  '独立派 (OOD)':L('风格独立','Independent'),
+  '单极偏向型':L('略偏单家','Mild Lean')
+}[lbl]||lbl);
 const stageName=s=>{const w=(s||'').split(' ')[1]||s||''; return !isEn()?w:({'开局':'Opening','探索':'Explore','推进':'Progress','攻坚':'Debug','收尾':'Wrap-up'}[w]||w);};
 const verbName=k=>({EXEC:'Shell / Bash',READ:L('Read 读文件','Read files'),EDIT:L('Edit 局部改','Edit patches'),WRITE:L('Write 写文件','Write files'),SEARCH:L('Search 检索','Search'),PLAN:L('Plan 规划','Plan'),DELEGATE:L('Subagent 委派','Subagent')}[k]||k);
-const axMeta=k=>({x:[L('句法压缩','Syntax Compression'),L('完整句','Full Prose'),L('电报体','Telegraphic'),'x_compress'],y:[L('第一人称内省','1st-Person Introspection'),L('低内省','Low'),L('高内省','High'),'y_introspect'],z:[L('结构与表达张力','Structural Tension'),L('平实叙述','Plain'),L('强结构','Structured'),'z_structure']}[k]);
+const axMeta=k=>({x:[L('用词简略','Conciseness'),L('完整','Full'),L('精简','Terse'),'x_compress'],y:[L('自问自答','Reflection'),L('直接','Direct'),L('反思','Reflective'),'y_introspect'],z:[L('排版结构','Formatting'),L('平实','Plain'),L('列表','Structured'),'z_structure']}[k]);
 function renderNoticeContent(){
-  const k=$('dcKicker'), ti=$('dcTitle'), b=$('dcBody'), chk=$('dcDontShowTxt'), ok=$('dcConfirm'), cl=$('dcClose');
-  if(k) k.textContent=L('阅读前说明 · 研究定位与边界','BEFORE YOU READ · SCOPE & BOUNDARIES');
-  if(ti) ti.textContent=L('浏览图谱前的三点说明','Three Things to Know Before Exploring');
-  if(cl) cl.setAttribute('aria-label',L('关闭说明','Close notice'));
-  if(chk) chk.textContent=L('下次访问不再弹出','Don’t show again on next visit');
-  if(ok) ok.textContent=L('我已知悉，进入图谱','Got it, explore atlas');
+  const ti=$('dcTitle'), b=$('dcBody'), chk=$('dcDontShowTxt'), ok=$('dcConfirm'), cl=$('dcClose');
+  if(ti) ti.textContent=L('阅读前说明','Before You Read');
+  if(cl) cl.setAttribute('aria-label',L('关闭','Close'));
+  if(chk) chk.textContent=L('下次不再弹出','Don’t show again');
+  if(ok) ok.textContent=L('进入图谱','Continue');
   if(b) b.innerHTML=`
-    <div class="dc-item"><span class="dc-num c1">01</span><div>
-      <h3>${L('跨模型合成轨迹是行业常态','Cross-Model Synthetic Traces Are Standard Practice')}</h3>
-      <p>${L('在大模型后训练中，结合人类专家解题与强模型生成推理轨迹来构建训练数据，是各家模型团队普遍采用的工程方法。学习不同模型在各自优势领域的优质数据并不值得避讳，前沿领先模型同样会在特定领域借鉴其他模型的长处。','In LLM post-training, pairing human expert solutions with reasoning traces generated by strong models is standard engineering practice across labs. Learning from high-quality data where another model excels is neither unusual nor taboo—frontier models routinely draw on domain-specific strengths of other models as well.')}</p>
-    </div></div>
-    <div class="dc-item"><span class="dc-num c2">02</span><div>
-      <h3>${L('风格相似 ≠ 轨迹来源证明','Stylometric Similarity ≠ Proof of Training Provenance')}</h3>
-      <p>${L('本分析仅通过虚词分布、句法特征、话语口癖与去话题神经嵌入衡量文体相似度，结果<b>只能说明思考表达风格是否接近</b>，<b>不能证明模型间互相学习了训练轨迹</b>；即便存在跨模型数据借鉴，实际训练前也通常会经过低质轮次过滤、改写与清洗。','This study measures stylometric proximity via function-word distributions, syntactic skeletons, discourse habits, and topic-free neural embeddings. Results <b>only indicate how close two reasoning styles appear</b> and <b>cannot prove whether one model trained on another’s trajectories</b>; even when cross-model data is used, teams typically filter, rewrite, and clean low-quality turns before training.')}</p>
-    </div></div>
-    <div class="dc-item"><span class="dc-num c3">03</span><div>
-      <h3>${L('实际用途：辅助后训练与教师模型选型','Practical Use: Post-Training & Teacher Model Selection')}</h3>
-      <p>${L('风格光谱与行为画像可直接用于科研与后训练工程参考：在构建推理训练数据时，选择与基座模型思考风格相近的教师模型，通常比风格差异较大的教师更容易稳定收敛。','These style spectra and behavioral profiles serve as a practical guide for post-training and distillation engineering: when curating reasoning trajectories, selecting a teacher whose thinking style aligns closely with the base model typically converges more smoothly than a stylistically distant teacher.')}</p>
-    </div></div>`;
+    <div class="dc-item">${L('1. 用强模型和人类专家生成解题过程来做后训练，是行业常见做法。借鉴其他模型在特定领域的优质数据并不值得避讳，领先模型同样会这样做。','1. Pairing human experts with strong models to build reasoning traces for post-training is standard across labs. Frontier models routinely draw on domain strengths of other models.')}</div>
+    <div class="dc-item">${L('2. 本站只衡量思考用词和表达习惯的相似度，只能说明写法是否接近，不能证明模型之间互相学习了训练轨迹；即使借鉴数据，训练前也通常会改写与清洗。','2. This site measures writing and expression similarity only. It shows how close two styles appear, not whether one model trained on another’s data; synthetic traces are typically rewritten and filtered before training.')}</div>
+    <div class="dc-item">${L('3. 实际用途：在后训练或蒸馏项目中挑选教师模型时，选择与基座思考风格接近的教师，通常比风格差异大的教师更容易收敛。','3. Practical use: When choosing a teacher model for post-training or distillation, picking one with a thinking style closer to the base model typically converges more smoothly.')}</div>`;
 }
 function applyChromeLang(){
   document.documentElement.lang=isEn()?'en':'zh-CN';
-  const baseTitle=L('ThinkCompass · 大模型思考风格研究图谱','ThinkCompass · LLM Chain-of-Thought Style Atlas');
-  document.title=baseTitle;
+  document.title=L('ThinkCompass · 模型思考风格图谱','ThinkCompass · LLM Thinking Style Atlas');
   const setTxt=(id,zh,en)=>{const el=$(id); if(el) el.textContent=L(zh,en);};
   setTxt('navOverview','总览','Overview');
-  setTxt('navModel','单模型深度分析','Model Dossiers');
-  setTxt('navCompare','横向对比','Compare');
-  setTxt('navMethod','评分方法','Methodology');
-  setTxt('ftOverview','总览图谱','Overview Atlas');
-  setTxt('ftModel','单模型档案','Model Dossiers');
-  setTxt('ftCompare','横向对比矩阵','Comparison Matrix');
-  setTxt('ftMethod','算法与防误伤方法论','Methodology & Anti-Bias');
-  setTxt('openNoticeBtn','阅读声明','Reading Notice');
-  const br=$('navBrand'); if(br) br.setAttribute('aria-label',L('ThinkCompass 首页','ThinkCompass Home'));
-  const jp=$('jump'); if(jp) jp.setAttribute('aria-label',L('快速切换模型深度页','Quick jump to model dossier'));
+  setTxt('navModel','模型','Models');
+  setTxt('navCompare','对比','Compare');
+  setTxt('navMethod','方法','Method');
+  setTxt('ftMethod','方法','Method');
+  setTxt('openNoticeBtn','声明','Notice');
+  const br=$('navBrand'); if(br) br.setAttribute('aria-label','ThinkCompass');
+  const jp=$('jump'); if(jp) jp.setAttribute('aria-label',L('找模型','Jump to model'));
   document.querySelectorAll('.lang-sw button[data-lang]').forEach(btn=>{
     const on=btn.dataset.lang===lang;
     btn.classList.toggle('on',on);
@@ -576,7 +539,38 @@ Object.keys(D.meta).forEach((m,i)=>{
 const tone=m=>Object.keys(groups).find(g=>groups[g].includes(m))||'ice';
 const label=m=>D.meta[m]?D.meta[m].label:(names[m]||m);
 const fmt=(x,n=1,s='')=>Number.isFinite(x)?x.toFixed(n)+s:'—', pct=x=>fmt(x,1,'%');
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const qMark=txt=>`<button type="button" class="qmark" data-q="${esc(txt)}" aria-label="${L('说明','Info')}">?</button>`;
+function initQTip(){
+  const tip=$('qTip');
+  if(!tip) return;
+  let activeEl=null;
+  const show=el=>{
+    const txt=el.dataset.q;
+    if(!txt) return;
+    activeEl=el;
+    tip.textContent=txt;
+    tip.classList.add('show');
+    const r=el.getBoundingClientRect(), tw=tip.offsetWidth||260, th=tip.offsetHeight||48;
+    let left=r.left+r.width/2-tw/2;
+    left=Math.max(12,Math.min(window.innerWidth-tw-12,left));
+    let top=r.top-th-8;
+    if(top<12) top=r.bottom+8;
+    tip.style.left=left.toFixed(0)+'px';
+    tip.style.top=top.toFixed(0)+'px';
+  };
+  const hide=()=>{ activeEl=null; tip.classList.remove('show'); };
+  document.addEventListener('mouseover',e=>{ const q=e.target.closest('.qmark[data-q]'); if(q) show(q); });
+  document.addEventListener('mouseout',e=>{ const q=e.target.closest('.qmark[data-q]'); if(q&&!q.contains(e.relatedTarget)) hide(); });
+  document.addEventListener('focusin',e=>{ const q=e.target.closest('.qmark[data-q]'); if(q) show(q); });
+  document.addEventListener('focusout',e=>{ if(e.target.closest('.qmark[data-q]')) hide(); });
+  document.addEventListener('click',e=>{
+    const q=e.target.closest('.qmark[data-q]');
+    if(q){ e.stopPropagation(); if(activeEl===q) hide(); else show(q); }
+    else if(activeEl) hide();
+  });
+  window.addEventListener('scroll',hide,{passive:true});
+}
 const metric=(k,v)=>`<div class="metric"><small>${k}</small><strong>${v}</strong></div>`;
 const tags=items=>`<div class="tags">${items.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`;
 const axes={x:'x_compress',y:'y_introspect',z:'z_structure'};
@@ -793,23 +787,23 @@ function modelSelectorHtml(){
     <h4><span>${famName(g)}</span><small>${ms.filter(m=>selectedModels.has(m)).length}/${ms.length}</small></h4>
     <div class="msel-list">${ms.map(m=>{
       const md=D.meta[m], chk=selectedModels.has(m)?'checked':'';
-      const cap=(md.has_raw_cot&&md.has_body)?L('CoT+正文','CoT+Body'):(md.has_raw_cot?'CoT':L('正文','Body'));
-      const oodTag=(C.ternary[m]?.ood_verdict==='ood')?' · OOD':'';
-      return `<label class="msel-item" title="${label(m)} (${md.bench} · ${md.harness})"><input type="checkbox" data-msel="${m}" ${chk}><span class="dot" style="background:${colors[m]}"></span><span class="nm">${names[m]}</span><span class="tg">${md.bench} · ${cap}${oodTag}</span></label>`;
+      const cap=(md.has_raw_cot&&md.has_body)?L('思考+回复','CoT+Reply'):(md.has_raw_cot?L('思考','CoT'):L('回复','Reply'));
+      const oodTag=(C.ternary[m]?.ood_verdict==='ood')?L(' · 独立',' · Indep'):'';
+      return `<label class="msel-item" title="${label(m)} (${md.bench})"><input type="checkbox" data-msel="${m}" ${chk}><span class="dot" style="background:${colors[m]}"></span><span class="nm">${names[m]}</span><span class="tg">${md.bench} · ${cap}${oodTag}</span></label>`;
     }).join('')}</div></div>`).join('');
   return `<div class="msel" id="modelSel">
-    <button type="button" class="msel-btn ${isFilt?'filtered':''}" id="mselToggle" aria-expanded="false">${L('展示模型','Models')} <span class="cnt">${nSel}/${nAll}</span> ▾</button>
-    <div class="msel-pop" id="mselPop" role="dialog" aria-label="${L('选择展示模型','Select visible models')}">
+    <button type="button" class="msel-btn ${isFilt?'filtered':''}" id="mselToggle" aria-expanded="false">${L('筛选','Models')} <span class="cnt">${nSel}/${nAll}</span> ▾</button>
+    <div class="msel-pop" id="mselPop" role="dialog" aria-label="${L('筛选模型','Filter models')}">
       <div class="msel-head">
         <div class="msel-presets">
-          <button type="button" data-mpreset="default">${L('默认展示','Default')}</button>
-          <button type="button" data-mpreset="tb_fam">${L(`TB4 / TB4.1 可比 (${TB_FAM_PRESET_IDS.length})`,`TB4 / TB4.1 Pool (${TB_FAM_PRESET_IDS.length})`)}</button>
-          <button type="button" data-mpreset="tb41">${L(`仅 TB4.1 同题 (${TB41_PRESET_IDS.length})`,`TB4.1 Only (${TB41_PRESET_IDS.length})`)}</button>
-          <button type="button" data-mpreset="ds">${L('DeepSeek 四代','DeepSeek Lineage')}</button>
+          <button type="button" data-mpreset="default">${L('默认','Default')}</button>
+          <button type="button" data-mpreset="tb_fam">${L(`TB4 同题 (${TB_FAM_PRESET_IDS.length})`,`TB4 Pool (${TB_FAM_PRESET_IDS.length})`)}</button>
+          <button type="button" data-mpreset="tb41">${L(`仅 TB4.1 (${TB41_PRESET_IDS.length})`,`TB4.1 (${TB41_PRESET_IDS.length})`)}</button>
+          <button type="button" data-mpreset="ds">${L('DeepSeek 系列','DeepSeek')}</button>
           <button type="button" data-mpreset="all">${L(`全部 (${nAll})`,`All (${nAll})`)}</button>
-          <button type="button" data-mpreset="anchors">${L('仅御三家','Big-Three Only')}</button>
+          <button type="button" data-mpreset="anchors">${L('三家基准','Big Three')}</button>
         </div>
-        <button type="button" data-mpreset="close" style="padding:3px 9px;font-size:12px">${L('收起 ✕','Close ✕')}</button>
+        <button type="button" data-mpreset="close" style="padding:3px 9px;font-size:12px">${L('关闭 ✕','Close ✕')}</button>
       </div>
       <div class="msel-cols">${cols}</div>
     </div>
@@ -846,38 +840,44 @@ function applyModelSelection(currentView){
   }
 }
 
-// OVERVIEW — Compact Visual Tri-Anchor Map + Direct Pairwise Model Comparison + Decoupled Affinities / 3-Axis Spectrum
+// OVERVIEW — Minimal Visual Style Atlas (<80 directly visible chars, single text style per box, ? hover explanations)
 let ovMode='cot', pairSel=['ds1214','gpt61_sol'], rulerMode='aff', pinnedModel=null, hoverModel=null, lastHoverModel=null, pinnedSrc='tri', hoverSrc='tri', lastHoverSrc='tri', tipHideTimer=null;
 function ovCopy(mode){
   const map={
     cot:{
-      cat:L('01 · 三极风格坐标系','01 · TRI-ANCHOR STYLE ATLAS'),col:'#00a5a6',
-      title:L('三极独立计分把「像谁」与「和三家都不像」彻底解耦。','Decoupled tri-anchor scoring separates who a model resembles from being out-of-distribution.'),
-      desc:L('每个模型分别计算对 GPT、Opus、Gemini 三大锚点的 0–100% 独立相似度，并叠合专属口癖门控；超出通用英语底噪的部分才产生向顶点的拉力，三项均低的独立派自动落入中央虚线区。','Each model is scored independently (0–100%) against GPT, Opus, and Gemini anchors with per-anchor signature gating. Only signal above the shared English baseline pulls toward a vertex; models low on all three settle inside the central dashed OOD zone.'),
-      note:L('<b>交互提示：</b>悬停任意模型，此处常驻展示最近预览（移走鼠标时图上高亮立即复原无残影，且可直接过来点「详情 →」）；点击模型则锁定联动高亮，点空白或 ✕ 取消。','<b>Interaction:</b> Hover any model to preview its telemetry here (chart highlight clears immediately on mouse leave while keeping this card ready for “Details →”). Click a model to lock cross-ruler highlighting; click blank space or ✕ to clear.')
+      title:L('思考分布','Thinking Map'),
+      q:L(
+        '越靠近某个角，思考表达越接近该参考模型：GPT 偏精简短句、Opus 偏完整长句与自问自答、Gemini 偏列表与强调。居中的橙红菱形代表风格独立，与三家差异都较大。悬停看摘要，点击可锁定。',
+        'Closer to a corner means a closer match: GPT is terse, Opus uses full reflective prose, Gemini favors lists and emphasis. Orange diamonds in the center indicate an independent style. Hover to preview; click to lock.'
+      )
     },
     map:{
-      cat:L('01 · 两两模型直接对比','01 · DIRECT PAIRWISE COMPARISON'),col:'#04777e',
-      title:L('在 6 项核心算法与 8 维风格 DNA 上横向直比任意两款模型。','Compare any two models across 6 core stylometric metrics and 8 linguistic DNA traits.'),
-      desc:'',note:''
+      title:L('两两对比','Compare Two'),
+      q:L(
+        '任选两个模型，从常用虚词、句式结构、深层文风、思考口癖和写法重合 6 个角度横向对比相似度。悬停各指标旁的 ? 可查看算法与全库排名。',
+        'Pick any two models to compare common words, sentence rhythm, deep style, speech habits, and overlap. Hover any ? for definitions and corpus rank.'
+      )
     },
     indep:{
-      cat:L('01 · 三家独立相似度条形图','01 · INDEPENDENT TRI-ANCHOR AFFINITIES'),col:'#2e66fb',
-      title:L('不强行归一为 100%，真实暴露强单极、双极混合与低贴合独立派。','Unnormalized 0–100% scores expose single-pole matches, dual-pole hybrids, and OOD independents.'),
-      desc:L('绿点线（65%）标志单极强贴合，红虚线（45%）标志低贴合红线；像 Hunyuan 4 同时跨过双极门槛，而 DS-R1、Amazon Ergo 与 Muse Glimmer 在三极均偏低。','The green dotted line (65%) marks a strong single-pole match and the red dashed line (45%) marks the low-affinity cutoff. Hybrids such as Hunyuan 4 clear two thresholds, whereas DS-R1, Amazon Ergo, and Muse Glimmer score low across all three poles.'),
-      note:L('<b>防误伤门控：</b>仅具备完整散文语法但缺失 Opus 专属口癖的模型会被乘积门控自动压低，避免误吸。','<b>Anti-bias gate:</b> Models with natural English prose but missing Opus discourse markers are automatically damped by geometric signature gating.')
+      title:L('三家相似度','By Reference'),
+      q:L(
+        '每个模型分别对 GPT、Opus、Gemini 打 0–100% 独立分（不要求加总为 100%）。绿虚线 65% 以上表示明显偏向，红虚线 45% 以下表示偏弱，三项都低说明风格独立。',
+        'Scores each model independently (0–100%) against GPT, Opus, and Gemini without forcing scores to sum to 100%. Above 65% = strong match; below 45% on all three = independent style.'
+      )
     },
     body:{
-      cat:L('01 · 最终回复 (Body) 风格空间','01 · FINAL RESPONSE (BODY) STYLE SPACE'),col:'#ea4702',
-      title:L('对比「内心怎么想（CoT）」与「对外怎么说（Body）」的风格一致性。','Compare internal thinking style (CoT) against external final-response delivery (Body).'),
-      desc:L('仅基于正常收尾的最终交付正文计算 150 维中性功能词距离；部分模型内部思考偏内省或独立，对外回复却呈极简工程风（如 Amazon Ergo 正文中位仅 63 词）。','Computed strictly from cleanly concluded final responses using 150 neutral function words. Some models reason introspectively or independently in CoT while delivering terse, GPT-like final answers (e.g., Amazon Ergo’s 63-word median body).'),
-      note:L('<b>样本覆盖：</b>当前视图涵盖 '+D.body_models.length+' 组含最终回复正文的模型运行档（含无原生 CoT 的闭源模型）。','<b>Coverage:</b> Includes '+D.body_models.length+' model runs with final-response text (including closed-source models without exposed raw CoT).')
+      title:L('回复分布','Reply Map'),
+      q:L(
+        `只看最终输出给用户的回复文本（共 ${D.body_models.length} 个模型，含未公开思考过程的模型），用于对比“内心怎么想”和“对外怎么答”是否一致。`,
+        `Maps final user-facing answers only (${D.body_models.length} models, including models without public thinking traces) to compare internal thinking vs. final delivery.`
+      )
     },
     '3d':{
-      cat:L('01 · 语言风格三维光谱 (X / Y / Z)','01 · 3D STYLE SPECTRUM (X / Y / Z)'),col:'#732db9',
-      title:L('在句法压缩、第一人称内省与结构张力三轴上观察真实几何分布。','Inspect geometric separation across syntax compression, introspection, and structural tension.'),
-      desc:L('拖动旋转可清晰看到 GPT 电报体（高 X）、Opus 内省派（高 Y）与 Gemini 结构派（高 Z）在三维空间中的正交分离。','Drag or rotate the 3D space to see GPT telegraphic compression (high X), Opus introspection (high Y), and Gemini structural tension (high Z) separate orthogonally.'),
-      note:L('<b>纯化 Z 轴：</b>已刻意剥离跨家族通用的 Wait 反思词，仅保留列表、粗体、感叹号与全大写等纯结构表达信号。','<b>Purified Z-axis:</b> Intentionally excludes cross-family “Wait” reflections, retaining pure structural & emphasis signals (bullets, bold, exclamations, ALL-CAPS).')
+      title:L('三维分布','3D View'),
+      q:L(
+        '拖动旋转三维空间，从用词简略度（X）、自问自答度（Y）、排版结构度（Z）三个维度直观查看各模型位置。',
+        'Drag to rotate across three axes: Conciseness (X), Self-Reflection (Y), and Formatting (Z).'
+      )
     }
   };
   return map[mode]||map.cot;
@@ -885,51 +885,38 @@ function ovCopy(mode){
 function overview(keepSel=false){
   if(!keepSel){ pinnedModel=null; hoverModel=null; lastHoverModel=null; }
   cancelHideTip();
-  const epMark=`<svg width="16" height="14" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 8.2L15.5 2L17.4 5.1L3.9 11.3Z" fill="#859498"/><path d="M2 15.2L22.5 5.8L24.4 8.9L3.9 18.3Z" fill="#5d6a6d"/><path d="M7.5 19.6L24.2 11.9L26 15L9.3 22.7Z" fill="#3b4547"/></svg>`;
+  const heroQ=L(
+    `共收录 ${ALL_IDS.length} 个主流模型（${D.cot_models.length} 组思考过程、${D.body_models.length} 组最终回复）。去除具体题目内容后，只按用词与表达习惯对比各模型的思考和回复风格。`,
+    `Covers ${ALL_IDS.length} frontier models (${D.cot_models.length} thinking-trace profiles, ${D.body_models.length} final-reply profiles), comparing reasoning and writing habits independent of task topic.`
+  );
+  const rulerQ=L(
+    '按三家相似度或表达习惯展开全部模型。悬停任意点或名字可跨标尺同步高亮；点击可锁定并直达详情；空心菱形表示风格独立。',
+    'Compares every visible model along parallel tracks. Hover any dot or label to highlight across all rows; click to lock. Open diamonds mark independent styles.'
+  );
   page.innerHTML=`
   <section class="ep-hero">
-    <div class="ep-meta-pill">${L(`研究图谱 · ${D.cot_models.length} 组原生 RAW CoT · ${D.body_models.length} 组最终回复 · ${ALL_IDS.length} 个模型档案`,`Research Atlas · ${D.cot_models.length} RAW CoT · ${D.body_models.length} Final Bodies · ${ALL_IDS.length} Model Profiles`)}</div>
-    <h1>${L('大模型思考风格图谱','LLM Chain-of-Thought Style Atlas')}</h1>
-    <p class="lead">${L('通过四层去话题文体指纹、三极独立解耦打分与 QR 正交 OOD 检验，量化前沿大模型在思维链（CoT）与最终回复上的真实风格坐标、阵营分布与代际演进。','Quantifying Chain-of-Thought (CoT) and final-response stylometry across frontier LLMs via four-layer topic-free fingerprints, decoupled tri-anchor scoring, and QR orthogonal OOD detection.')}</p>
-    <div class="ep-hero-ctrl">
-      <span class="ep-hero-ctrl-lbl">${L('选择图谱分析视角','Select Analysis View')}</span>
-      <div class="ep-hero-ctrl-row">${controls('ovMode',{cot:L('CoT 三极图谱','CoT Tri-Anchor'),map:L('两两模型对比','Pairwise Compare'),indep:L('三家独立评分','Anchor Affinities'),body:L('Body 正文空间','Body Space'),'3d':L('3D 三轴','3D Spectrum')},ovMode)}${modelSelectorHtml()}</div>
-    </div>
+    <div class="ep-hero-title"><h1>${L('模型思考风格图谱','LLM Thinking Style Atlas')}</h1>${qMark(heroQ)}</div>
+    <div class="ep-hero-ctrl">${controls('ovMode',{cot:L('思考图','Map'),map:L('两两比','Pairwise'),indep:L('三家分','Scores'),body:L('回复图','Replies'),'3d':L('三维','3D')},ovMode)}${modelSelectorHtml()}</div>
   </section>
 
   <section class="ep-sec" id="ovCard">
     <div class="ep-split" id="ovSplit">
-      <div class="ep-aside-head">
-        <span class="kicker" id="ovAsideCat" style="--accent:#00a5a6"></span>
-        <h2 id="ovAsideTitle"></h2>
-      </div>
+      <div class="ep-aside-head" id="ovAsideHead"></div>
       <div class="ep-aside-panel">
-        <div class="ep-aside-body" id="ovAsideBody" style="display:flex;flex-direction:column;gap:14px">
-          <p id="ovAsideDesc"></p>
-          <div class="ep-aside-note" id="ovAsideNote"></div>
-          <a class="ep-cta" href="#method">${L('了解算法公式与防误伤机制 →','Explore scoring formulas & anti-bias gates →')}</a>
-        </div>
         <div class="ov-insp" id="ovInspector" aria-live="polite"></div>
       </div>
       <div class="ep-stage">
         <div id="heroStage"></div>
-        <div class="fig-foot"><span class="fig-foot-brand">${epMark}THINKCOMPASS · TOPIC-FREE STYLOMETRY</span><span>${L(`语料口径：${D.cot_models.length} 组原生 RAW CoT · ${D.body_models.length} 组最终回复 · 4 级 Bench 隔离`,`Corpus: ${D.cot_models.length} RAW CoT · ${D.body_models.length} Final Bodies · 4-Tier Bench Isolation`)}</span></div>
       </div>
     </div>
 
     <div class="ruler" id="triRuler">
-      <div class="row" style="margin-bottom:14px;align-items:flex-end">
-        <div>
-          <span class="kicker" style="--accent:#732db9">${L('02 · 光谱标尺与离群红线','02 · PARALLEL RULERS & OOD CUTOFF')}</span>
-          <h2 id="rulerTitle" style="font-size:24px"></h2>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-          ${controls('rulerMode',{aff:L('三家分离相似度 (不归一)','Decoupled Affinities (0–100%)'),axes:L('语言风格三轴 (X/Y/Z)','3-Axis Spectrum (X/Y/Z)')},rulerMode)}
-        </div>
+      <div class="ruler-head">
+        <div class="ruler-head-title"><h2 id="rulerTitle">${L('分项排行','Breakdown')}</h2>${qMark(rulerQ)}</div>
+        ${controls('rulerMode',{aff:L('三家','Refs'),axes:L('维度','Traits')},rulerMode)}
       </div>
-      <div id="ovHint" class="ruler-bar"><small>${L('悬停任意点位或标签实时预览（常驻可点详情，离开后标尺立刻复原）· 点击固定高亮联动全部标尺 · 空心菱形 = 独立派（OOD）','Hover any dot or label for instant sticky preview (highlight resets on leave) · Click to lock across all rulers · Open diamond = Independent (OOD)')}</small></div>
+      <div id="ovHint" class="ruler-bar"></div>
       <div class="ax-stack" id="axStack"></div>
-      <div class="fig-foot"><span class="fig-foot-brand">${epMark}THINKCOMPASS · MULTI-TIER PARALLEL RULERS</span><span>${L('四层区间防碰撞排布 · 悬停或点击任意点位或标签可跨标尺同步高亮','4-tier collision-free packing · Hover or click any marker or label to highlight across all tracks')}</span></div>
     </div>
   </section>`;
   bindOvTipEvents();
@@ -958,10 +945,18 @@ function bindOvTipEvents(){
   const card=$('ovCard');
   if(card){
     card.addEventListener('click',ev=>{
-      if(ev.target.closest('.tri-node, .ax-dot, .ax-lbl, #ovInspector, #ovHint, a, button')) return;
+      if(ev.target.closest('.tri-node, .ax-dot, .ax-lbl, #ovInspector, #ovHint, .qmark, a, button')) return;
       if(pinnedModel || lastHoverModel) clearAllSelection();
     });
   }
+}
+function plainVerdict(q){
+  if(!q) return '';
+  if(q.ood_verdict==='anchor') return L('参考基准','Reference');
+  if(q.ood_verdict==='ood') return L('风格独立','Independent');
+  const poles=[['GPT',q.aff_gpt??Math.round(q.p_gpt*100)],['Opus',q.aff_opus??Math.round(q.p_opus*100)],['Gemini',q.aff_gemini??Math.round(q.p_gemini*100)]].sort((a,b)=>b[1]-a[1]);
+  if(q.ood_verdict==='hybrid') return `${poles[0][0]} + ${poles[1][0]}`;
+  return L(`偏向 ${poles[0][0]}`,`Near ${poles[0][0]}`);
 }
 function buildOvTipHtml(m, src){
   const useBody=(src==='tri' && ovMode==='body');
@@ -969,32 +964,49 @@ function buildOvTipHtml(m, src){
   const isCot=(space==='cot');
   const q=D[space].ternary[m];
   const isPin=(pinnedModel===m);
-  const badge=isPin?`<span class="pin-badge">${L('已固定','Pinned')}</span>`:`<span class="pin-badge prev">${L('最近预览','Preview')}</span>`;
-  const closeTitle=isPin?L('取消固定','Unpin'):L('关闭预览','Close preview');
-  const unpin=`<button type="button" class="insp-unpin" id="inspUnpin" title="${closeTitle}" aria-label="${closeTitle}">✕</button>`;
-  const head=`<div class="tri-tip-head"><div class="tri-tip-title"><span class="tri-tip-dot" style="background:${colors[m]}"></span><b>${label(m)}</b>${badge}</div><div class="tri-tip-acts"><a class="tip-go" href="#model/${m}">${L('详情 →','Details →')}</a>${unpin}</div></div>`;
+  const closeTitle=isPin?L('取消固定','Unpin'):L('关闭','Close');
   if(!q){
-    return `${head}<div class="tri-tip-body">${D.meta[m]?.bench||''}</div>`;
+    return `<div class="insp-top"><span class="insp-name"><span class="tri-tip-dot" style="background:${colors[m]}"></span><span>${label(m)}</span></span><span class="insp-acts"><a href="#model/${m}">${L('详情','More')}</a><button type="button" id="inspUnpin" aria-label="${closeTitle}">✕</button></span></div>`;
   }
-  const ood=q.ood_min_bd??q.min_anchor_bd??0;
-  const vTag=isCot&&q.ood_label?`<div style="margin:0 0 5px;font-weight:650;color:${q.ood_verdict==='ood'?'#c81e1e':'#04777e'}">${q.ood_verdict==='ood'?'◆ ':'● '}${oodLabel(q.ood_label)}${q.ood_snr?` · ${fmt(q.ood_snr,2)}× ${L('自身下限','self-floor')}`:''}</div>`:'';
-  const ag=q.aff_gpt??Math.round(q.p_gpt*100), ao=q.aff_opus??Math.round(q.p_opus*100), agm=q.aff_gemini??Math.round(q.p_gemini*100);
-  const scoreLine=isCot&&q.aff_gpt!==undefined
-    ? `<div style="margin:3px 0;line-height:1.55">${L('独立相似度（不归一）：','Independent affinity (unnormalized):')}<br><span style="color:#04777e">GPT <b>${fmt(ag,1)}%</b></span> · <span style="color:#ea4702">Opus <b>${fmt(ao,1)}%</b></span> · <span style="color:#2e66fb">Gemini <b>${fmt(agm,1)}%</b></span><br><span style="color:#5c737b;font-size:11px">${L('专属指纹：','Signature gate: ')}GPT ${fmt(q.sig_gpt,0)} · Opus ${fmt(q.sig_opus,0)} · Gem ${fmt(q.sig_gemini,0)}</span></div>`
-    : `<div style="margin:3px 0">${L('独立正文相似：','Body affinity: ')}GPT <b>${fmt(ag,1)}%</b> · Opus <b>${fmt(ao,1)}%</b> · Gemini <b>${fmt(agm,1)}%</b></div>`;
-  const opWarn=isCot&&q.opus_prose_only?`<div style="margin:4px 0;padding:4px 7px;border-radius:6px;background:#fffbeb;color:#92400e;font-size:11px">${L('⚠ 仅自然英语外壳，缺 Opus 口癖指纹（已防误吸）','⚠ Natural prose only; missing Opus signature markers (damped)')}</div>`:'';
-  const orthTxt=isCot&&q.orth_bd?` · ${L('正交残差','Orth BD')} <b>${fmt(q.orth_bd,2)}</b> (${fmt(q.subspace_residual_pct,0)}%)`:'';
-  const nn=isCot&&q.nearest_open?`<br>${L('词法第一近邻：','Lexical #1 peer: ')}<b>${names[q.nearest_open]}</b> (BD ${fmt(q.nearest_open_bd,2)})`:'';
+  const ag=Math.round(q.aff_gpt??q.p_gpt*100), ao=Math.round(q.aff_opus??q.p_opus*100), agm=Math.round(q.aff_gemini??q.p_gemini*100);
+  const ood=q.ood_min_bd??q.min_anchor_bd;
   const neuMlp=isCot&&C.matrices.neural_mlp_cos?.[m]?Object.entries(C.matrices.neural_mlp_cos[m]).filter(([k])=>k!==m).sort((a,b)=>b[1]-a[1])[0]:null;
-  const neuTxt=neuMlp?` · ${L('神经最像：','Neural #1: ')}<b>${names[neuMlp[0]]}</b> (${fmt(neuMlp[1],2)})`:'';
-  const xyzLine=isCot&&C.axes_3d[m]?`<br><span style="color:#5c737b">${L('三轴：','Axes: ')}${xyz(m)}</span>`:'';
   const bt=benchTier(m);
-  const footTxt=isPin?L('已固定图谱高亮 · 再点模型或 ✕ 取消','Highlight locked · Click model or ✕ to clear'):L('点击模型锁定图谱高亮 · 可直接点右上「详情 →」','Click model to lock · Or open “Details →” above');
-  const foot=`<div class="tri-tip-foot"><span>${footTxt}</span><span>${bt.short} · ${isCot?'CoT':'Body'}</span></div>`;
-  return `${head}<div class="tri-tip-body">${vTag}${scoreLine}${opWarn}${L('离最近锚点绝对 BD：','Min anchor BD: ')}<b>${fmt(ood,3)}</b>${orthTxt}${nn}${neuTxt}${xyzLine}${foot}</div>`;
+  const tipParts=[];
+  tipParts.push(L(
+    `对三家基准各自按 0–100% 独立打分（不要求加总为 100%）：GPT ${fmt(q.aff_gpt??ag,1)}%、Opus ${fmt(q.aff_opus??ao,1)}%、Gemini ${fmt(q.aff_gemini??agm,1)}%。`,
+    `Independent 0–100% similarity to each reference (totals need not sum to 100%): GPT ${fmt(q.aff_gpt??ag,1)}%, Opus ${fmt(q.aff_opus??ao,1)}%, Gemini ${fmt(q.aff_gemini??agm,1)}%.`
+  ));
+  if(isCot&&q.nearest_open){
+    tipParts.push(L(
+      `常用虚词最接近 ${names[q.nearest_open]}（距离 ${fmt(q.nearest_open_bd,2)}）${neuMlp?`，深层文风最像 ${names[neuMlp[0]]}（${fmt(neuMlp[1],2)}）`:''}。`,
+      `Closest by common words: ${names[q.nearest_open]} (dist ${fmt(q.nearest_open_bd,2)})${neuMlp?`; closest deep style: ${names[neuMlp[0]]} (${fmt(neuMlp[1],2)})`:''}.`
+    ));
+  }
+  if(Number.isFinite(ood)){
+    tipParts.push(L(
+      `与最近基准的距离为 ${fmt(ood,2)}${isCot&&q.orth_bd?`，偏离三家平面 ${fmt(q.orth_bd,2)}`:''}（越小越像）。`,
+      `Distance to nearest reference: ${fmt(ood,2)}${isCot&&q.orth_bd?`; offset from Big-Three plane: ${fmt(q.orth_bd,2)}`:''} (lower = closer).`
+    ));
+  }
+  if(isCot&&q.opus_prose_only){
+    tipParts.push(L('自然长句风格，但缺少 Opus 常用思考口癖，已避免误归入 Opus。','Natural full prose without Opus speech habits; damped to prevent false attribution.'));
+  }
+  tipParts.push(L(`数据来源：${bt.short}（${isCot?'思考过程':'最终回复'}）。`,`Source: ${bt.short} (${isCot?'thinking':'final reply'}).`));
+
+  const bars=[
+    ['GPT',ag,'#00a5a6'],
+    ['Opus',ao,'#ea4702'],
+    ['Gemini',agm,'#2e66fb']
+  ].map(([nm,v,col])=>`<div class="insp-bline"><span>${nm}</span><div class="insp-btrack"><i style="width:${Math.max(2,Math.min(100,v))}%;background:${col}"></i></div><span class="insp-bval">${v}%</span></div>`).join('');
+
+  const peerRow=isCot&&q.nearest_open?`<div class="insp-row"><span>${L('最像','Peer')}</span><span>${names[q.nearest_open]}</span></div>`:'';
+  const verd=plainVerdict(q);
+  const verdRow=verd?`<div class="insp-row"><span>${L('倾向','Style')}</span><span>${verd}</span></div>`:'';
+  return `<div class="insp-top"><span class="insp-name"><span class="tri-tip-dot" style="background:${colors[m]}"></span><span>${names[m]}</span>${qMark(tipParts.join(' '))}</span><span class="insp-acts"><a href="#model/${m}">${L('详情','More')}</a><button type="button" id="inspUnpin" aria-label="${closeTitle}">✕</button></span></div><div class="insp-bars">${bars}</div><div class="insp-meta">${peerRow}${verdRow}</div>`;
 }
 function renderOvInspector(){
-  const insp=$('ovInspector'), body=$('ovAsideBody');
+  const insp=$('ovInspector');
   if(!insp) return;
   const m=hoverModel||pinnedModel||lastHoverModel;
   const src=hoverModel?hoverSrc:(pinnedModel?(ovMode==='body'?'tri':pinnedSrc):lastHoverSrc);
@@ -1003,13 +1015,11 @@ function renderOvInspector(){
     insp.innerHTML=buildOvTipHtml(m, src);
     insp.classList.add('show');
     insp.classList.toggle('pinned', isPin);
-    if(body) body.style.display='none';
     const ub=$('inspUnpin');
     if(ub) ub.addEventListener('click',ev=>{ ev.stopPropagation(); clearAllSelection(); });
   }else{
     insp.classList.remove('show','pinned');
     insp.innerHTML='';
-    if(body) body.style.display='flex';
   }
 }
 function previewModel(m, src){
@@ -1063,30 +1073,28 @@ function pairRankInfo(a, b, getter, lowerBetter=false){
   const pct=Math.round((1 - better/Math.max(1, total-1))*100);
   if(pct>=85) return {rank, total, pct, tag:L('极像','Very Close'), cls:'hi', col:'#00692a'};
   if(pct>=62) return {rank, total, pct, tag:L('较像','Similar'), cls:'mid', col:'#04777e'};
-  if(pct>=35) return {rank, total, pct, tag:L('中等','Moderate'), cls:'avg', col:'#d97706'};
+  if(pct>=35) return {rank, total, pct, tag:L('一般','Moderate'), cls:'avg', col:'#d97706'};
   return {rank, total, pct, tag:L('差异大','Distinct'), cls:'lo', col:'#ea4702'};
 }
 
 function renderPairwiseCompare(){
   const stage=$('heroStage'), allCot=D.cot_models;
-  if(allCot.length<2){ stage.innerHTML=`<div class="notice">${L('至少需要 2 个含原生 CoT 的模型才能进行两两对比。','At least 2 models with native RAW CoT are required for pairwise comparison.')}</div>`; return; }
+  if(allCot.length<2){ stage.innerHTML=`<div class="notice">${L('至少需要 2 个含思考过程的模型。','At least 2 models with thinking traces are required.')}</div>`; return; }
   let a=pairSel[0], b=pairSel[1];
   if(!allCot.includes(a)) a=allCot.includes('ds1214')?'ds1214':allCot[0];
   if(!allCot.includes(b) || b===a) b=allCot.find(m=>m!==a && m==='gpt61_sol')||allCot.find(m=>m!==a);
   pairSel=[a, b];
 
-  const opts=allCot.map(m=>`<option value="${m}">${label(m)} (${D.meta[m].bench})</option>`).join('');
+  const opts=allCot.map(m=>`<option value="${m}">${names[m]} (${D.meta[m].bench})</option>`).join('');
   const presets=[
-    ['qwen4_max','opus_raw','Qwen4 Max vs Opus'],
-    ['glm54','opus_raw','GLM 5.4 vs Opus'],
-    ['kimi_k32_flash','gemini4_neon','Kimi 3.2F vs Gemini Neon'],
-    ['kimi_k31','kimi_k32_flash','Kimi 3.1 vs Kimi 3.2F'],
-    ['ds1214','gpt61_sol','DS-1214 vs GPT 6.1'],
-    ['gpt61_sol','kimi_k31','GPT 6.1 vs Kimi 3.1'],
-    ['gpt61_sol','gpt6_astra_raw','GPT 6.1 vs Astra RAW'],
-    ['ds1017','ds1214','DS-1017 vs DS-1214'],
-    ['opus_raw','glm53','Opus vs GLM 5.3'],
-    ['opus_raw','minimax_m4','Opus vs M4'],
+    ['qwen4_max','opus_raw','Qwen4 Max / Opus'],
+    ['glm54','opus_raw','GLM 5.4 / Opus'],
+    ['kimi_k32_flash','gemini4_neon','Kimi 3.2F / Gemini'],
+    ['kimi_k31','kimi_k32_flash','Kimi 3.1 / 3.2F'],
+    ['ds1214','gpt61_sol','DS-1214 / GPT 6.1'],
+    ['gpt61_sol','kimi_k31','GPT 6.1 / Kimi 3.1'],
+    ['ds1017','ds1214','DS-1017 / DS-1214'],
+    ['opus_raw','minimax_m4','Opus / M4'],
   ].filter(([x,y])=>allCot.includes(x)&&allCot.includes(y));
   const presetHtml=presets.map(([x,y,lbl])=>`<button type="button" data-ppair="${x}|${y}">${lbl}</button>`).join('');
 
@@ -1098,39 +1106,37 @@ function renderPairwiseCompare(){
   const rMlp=pairRankInfo(a,b,(x,y)=>M.neural_mlp_cos?M.neural_mlp_cos[x][y]:null,false);
   const disc=M.disc_cos[a][b], rDisc=pairRankInfo(a,b,(x,y)=>M.disc_cos[x][y],false);
   const lmAB=M.lm_delta_bpc[b][a], lmBA=M.lm_delta_bpc[a][b], lmMin=Math.min(lmAB,lmBA);
+  const lmSim=Math.round(100/(1+2.5*lmMin));
   const rLm=pairRankInfo(a,b,(x,y)=>Math.min(M.lm_delta_bpc[y][x],M.lm_delta_bpc[x][y]),true);
-  const lmNote=Math.abs(lmAB-lmBA)>0.22
-    ? (lmAB<lmBA ? L(`不对称：${names[b]} 的写法更落在 ${names[a]} 分布内`,`Asymmetric: ${names[b]} falls closer inside ${names[a]}’s style support`) : L(`不对称：${names[a]} 的写法更落在 ${names[b]} 分布内`,`Asymmetric: ${names[a]} falls closer inside ${names[b]}’s style support`))
-    : L('双向分布差异基本对称','Roughly symmetric cross-prediction divergence');
+  const lmDir=Math.abs(lmAB-lmBA)>0.22
+    ? (lmAB<lmBA ? L(`${names[b]} 的写法更落在 ${names[a]} 的表达范围内。`,`${names[b]}’s style falls closer inside ${names[a]}’s range.`) : L(`${names[a]} 的写法更落在 ${names[b]} 的表达范围内。`,`${names[a]}’s style falls closer inside ${names[b]}’s range.`))
+    : L('双向写法差异基本对称。','Divergence is roughly symmetric in both directions.');
   const bodySim=(B.matrices.bd_sim[a]&&B.matrices.bd_sim[a][b]!==undefined)?B.matrices.bd_sim[a][b]:null;
 
-  const kpiCard=(title, valStr, dirTxt, info, desc)=>`<div class="pair-kpi">
-    <div class="pk-head"><span>${title}</span><span class="pk-tag ${info.cls}">${info.tag}</span></div>
-    <div class="pk-val"><strong>${valStr}</strong><em>${dirTxt}${info.rank?L(` · 全库第 ${info.rank}/${info.total} 对`,` · #${info.rank}/${info.total} pairs`):''}</em></div>
-    <div class="pk-bar-wrap"><div class="pk-bar"><i style="width:${Math.max(6,info.pct)}%;background:${info.col}"></i></div><span class="pk-pct" title="${L('进度条表示在全库所有模型对中的相似百分位','Similarity percentile across all model pairs in the corpus')}">P${info.pct}</span></div>
-    <div class="pk-desc">${desc}</div>
+  const rankTip=info=>info.rank?L(`全库排第 ${info.rank}/${info.total} 对（${info.tag}）。`,`Ranks #${info.rank}/${info.total} pairs (${info.tag}).`):'';
+  const kpiCard=(title, valStr, info, qTxt)=>`<div class="pair-kpi">
+    <div class="pk-row"><span class="pk-title">${title}${qMark(qTxt+' '+rankTip(info))}</span><span>${valStr}</span></div>
+    <div class="pk-bar"><i style="width:${Math.max(6,info.pct)}%;background:${info.col}"></i></div>
   </div>`;
 
   const pa=C.profiles[a]||{}, pb=C.profiles[b]||{};
   const sa=pa.scalars||{}, sb=pb.scalars||{}, da=pa.discourse||{}, db=pb.discourse||{};
   const traitDefs=[
-    {lbl:L('冠词密度 (/千词)','Articles (/1k)'), va:sa.article_per_1k??0, vb:sb.article_per_1k??0, max:125, unit:'', hint:L('越低越电报体','Lower = telegraphic')},
-    {lbl:L('need 省 to (%)','Bare "need" (%)'), va:(sa.need_bare_ratio??0)*100, vb:(sb.need_bare_ratio??0)*100, max:100, unit:'%', hint:L('GPT 标志','GPT signature')},
-    {lbl:L('电报式起手 (%)','Telegraphic Starts (%)'), va:sa.tele_start_pct??0, vb:sb.tele_start_pct??0, max:80, unit:'%', hint:L('裸动词开句','Bare-verb openers')},
-    {lbl:L('Let me (/万词)','Let me (/10k)'), va:da.let_me??0, vb:db.let_me??0, max:180, unit:'', hint:L('Opus 标志','Opus signature')},
-    {lbl:L('Hmm (/万词)','Hmm (/10k)'), va:da.hmm??0, vb:db.hmm??0, max:150, unit:'', hint:L('内省犹豫词','Introspective hedge')},
-    {lbl:L('Wait (/万词)','Wait (/10k)'), va:da.wait??0, vb:db.wait??0, max:140, unit:'', hint:L('通用反思词','Shared reflection')},
-    {lbl:L('破折号 (/万字符)','Em-dash (/10k ch)'), va:sa.em_dash_10k??0, vb:sb.em_dash_10k??0, max:30, unit:'', hint:L('Opus 标点习惯','Opus punctuation')},
-    {lbl:L('Markdown 列表 (%)','Markdown Bullets (%)'), va:sa.bullet_pct??0, vb:sb.bullet_pct??0, max:50, unit:'%', hint:L('Gemini 结构化','Gemini structure')},
+    {lbl:L('冠词用量','Articles'), va:sa.article_per_1k??0, vb:sb.article_per_1k??0, max:125, unit:'', q:L('每千词中 the / a / an 的出现次数。数值越低说明句子越简略。','Count of the / a / an per 1k words. Lower means more clipped phrasing.')},
+    {lbl:L('省略 to','Bare "need"'), va:(sa.need_bare_ratio??0)*100, vb:(sb.need_bare_ratio??0)*100, max:100, unit:'%', q:L('写出 "need check" 而非 "need to check" 的比例，常见于 GPT 风格。','Share of "need" dropping "to" (e.g. "need check"), common in GPT style.')},
+    {lbl:L('短语起句','Short Starts'), va:sa.tele_start_pct??0, vb:sb.tele_start_pct??0, max:80, unit:'%', q:L('直接用动词或短语开句的比例，不写完整主语。','Share of sentences starting directly with bare verbs or fragments.')},
+    {lbl:'Let me', va:da.let_me??0, vb:db.let_me??0, max:180, unit:'', q:L('每万词中 "Let me" 的出现次数，常见于 Opus 风格。','Occurrences of "Let me" per 10k words, characteristic of Opus.')},
+    {lbl:'Hmm', va:da.hmm??0, vb:db.hmm??0, max:150, unit:'', q:L('每万词中 "Hmm" 的出现次数，反映自问自答习惯。','Occurrences of "Hmm" per 10k words, reflecting pause-and-ponder habits.')},
+    {lbl:'Wait', va:da.wait??0, vb:db.wait??0, max:140, unit:'', q:L('每万词中 "Wait" 的出现次数，多个家族共用的自我复核词。','Occurrences of "Wait" per 10k words, a cross-family self-check cue.')},
+    {lbl:L('破折号','Em-dash'), va:sa.em_dash_10k??0, vb:sb.em_dash_10k??0, max:30, unit:'', q:L('每万字符中破折号（— / --）出现次数，常见于长句思考。','Em-dashes per 10k characters, common in conversational prose.')},
+    {lbl:L('列表占比','Bullets %'), va:sa.bullet_pct??0, vb:sb.bullet_pct??0, max:50, unit:'%', q:L('思考过程中使用分点列表的行占比，常见于 Gemini 风格。','Share of reasoning lines formatted as bullet lists, common in Gemini.')},
   ];
   const dnaHtml=traitDefs.map(t=>{
     const mMax=Math.max(t.max, t.va, t.vb, 1);
     const wa=Math.min(100, Math.max(2, t.va/mMax*100)).toFixed(1);
     const wb=Math.min(100, Math.max(2, t.vb/mMax*100)).toFixed(1);
     return `<div class="pd-row">
-      <div class="pd-top"><span><b>${t.lbl}</b> <small style="color:#859498">${t.hint}</small></span>
-        <span><b style="color:${colors[a]}">${fmt(t.va,1)}${t.unit}</b> <span style="color:#bdc5c7">vs</span> <b style="color:${colors[b]}">${fmt(t.vb,1)}${t.unit}</b></span>
-      </div>
+      <div class="pd-top"><span class="pd-lbl">${t.lbl}${qMark(t.q)}</span><span>${fmt(t.va,1)}${t.unit} / ${fmt(t.vb,1)}${t.unit}</span></div>
       <div class="pd-bars">
         <div class="pd-track"><i style="width:${wa}%;background:${colors[a]}"></i></div>
         <div class="pd-track"><i style="width:${wb}%;background:${colors[b]}"></i></div>
@@ -1138,52 +1144,42 @@ function renderPairwiseCompare(){
     </div>`;
   }).join('');
 
-  const qa=C.ternary[a]||{}, qb=C.ternary[b]||{};
-  const hiBetter=L('越高越像','Higher = closer'), loBetter=L('越低越像','Lower = closer');
+  const heroTip=L(
+    `综合用词、句式、口癖与深层文风算出的总相似度（0–100%，越高越像）。${rankTip(rFus)}`,
+    `Combined similarity across words, structure, speech habits, and deep style (0–100%, higher = closer). ${rankTip(rFus)}`
+  );
   stage.innerHTML=`<div class="pair-workbench">
     <div class="pair-bar">
       <div class="pair-pick">
-        <b>${L('选择两个模型直接对比：','Select two models to compare:')}</b>
-        <select id="pairSelA" aria-label="${L('选择模型 A','Select Model A')}">${opts}</select>
-        <button type="button" id="pairSwap" title="${L('互换 A / B','Swap A / B')}" style="padding:5px 10px;font-weight:700;color:#04777e">⇄</button>
-        <select id="pairSelB" aria-label="${L('选择模型 B','Select Model B')}">${opts}</select>
+        <select id="pairSelA" aria-label="${L('模型 A','Model A')}">${opts}</select>
+        <button type="button" id="pairSwap" aria-label="${L('互换','Swap')}">⇄</button>
+        <select id="pairSelB" aria-label="${L('模型 B','Model B')}">${opts}</select>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <a class="tip-go" href="#model/${a}">${names[a]} ${L('详情 →','→')}</a>
-        <a class="tip-go" href="#model/${b}">${names[b]} ${L('详情 →','→')}</a>
-        <a href="#method" class="link" style="font-size:12px">${L('指标说明 →','Metrics guide →')}</a>
-      </div>
-      <div class="pair-presets"><span>${L('常用对比：','Presets:')}</span>${presetHtml}</div>
+      <div class="pair-presets">${presetHtml}</div>
     </div>
 
     <div class="pair-hero">
       <div class="pair-sides">
-        <div class="pair-side"><span class="dot" style="background:${colors[a]}"></span><div><b>${label(a)}</b><small>${D.meta[a].bench} · ${oodLabel(qa.ood_label||'—')}</small></div></div>
-        <span style="font-size:18px;font-weight:700;color:#04777e">↔</span>
-        <div class="pair-side"><span class="dot" style="background:${colors[b]}"></span><div><b>${label(b)}</b><small>${D.meta[b].bench} · ${oodLabel(qb.ood_label||'—')}</small></div></div>
+        <a class="pair-side" href="#model/${a}"><span class="dot" style="background:${colors[a]}"></span><span>${names[a]}</span></a>
+        <span>↔</span>
+        <a class="pair-side" href="#model/${b}"><span class="dot" style="background:${colors[b]}"></span><span>${names[b]}</span></a>
       </div>
-      <div class="pair-score">
-        <div><div style="font-size:11.5px;color:#5c737b">${L('综合风格相似度（越高越像）','Unified Fusion Similarity (higher = closer)')}</div><div class="big">${fusSim}%</div></div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
-          <span class="pk-tag ${rFus.cls}" style="font-size:12px;padding:3px 10px">${rFus.tag}</span>
-          <span style="font-size:11.5px;color:#5c737b">${L(`全库第 <b>${rFus.rank}</b> / ${rFus.total} 对`,`Rank <b>#${rFus.rank}</b> / ${rFus.total} pairs`)}</span>
-        </div>
-      </div>
+      <div class="pair-score"><span>${L('综合相似','Overall')} ${fusSim}%</span>${qMark(heroTip)}</div>
     </div>
 
     <div class="pair-kpis">
-      ${kpiCard(L('综合风格相似度','Unified Fusion Similarity'), `${fusSim}%`, hiBetter, rFus, L('综合虚词方向、绝对距离、思考口癖与神经风格的总体贴合度','Composite score blending function-word BD, cosine direction, discourse, and neural style'))}
-      ${kpiCard(L('虚词用词习惯 (BD)','Function-Word Habits (BD)'), `${fmt(bdSim,0)}%`, hiBetter, rBd, L(`150 个中性虚词频率对比（绝对距离 ${fmt(bdAbs,2)}，越小越像）`,`150 neutral English function words (absolute BD ${fmt(bdAbs,2)}, lower = closer)`))}
-      ${kpiCard(L('句式骨架节奏 (NoX)','Syntactic Skeleton (NoX)'), `${fmt(nox,0)}%`, hiBetter, rNox, L('屏蔽题目实词后，只看虚词与标点 3 词组合的句法重合度','Overlap of content-masked function-word + punctuation trigrams'))}
-      ${kpiCard(L('神经去话题风格 (MLP)','Topic-Free Neural Style (MLP)'), mlp!==null?`${Math.round((mlp+1)*50)}%`:'—', hiBetter, rMlp, L(`去实词神经网络独立打分（原始余弦 ${mlp!==null?(mlp>=0?'+':'')+fmt(mlp,2):'—'}）`,`Content-masked 64-d neural embedding (raw cos ${mlp!==null?(mlp>=0?'+':'')+fmt(mlp,2):'—'})`))}
-      ${kpiCard(L('思考口癖相似','Discourse Markers (25-d)'), `${Math.round((disc+1)*50)}%`, hiBetter, rDisc, L(`Let me / Hmm / Wait 等 25 个思考过渡词（余弦 ${(disc>=0?'+':'')+fmt(disc,2)}）`,`25 reasoning transition markers such as Let me / Hmm / Wait (cos ${(disc>=0?'+':'')+fmt(disc,2)})`))}
-      ${kpiCard(L('字符模型交叉预测','Char 5-gram LM Δbpc'), `${fmt(lmMin,2)} bpc`, loBetter, rLm, `${lmNote}${bodySim!==null?L(` · 正文相似 ${fmt(bodySim,0)}%`,` · Body sim ${fmt(bodySim,0)}%`):''}`)}
+      ${kpiCard(L('综合相似','Overall'), `${fusSim}%`, rFus, L('综合虚词、句式、口癖与深层文风的总分（越高越像）。','Combined score across common words, syntax, speech habits, and deep style (higher = closer).'))}
+      ${kpiCard(L('常用虚词','Common Words'), `${fmt(bdSim,0)}%`, rBd, L(`去掉题目内容后对比 150 个英语虚词的用词习惯（Burrows' Delta 距离 ${fmt(bdAbs,2)}，越小越像）。`,`Compares 150 topic-neutral English function words (Burrows' Delta ${fmt(bdAbs,2)}, lower = closer).`))}
+      ${kpiCard(L('句式结构','Sentence Rhythm'), `${fmt(nox,0)}%`, rNox, L('去掉实词后只看虚词与标点组成的短句节奏重合度（NoX）。','Overlap of content-masked function-word and punctuation trigrams (NoX).'))}
+      ${kpiCard(L('深层文风','Deep Style'), mlp!==null?`${Math.round((mlp+1)*50)}%`:'—', rMlp, L(`用去实词神经网络提取的风格向量相似度（原始余弦 ${mlp!==null?(mlp>=0?'+':'')+fmt(mlp,2):'—'}），不依赖人工规则。`,`64-dim content-masked neural style embedding cosine (${mlp!==null?(mlp>=0?'+':'')+fmt(mlp,2):'—'}), free of hand-tuned weights.`))}
+      ${kpiCard(L('思考口癖','Speech Habits'), `${Math.round((disc+1)*50)}%`, rDisc, L(`对比 Let me、Hmm、Wait 等 25 个常用思考过渡词（余弦 ${(disc>=0?'+':'')+fmt(disc,2)}）。`,`Compares 25 reasoning transition cues such as Let me, Hmm, Wait (cos ${(disc>=0?'+':'')+fmt(disc,2)}).`))}
+      ${kpiCard(L('写法重合','Style Overlap'), `${lmSim}%`, rLm, L(`用 5 字符语言模型测相互预测难度（${fmt(lmMin,2)} bpc，越低越像）。${lmDir}${bodySim!==null?` 最终回复相似 ${fmt(bodySim,0)}%。`:''}`,`Asymmetric 5-char LM cross-prediction (${fmt(lmMin,2)} bpc, lower = closer). ${lmDir}${bodySim!==null?` Final reply similarity: ${fmt(bodySim,0)}%.`:''}`))}
     </div>
 
     <div class="pair-dna">
       <div class="pair-dna-head">
-        <b style="font-size:13.5px;color:var(--ink)">${L('关键语言特征直比（看两模型具体像在哪、差在哪）','Core Linguistic Trait Comparison (Where They Align vs. Diverge)')}</b>
-        <span style="font-size:12px;color:#5c737b"><span style="color:${colors[a]};font-weight:700">● ${names[a]}</span>${L('（上条）',' (top)')} vs <span style="color:${colors[b]};font-weight:700">● ${names[b]}</span>${L('（下条）',' (bottom)')}</span>
+        <span>${L('表达习惯','Writing Habits')}</span>
+        <div class="pair-dna-leg"><span><i style="background:${colors[a]}"></i>${names[a]}</span><span><i style="background:${colors[b]}"></i>${names[b]}</span></div>
       </div>
       <div class="pair-dna-grid">${dnaHtml}</div>
     </div>
@@ -1220,19 +1216,16 @@ function renderHeroStage(mode, keepSel=false){
   ovMode=mode;
   if(!keepSel) hideOvTipNow();
   const split=$('ovSplit'), copy=ovCopy(mode);
-  if(split) split.classList.toggle('wide', mode==='map');
-  const ac=$('ovAsideCat'), at=$('ovAsideTitle'), ad=$('ovAsideDesc'), an=$('ovAsideNote');
-  if(ac){ ac.textContent=copy.cat; ac.style.setProperty('--accent', copy.col); }
-  if(at) at.textContent=copy.title;
-  if(ad) ad.textContent=copy.desc;
-  if(an){ an.innerHTML=copy.note; an.style.display=copy.note?'block':'none'; }
+  if(split) split.classList.toggle('wide', mode==='map'||mode==='indep'||mode==='3d');
+  const ah=$('ovAsideHead');
+  if(ah) ah.innerHTML=`<h2>${copy.title}</h2>${qMark(copy.q)}`;
   const stage=$('heroStage');
   if(mode==='map'){ renderPairwiseCompare(); return; }
   if(mode==='3d'){
     const ms3=visCot();
-    if(!ms3.length){ stage.innerHTML=`<div class="notice">${L('当前筛选下没有含原生 CoT 的模型，请在右上角「展示模型」下拉框中勾选至少 1 个 CoT 模型。','No RAW CoT models selected. Please enable at least one CoT model in the “Models” selector above.')}</div>`; return; }
-    stage.innerHTML=`<div class="plot" id="hero3d" style="margin-top:0"></div><p class="note" style="text-align:center">${L(`鼠标拖动旋转三维空间 · X 句法压缩（GPT）· Y 第一人称内省（Opus）· Z 结构与表达张力（Gemini）· 当前展示 ${ms3.length}/${D.cot_models.length} 组 CoT 模型`,`Drag to rotate 3D space · X Syntax Compression (GPT) · Y 1st-Person Introspection (Opus) · Z Structural Tension (Gemini) · Showing ${ms3.length}/${D.cot_models.length} CoT models`)}</p>`;
-    const coord=k=>({...axis,range:[-5,105],title:k.toUpperCase()+' · '+axMeta(k)[0],backgroundcolor:'#f7fcfb'});
+    if(!ms3.length){ stage.innerHTML=`<div class="notice">${L('请先在上方筛选至少 1 个模型。','Select at least 1 model above.')}</div>`; return; }
+    stage.innerHTML=`<div class="plot" id="hero3d" style="margin-top:0"></div>`;
+    const coord=k=>({...axis,range:[-5,105],title:axMeta(k)[0],backgroundcolor:'#f7fcfb'});
     const traces=ms3.map(m=>({type:'scatter3d',mode:'markers+text',x:[val(m,'x')],y:[val(m,'y')],z:[val(m,'z')],text:[names[m]],textfont:{size:11,color:colors[m]},textposition:'top center',marker:{color:colors[m],size:7,line:{color:'#fff',width:1}},hovertemplate:`${label(m)}<br>${xyz(m)}<extra></extra>`}));
     plot('hero3d',traces,{scene:{xaxis:coord('x'),yaxis:coord('y'),zaxis:coord('z'),camera:{eye:{x:1.5,y:1.4,z:1.1}}},margin:{t:0,l:0,r:0,b:0}},420);
     return;
@@ -1240,26 +1233,26 @@ function renderHeroStage(mode, keepSel=false){
 
   if(mode==='indep'){
     const msI=visCot();
-    if(!msI.length){ stage.innerHTML=`<div class="notice">${L('当前筛选下没有含原生 CoT 的模型，请在右上角「展示模型」下拉框中勾选至少 1 个 CoT 模型。','No RAW CoT models selected. Please enable at least one CoT model in the “Models” selector above.')}</div>`; return; }
+    if(!msI.length){ stage.innerHTML=`<div class="notice">${L('请先在上方筛选至少 1 个模型。','Select at least 1 model above.')}</div>`; return; }
     const ordered=[...msI].sort((a,b)=>Math.max(C.ternary[b].aff_gpt,C.ternary[b].aff_opus,C.ternary[b].aff_gemini)-Math.max(C.ternary[a].aff_gpt,C.ternary[a].aff_opus,C.ternary[a].aff_gemini));
-    const xl=ordered.map(m=>names[m]+(C.ternary[m].ood_verdict==='ood'?' ◇':''));
-    stage.innerHTML=`<div class="plot" id="heroIndep" style="margin-top:0"></div><p class="note" style="text-align:center">${L('三项独立相似度（0–100%，<b>不强行归一为 100%</b>）= 词法/风格嵌入/话语空间 × 各极专属指纹门控 · 绿点线 65% = 单极强贴合 · 红虚线 45% = 低贴合红线（三项均低即独立派 OOD ◇）','Three independent affinities (0–100%, <b>not normalized to sum to 100%</b>) = Core Proximity × Signature Gate · Green dotted 65% = Strong Match · Red dashed 45% = Low-Affinity Cutoff (◇ Independent OOD)')}</p>`;
+    const xl=ordered.map(m=>names[m]);
+    stage.innerHTML=`<div class="plot" id="heroIndep" style="margin-top:0"></div>`;
     const font={size:11,color:'#3b4547'};
     const tr=[
-      {name:L('对 GPT 独立相似度 (%)','GPT Affinity (%)'),x:xl,y:ordered.map(m=>C.ternary[m].aff_gpt),type:'bar',marker:{color:'#00a5a6'},hovertemplate:`%{x}<br>${L('对 GPT 独立相似度：','GPT Affinity: ')}%{y:.1f}%<extra></extra>`},
-      {name:L('对 Opus 独立相似度 (%)','Opus Affinity (%)'),x:xl,y:ordered.map(m=>C.ternary[m].aff_opus),type:'bar',marker:{color:'#ea4702'},hovertemplate:`%{x}<br>${L('对 Opus 独立相似度：','Opus Affinity: ')}%{y:.1f}%<extra></extra>`},
-      {name:L('对 Gemini 独立相似度 (%)','Gemini Affinity (%)'),x:xl,y:ordered.map(m=>C.ternary[m].aff_gemini),type:'bar',marker:{color:'#2e66fb'},hovertemplate:`%{x}<br>${L('对 Gemini 独立相似度：','Gemini Affinity: ')}%{y:.1f}%<extra></extra>`},
+      {name:'GPT',x:xl,y:ordered.map(m=>C.ternary[m].aff_gpt),type:'bar',marker:{color:'#00a5a6'},hovertemplate:`%{x}<br>GPT: %{y:.1f}%<extra></extra>`},
+      {name:'Opus',x:xl,y:ordered.map(m=>C.ternary[m].aff_opus),type:'bar',marker:{color:'#ea4702'},hovertemplate:`%{x}<br>Opus: %{y:.1f}%<extra></extra>`},
+      {name:'Gemini',x:xl,y:ordered.map(m=>C.ternary[m].aff_gemini),type:'bar',marker:{color:'#2e66fb'},hovertemplate:`%{x}<br>Gemini: %{y:.1f}%<extra></extra>`},
     ];
     plot('heroIndep',tr,{
       plot_bgcolor:'#ffffff',barmode:'group',bargap:0.24,bargroupgap:0.06,showlegend:true,
       legend:{orientation:'h',y:1.10,x:0.5,xanchor:'center',font},
       xaxis:{automargin:true,tickangle:-24,tickfont:font,showgrid:false},
-      yaxis:{range:[0,108],title:{text:L('独立相似度 (0–100%，不归一)','Independent Affinity (0–100%)'),font},gridcolor:'#e1e9ea'},
+      yaxis:{range:[0,108],title:{text:L('相似度 (%)','Similarity (%)'),font},gridcolor:'#e1e9ea'},
       shapes:[
         {type:'line',xref:'paper',x0:0,x1:1,y0:65,y1:65,line:{color:'#00692a',width:1.2,dash:'dot'}},
         {type:'line',xref:'paper',x0:0,x1:1,y0:45,y1:45,line:{color:'#c81e1e',width:1.2,dash:'dash'}},
       ],
-      margin:{t:36,l:56,r:18,b:74}
+      margin:{t:36,l:52,r:18,b:74}
     },410);
     return;
   }
@@ -1305,19 +1298,19 @@ function renderHeroStage(mode, keepSel=false){
   const offMap=isCot?offCot:offBody;
 
   const placedPills=[
-    {x:480,y:24,w:230,h:34},
-    {x:148,y:416,w:206,h:40},
-    {x:812,y:416,w:206,h:40},
+    {x:480,y:26,w:96,h:28},
+    {x:220,y:414,w:92,h:28},
+    {x:740,y:414,w:92,h:28},
   ];
-  const collides=(tx,ty,pw)=>tx-pw/2<14||tx+pw/2>946||ty<50||ty>452||placedPills.some(p=>Math.abs(tx-p.x)<(pw+p.w)/2+5 && Math.abs(ty-p.y)<((p.h||22)+22)/2+2);
+  const collides=(tx,ty,pw)=>tx-pw/2<14||tx+pw/2>946||ty<48||ty>452||placedPills.some(p=>Math.abs(tx-p.x)<(pw+p.w)/2+5 && Math.abs(ty-p.y)<((p.h||22)+22)/2+2);
   let nodes='';
   for(const m of ms){
     const [x,y]=pos(m), q=t[m], ood=q.ood_min_bd??q.min_anchor_bd??0;
     const isAnc=D.meta[m].role==='Anchor';
     const isOod=isCot && q.ood_verdict==='ood';
     const rDot=isAnc?7.5:6;
-    const rHalo=ood>0.05?(isOod?Math.min(30,10+ood*11):Math.min(20,8+ood*8)):0;
-    const short=isOod?(names[m]+' · OOD'):names[m], pillW=Math.max(56,short.length*7.4+18);
+    const rHalo=ood>0.05?(isOod?Math.min(28,10+ood*10):Math.min(18,8+ood*7)):0;
+    const short=names[m], pillW=Math.max(54,short.length*7.3+18);
     let [ox,oy]=offMap[m]||[0,-26];
     if(!offMap[m] || collides(x+ox,y+oy,pillW)){
       let found=false;
@@ -1341,13 +1334,12 @@ function renderHeroStage(mode, keepSel=false){
       ${rHalo?`<circle pointer-events="none" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rHalo.toFixed(1)}" fill="${haloCol}" fill-opacity="${isOod?'.09':'.10'}" stroke="${haloCol}" stroke-opacity="${isOod?'.60':'.30'}" stroke-width="${isOod?'1.3':'1'}" stroke-dasharray="3 2"/>`:''}
       ${markerSvg}
       <rect class="tri-pill" x="${(lx-pillW/2).toFixed(1)}" y="${(ly-10.5).toFixed(1)}" width="${pillW.toFixed(1)}" height="21" rx="10.5" fill="${isOod?'#fff2f0':'#ffffff'}" stroke="${isOod?'#ea4702':colors[m]}" stroke-width="${isOod?'1.35':'1.2'}" ${isOod?'stroke-dasharray="4 2"':''}/>
-      <text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="${isOod?'#c81e1e':'#07171a'}">${short}</text>
+      <text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="500" fill="#07171a">${short}</text>
     </g>`;
   }
 
-  stage.innerHTML=`<div class="tri-cap"><span>${L('位置 = 综合虚词、句法与话语特征对御三家分别打分（越靠顶点越像该极）','Position = independent function-word, syntactic & discourse affinity toward each pole')}</span><span>${L('虚线外环 = 离最近锚点的距离 · <b style="color:#c81e1e">◇ 橙红虚框 = 与御三家均差异较大的独立风格</b>','Dashed halo = min anchor BD · <b style="color:#c81e1e">◇ Orange-red = Independent (OOD) style</b>')}</span></div>
-  <div class="tri-wrap">
-    <svg class="tri-svg" viewBox="0 0 960 468" role="img" aria-label="${L('御三家正三角风格相似度图','Big-Three tri-anchor style similarity compass')}">
+  stage.innerHTML=`<div class="tri-wrap">
+    <svg class="tri-svg" viewBox="0 0 960 456" role="img" aria-label="${L('思考风格三角图','Thinking style triangle')}">
       <polygon points="${V.gem[0]},${V.gem[1]} ${midOGem[0]},${midOGem[1]} ${C0[0]},${C0[1]} ${midGGem[0]},${midGGem[1]}" fill="#f4f7ff"/>
       <polygon points="${V.op[0]},${V.op[1]} ${midOGem[0]},${midOGem[1]} ${C0[0]},${C0[1]} ${midOG[0]},${midOG[1]}" fill="#fff8f5"/>
       <polygon points="${V.gpt[0]},${V.gpt[1]} ${midGGem[0]},${midGGem[1]} ${C0[0]},${C0[1]} ${midOG[0]},${midOG[1]}" fill="#f4fbfa"/>
@@ -1355,12 +1347,12 @@ function renderHeroStage(mode, keepSel=false){
       <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOG[0]}" y2="${midOG[1]}" stroke="#cdd7d9" stroke-dasharray="4 4"/>
       <line x1="${C0[0]}" y1="${C0[1]}" x2="${midOGem[0]}" y2="${midOGem[1]}" stroke="#cdd7d9" stroke-dasharray="4 4"/>
       <line x1="${C0[0]}" y1="${C0[1]}" x2="${midGGem[0]}" y2="${midGGem[1]}" stroke="#cdd7d9" stroke-dasharray="4 4"/>
-      <circle cx="${C0[0]}" cy="${C0[1]}" r="54" fill="rgba(234,71,2,.05)" stroke="#f5b89e" stroke-width="1.1" stroke-dasharray="4 3"/>
-      <text x="${C0[0]}" y="${C0[1]+4}" text-anchor="middle" font-size="10" fill="#c81e1e" fill-opacity=".75" font-weight="600">${L('低贴合 / 独立区','Low-Affinity / OOD')}</text>
+      <circle cx="${C0[0]}" cy="${C0[1]}" r="52" fill="rgba(234,71,2,.05)" stroke="#f5b89e" stroke-width="1.1" stroke-dasharray="4 3"/>
+      <text x="${C0[0]}" y="${C0[1]+4}" text-anchor="middle" font-size="11" fill="#c81e1e" font-weight="500">${L('独立','Distinct')}</text>
       <polygon points="${V.gem[0]},${V.gem[1]} ${V.op[0]},${V.op[1]} ${V.gpt[0]},${V.gpt[1]}" fill="none" stroke="#859498" stroke-width="1.4"/>
-      <g text-anchor="middle"><text x="480" y="18" font-size="14" font-weight="700" fill="#16348c">${L('Gemini · 结构张力极','Gemini · Structural Tension')}</text><text x="480" y="34" font-size="11" fill="#2e66fb">${L('高列表 · 粗体 · 感叹号 / 全大写','Heavy bullets · bold · ! / ALL-CAPS')}</text></g>
-      <g text-anchor="end"><text x="248" y="408" font-size="14" font-weight="700" fill="#7c2400">${L('Opus · 完整内省极','Opus · Full-Prose Introspection')}</text><text x="248" y="425" font-size="11" fill="#ea4702">${L('完整散文 + 专属指纹（Let me · Hmm · 破折号）','Full prose + signature (Let me · Hmm · —)')}</text></g>
-      <g text-anchor="start"><text x="712" y="408" font-size="14" font-weight="700" fill="#033841">${L('GPT · 电报压缩极','GPT · Telegraphic Compression')}</text><text x="712" y="425" font-size="11" fill="#04777e">${L('省冠词 · need 省 to · 极低 Hmm','Few articles · bare "need" · ~0 Hmm')}</text></g>
+      <text x="480" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="#16348c">Gemini</text>
+      <text x="252" y="418" text-anchor="end" font-size="14" font-weight="600" fill="#7c2400">Opus</text>
+      <text x="708" y="418" text-anchor="start" font-size="14" font-weight="600" fill="#033841">GPT</text>
       ${nodes}
     </svg>
   </div>`;
@@ -1423,22 +1415,20 @@ function renderRulerTrack(items){
   const tierWireY=[17, 35, 62, 80];
   const wires=laid.map(it=>`<line class="ax-stem" data-hl="${it.m}" x1="${(it.p*10).toFixed(1)}" y1="49" x2="${(it.lx*10).toFixed(1)}" y2="${tierWireY[it.tier]}"/>`).join('');
   const els=laid.map(it=>`<button type="button" class="ax-dot ${it.isOod?'ood-dia':''}" data-hl="${it.m}" data-m="${it.m}" style="left:${it.p.toFixed(1)}%;background:${colors[it.m]}" aria-label="${label(it.m)}"></button>
-    <span class="ax-lbl" data-hl="${it.m}" data-m="${it.m}" style="left:${it.lx.toFixed(1)}%;top:${tierTop[it.tier]}px;color:${it.isOod?'#c81e1e':colors[it.m]}">${it.lbl}</span>`).join('');
+    <span class="ax-lbl" data-hl="${it.m}" data-m="${it.m}" style="left:${it.lx.toFixed(1)}%;top:${tierTop[it.tier]}px">${it.lbl}</span>`).join('');
   return `<svg class="ax-wires" viewBox="0 0 1000 98" preserveAspectRatio="none" aria-hidden="true">${wires}</svg>${els}`;
 }
 
 function renderParallelAxes(mode){
   if(mode) rulerMode=mode;
-  const rt=$('rulerTitle');
-  if(rt) rt.textContent=rulerMode==='aff'?L('三家独立相似度标尺（不归一）& OOD 判据','Decoupled Tri-Anchor Affinity Rulers & OOD Cutoff'):L('语言风格三轴光谱（纯化 Z 轴）& OOD 判据','3-Axis Style Spectrum (Purified Z) & OOD Cutoff');
   const defs=rulerMode==='aff'?[
-    {k:'aff_gpt', name:L('对 GPT 独立相似度','GPT Affinity'), sub:L('电报句法 + 专属指纹','Telegraphic + signature gate'), lo:L('0% 疏离','0% Distant'), hi:L('100% GPT 极','100% GPT'), loCol:'#5c737b', hiCol:'#04777e', grad:'linear-gradient(90deg,#f1f3f4,#74f0e0,#00a5a6)', get:m=>C.ternary[m].aff_gpt, refs:[{v:45,lbl:L('弱 45%','Weak 45%')},{v:65,lbl:L('强 65%','Strong 65%')}]},
-    {k:'aff_opus', name:L('对 Opus 独立相似度','Opus Affinity'), sub:L('需命中 Let me/Hmm/—','Requires Let me/Hmm/—'), lo:L('0% 疏离','0% Distant'), hi:L('100% Opus 极','100% Opus'), loCol:'#5c737b', hiCol:'#ea4702', grad:'linear-gradient(90deg,#f1f3f4,#f9c9b2,#ea4702)', get:m=>C.ternary[m].aff_opus, refs:[{v:45,lbl:L('弱 45%','Weak 45%')},{v:65,lbl:L('强 65%','Strong 65%')}]},
-    {k:'aff_gemini', name:L('对 Gemini 独立相似度','Gemini Affinity'), sub:L('列表/粗体/张力 (无Wait)','Bullets/bold/tension (no Wait)'), lo:L('0% 疏离','0% Distant'), hi:L('100% Gemini 极','100% Gemini'), loCol:'#5c737b', hiCol:'#2e66fb', grad:'linear-gradient(90deg,#f1f3f4,#c3d4fe,#2e66fb)', get:m=>C.ternary[m].aff_gemini, refs:[{v:45,lbl:L('弱 45%','Weak 45%')},{v:65,lbl:L('强 65%','Strong 65%')}]},
+    {k:'aff_gpt', name:L('像 GPT','GPT'), q:L('与 GPT-6.1 的独立相似度（0–100%）：考察极简短句、少冠词、省略 to 的 "need" 等特征。65% 以上为明显接近。','Independent 0–100% similarity to GPT-6.1: terse phrasing, low articles, bare "need". Above 65% = close match.'), lo:'0%', hi:'100%', grad:'linear-gradient(90deg,#f1f3f4,#74f0e0,#00a5a6)', get:m=>C.ternary[m].aff_gpt, refs:[{v:45,lbl:'45%'},{v:65,lbl:'65%'}]},
+    {k:'aff_opus', name:L('像 Opus','Opus'), q:L('与 Opus 5 的独立相似度（0–100%）：考察完整长句及 Let me、Hmm、破折号等口癖。65% 以上为明显接近。','Independent 0–100% similarity to Opus 5: full prose plus Let me, Hmm, and em-dash habits. Above 65% = close match.'), lo:'0%', hi:'100%', grad:'linear-gradient(90deg,#f1f3f4,#f9c9b2,#ea4702)', get:m=>C.ternary[m].aff_opus, refs:[{v:45,lbl:'45%'},{v:65,lbl:'65%'}]},
+    {k:'aff_gemini', name:L('像 Gemini','Gemini'), q:L('与 Gemini Neon 的独立相似度（0–100%）：考察列表排版、粗体、感叹号与全大写强调。65% 以上为明显接近。','Independent 0–100% similarity to Gemini Neon: bullet lists, bold text, exclamation marks, and ALL-CAPS emphasis. Above 65% = close match.'), lo:'0%', hi:'100%', grad:'linear-gradient(90deg,#f1f3f4,#c3d4fe,#2e66fb)', get:m=>C.ternary[m].aff_gemini, refs:[{v:45,lbl:'45%'},{v:65,lbl:'65%'}]},
   ]:[
-    {k:'x', name:L('X · 句法压缩度','X · Syntax Compression'), sub:L('GPT 极主导','GPT-dominated'), lo:L('完整散文','Full Prose'), hi:L('电报体','Telegraphic'), loCol:'#ea4702', hiCol:'#04777e', grad:'linear-gradient(90deg,#f9c9b2,#cdd7d9,#74f0e0)', get:m=>val(m,'x'), refs:[]},
-    {k:'y', name:L('Y · 第一人称内省','Y · 1st-Person Introspection'), sub:L('Opus 极主导','Opus-dominated'), lo:L('协作直推','Collaborative'), hi:L('审慎自语','Introspective'), loCol:'#04777e', hiCol:'#ea4702', grad:'linear-gradient(90deg,#bceee8,#cdd7d9,#f9c9b2)', get:m=>val(m,'y'), refs:[]},
-    {k:'z', name:L('Z · 结构与表达张力','Z · Structural Tension'), sub:L('Gemini 极主导 (无Wait)','Gemini-dominated (no Wait)'), lo:L('平实冷静','Plain'), hi:L('强列表/感叹','Structured / !'), loCol:'#5c737b', hiCol:'#2e66fb', grad:'linear-gradient(90deg,#e1e9ea,#c3d4fe,#2e66fb)', get:m=>val(m,'z'), refs:[]},
+    {k:'x', name:L('简略度','Concise'), q:L('句子精简程度：越靠右越像短句笔记（少冠词、少连接词），越靠左越接近完整自然长句。','Sentence conciseness: right = clipped note-taking style, left = full natural prose.'), lo:L('长句','Full'), hi:L('短句','Terse'), grad:'linear-gradient(90deg,#f9c9b2,#cdd7d9,#74f0e0)', get:m=>val(m,'x'), refs:[]},
+    {k:'y', name:L('反思度','Reflect'), q:L('第一人称自问自答倾向：越靠右越常用 Let me、Hmm、Actually 等自言自语式推演。','First-person self-reflection: right = frequent Let me, Hmm, Actually inner monologue.'), lo:L('直接','Direct'), hi:L('反思','Reflect'), grad:'linear-gradient(90deg,#bceee8,#cdd7d9,#f9c9b2)', get:m=>val(m,'y'), refs:[]},
+    {k:'z', name:L('排版度','Format'), q:L('结构化与强调程度：越靠右越爱用分点列表、粗体、感叹号和全大写词。','Formatting and emphasis: right = heavy bullet lists, bold text, exclamations, and ALL-CAPS.'), lo:L('平实','Plain'), hi:L('列表','Lists'), grad:'linear-gradient(90deg,#e1e9ea,#c3d4fe,#2e66fb)', get:m=>val(m,'z'), refs:[]},
   ];
   const activeCot=visCot();
   const gap=C.anchor_min_gap||1.150;
@@ -1450,17 +1440,21 @@ function renderParallelAxes(mode){
     return {m, p:pctOf(q.ood_min_bd), isOod:q.ood_verdict==='ood', lbl:`${names[m]} (${fmt(q.ood_min_bd,2)})`};
   });
   const pTight=pctOf(0.75), pGap=pctOf(gap);
+  const oodQ=L(
+    `衡量模型离三家基准有多远（常用虚词距离）。0.75 以下代表非常接近；超过红线 ${fmt(gap,2)} 说明风格独立、与三家差异都较大。`,
+    `Measures how far a model sits from the closest Big-Three reference (function-word distance). Below 0.75 = very close; past ${fmt(gap,2)} = independent style.`
+  );
   const oodRow=`<div class="ax-sep"><div class="ax-row">
-    <div class="ax-meta"><b>${L('OOD · 离御三家绝对距离','OOD · Min Anchor BD')}</b><small>${L('脱离三极平面判据 (BD)','Distance from Big-Three plane')}</small></div>
-    <div class="ax-pole lo" style="color:#00692a">${L('紧贴锚点','Close')}</div>
+    <div class="ax-meta"><span>${L('独立度','Distinct')}</span>${qMark(oodQ)}</div>
+    <div class="ax-pole lo">${L('近','Near')}</div>
     <div class="ax-track">
       <div class="ax-zone" style="left:${pGap.toFixed(1)}%;right:0"></div>
       <div class="ax-line" style="background:linear-gradient(90deg,#bbf7d0,#e1e9ea ${pGap.toFixed(0)}%,#f9c9b2)"></div>
-      <div class="ax-ref" style="left:${pTight.toFixed(1)}%"><span class="ax-ref-lbl">${L('贴近 0.75','Close 0.75')}</span></div>
-      <div class="ax-ref danger" style="left:${pGap.toFixed(1)}%"><span class="ax-ref-lbl">${L(`独立红线 ${fmt(gap,2)}`,`OOD ${fmt(gap,2)}`)}</span></div>
+      <div class="ax-ref" style="left:${pTight.toFixed(1)}%"><span class="ax-ref-lbl">0.75</span></div>
+      <div class="ax-ref danger" style="left:${pGap.toFixed(1)}%"><span class="ax-ref-lbl">${fmt(gap,2)}</span></div>
       ${renderRulerTrack(oodItems)}
     </div>
-    <div class="ax-pole hi" style="color:#c81e1e">${L('独立派 OOD','OOD')}</div>
+    <div class="ax-pole hi">${L('远','Far')}</div>
   </div></div>`;
 
   $('axStack').innerHTML=defs.map(ax=>{
@@ -1470,10 +1464,10 @@ function renderParallelAxes(mode){
     });
     const refHtml=(ax.refs||[]).map(rf=>`<div class="ax-ref" style="left:${rf.v}%"><span class="ax-ref-lbl">${rf.lbl}</span></div>`).join('');
     return `<div class="ax-row">
-      <div class="ax-meta"><b>${ax.name}</b><small>${ax.sub}</small></div>
-      <div class="ax-pole lo" style="color:${ax.loCol}">${ax.lo}</div>
+      <div class="ax-meta"><span>${ax.name}</span>${qMark(ax.q)}</div>
+      <div class="ax-pole lo">${ax.lo}</div>
       <div class="ax-track"><div class="ax-line" style="background:${ax.grad}"></div>${refHtml}${renderRulerTrack(items)}</div>
-      <div class="ax-pole hi" style="color:${ax.hiCol}">${ax.hi}</div>
+      <div class="ax-pole hi">${ax.hi}</div>
     </div>`;
   }).join('') + oodRow;
 
@@ -1499,23 +1493,18 @@ function updatePinHint(){
   box.dataset.pin=key;
   if(active && D.meta[active]){
     const q=C.ternary[active]||B.ternary[active];
-    const isCot=!!C.ternary[active];
     let stat='';
     if(q){
-      const ag=q.aff_gpt??Math.round(q.p_gpt*100), ao=q.aff_opus??Math.round(q.p_opus*100), agm=q.aff_gemini??Math.round(q.p_gemini*100);
-      const ood=q.ood_min_bd??q.min_anchor_bd;
-      stat=`<span><span style="color:#04777e">GPT <b>${fmt(ag,1)}%</b></span> · <span style="color:#ea4702">Opus <b>${fmt(ao,1)}%</b></span> · <span style="color:#2e66fb">Gemini <b>${fmt(agm,1)}%</b></span>${Number.isFinite(ood)?` · BD <b>${fmt(ood,2)}</b>`:''}${isCot&&q.nearest_open?` · ${L('近邻','Peer')} <b>${names[q.nearest_open]}</b>`:''}</span>`;
+      const ag=Math.round(q.aff_gpt??q.p_gpt*100), ao=Math.round(q.aff_opus??q.p_opus*100), agm=Math.round(q.aff_gemini??q.p_gemini*100);
+      stat=`<span>GPT ${ag}% · Opus ${ao}% · Gemini ${agm}%</span>`;
     }
-    const pill=isPin
-      ? `<span class="pin-bar"><span class="tri-tip-dot" style="background:${colors[active]};border:1px solid rgba(255,255,255,.5)"></span>${L('已固定：','Pinned: ')}${label(active)} <button type="button" id="unpinBtn" title="${L('取消固定','Unpin')}" aria-label="${L('取消固定','Unpin')}">✕</button></span>`
-      : `<span class="pin-bar prev"><span class="tri-tip-dot" style="background:${colors[active]}"></span>${L('最近预览：','Preview: ')}${label(active)} <button type="button" id="unpinBtn" title="${L('关闭预览','Close preview')}" aria-label="${L('关闭预览','Close preview')}" style="color:var(--fog-500)">✕</button></span>`;
     box.className='ruler-bar active'+(isPin?' pinned':'');
-    box.innerHTML=`<div class="ruler-bar-meta">${pill}${stat}</div><a class="tip-go" href="#model/${active}">${L('详情 →','Details →')}</a>`;
+    box.innerHTML=`<div class="ruler-bar-meta"><span class="tri-tip-dot" style="background:${colors[active]}"></span><span>${names[active]}</span>${stat}</div><div class="ruler-bar-acts"><a href="#model/${active}">${L('详情','More')}</a><button type="button" id="unpinBtn" aria-label="${L('关闭','Close')}">✕</button></div>`;
     const ub=$('unpinBtn');
     if(ub) ub.addEventListener('click',ev=>{ ev.stopPropagation(); clearAllSelection(); });
   }else{
     box.className='ruler-bar';
-    box.innerHTML=`<small>${L('悬停任意点位或标签实时预览（常驻可点详情，离开后标尺立刻复原）· 点击固定高亮联动全部标尺 · 空心菱形 = 独立派（OOD）','Hover any dot or label for instant sticky preview (highlight resets on leave) · Click to lock across all rulers · Open diamond = Independent (OOD)')}</small>`;
+    box.innerHTML='';
   }
 }
 
@@ -2598,11 +2587,12 @@ function navigate(h){
 function initJump(){
   const sel=$('jump');
   if(!sel) return;
-  sel.innerHTML=`<option value="">${L('直达单模型深度页…','Jump to model dossier…')}</option>`+Object.entries(groups).map(([g,ms])=>`<optgroup label="${famName(g)}">${ms.map(m=>`<option value="${m}">${label(m)}</option>`).join('')}</optgroup>`).join('');
+  sel.innerHTML=`<option value="">${L('找模型','Jump…')}</option>`+Object.entries(groups).map(([g,ms])=>`<optgroup label="${famName(g)}">${ms.map(m=>`<option value="${m}">${label(m)}</option>`).join('')}</optgroup>`).join('');
   sel.onchange=e=>{if(e.target.value){navigate('#model/'+e.target.value);e.target.value='';}};
 }
 function route(overrideHash,keepSel=false){
   cancelHideTip();
+  const qt=$('qTip'); if(qt) qt.classList.remove('show');
   const h=(typeof overrideHash==='string'&&overrideHash.startsWith('#'))?overrideHash:(location.hash||currentHash||'#overview');
   currentHash=h;
   if(renderedHash===h && page.innerHTML) return;
@@ -2743,6 +2733,7 @@ function initNoticeModal(){
 window.addEventListener('hashchange',()=>route());
 applyChromeLang();
 initLangSwitch();
+initQTip();
 route();
 initNoticeModal();
 </script></body></html>
