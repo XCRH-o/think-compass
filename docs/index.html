@@ -182,18 +182,17 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .msw-chip.on{background:var(--ink);border-color:var(--ink);color:#ffffff;font-weight:600}
 .msw-chip .dot{width:7px;height:7px;border-radius:50%;flex:none}
 .tri-svg{width:100%;height:auto;display:block;overflow:visible}
-/* Nature-Style Scientific Illustration Triangle (Perimeter Callouts + Single Color Focus) */
+/* Nature-Style Scientific Illustration Triangle (Perimeter Callouts + True Brand Colors) */
 .tri-node{cursor:pointer;transition:opacity .18s ease}
-.tri-node.dim{opacity:.46 !important}
+.tri-node.dim{opacity:.42 !important}
 .tri-node.is-anc.dim{opacity:.82 !important}
 .tri-dot{transition:fill .2s ease,stroke .2s ease,transform .2s cubic-bezier(.22,1,.36,1)}
-.tri-leader{fill:none;stroke:#c4d0d4;stroke-width:1;transition:stroke .2s ease,stroke-width .2s ease,opacity .18s ease}
-.tri-lbl{fill:#3f5258;font-size:13px;font-weight:450;transition:fill .2s ease,font-size .18s ease}
-.tri-node.is-ood .tri-lbl{fill:#6c3c6b}
+.tri-leader{fill:none;stroke:#c8d3d7;stroke-width:1;transition:stroke .2s ease,stroke-width .2s ease,opacity .18s ease}
+.tri-lbl{fill:#43565d;font-size:13px;font-weight:450;transition:fill .2s ease,font-size .18s ease}
 .tri-node.is-anc .tri-lbl{font-size:15px;font-weight:650}
 .tri-node.hi .tri-dot,.tri-node.pinned .tri-dot{fill:var(--mcol) !important;stroke:#ffffff}
 .tri-node.is-ood.hi .tri-dot,.tri-node.is-ood.pinned .tri-dot{fill:#ffffff !important;stroke:var(--mcol) !important;stroke-width:2.5}
-.tri-node.hi .tri-leader,.tri-node.pinned .tri-leader{stroke:var(--mcol) !important;stroke-width:1.6;opacity:1}
+.tri-node.hi .tri-leader,.tri-node.pinned .tri-leader{stroke:var(--mcol) !important;stroke-width:1.65;opacity:1}
 .tri-node.hi .tri-lbl,.tri-node.pinned .tri-lbl{fill:var(--mcol) !important;font-weight:650}
 .tri-node:not(.is-anc).hi .tri-lbl,.tri-node:not(.is-anc).pinned .tri-lbl{font-size:14.2px}
 .tri-svg.is-mob .mob-only-hi{opacity:0;pointer-events:none}
@@ -260,10 +259,10 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .ax-track{position:relative;height:78px;margin-bottom:4px}
 .ax-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .ax-line{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:2px;border-radius:var(--r-pill);background:var(--fog-200);z-index:1}
-.ax-dot{position:absolute;top:50%;width:9.5px;height:9.5px;padding:0;border-radius:50%;transform:translate(-50%,-50%);border:1.8px solid #fff;background:#738c95;box-shadow:0 0 0 .8px rgba(16,28,32,.16);cursor:pointer;transition:transform .16s cubic-bezier(.22,1,.36,1),opacity .16s,background-color .18s;z-index:4}
-.ax-dot.is-anc{width:10.5px;height:10.5px;background:var(--mcol)}
-.ax-dot:hover,.ax-dot.hi,.ax-dot.pinned{background:var(--mcol) !important;transform:translate(-50%,-50%) scale(1.42);z-index:8}
-.ax-dot.dim{opacity:.42 !important}
+.ax-dot{position:absolute;top:50%;width:9.5px;height:9.5px;padding:0;border-radius:50%;transform:translate(-50%,-50%);border:1.8px solid #fff;background:var(--mcol);opacity:.86;box-shadow:0 0 0 .8px rgba(16,28,32,.14);cursor:pointer;transition:transform .16s cubic-bezier(.22,1,.36,1),opacity .16s,background-color .18s;z-index:4}
+.ax-dot.is-anc{width:10.5px;height:10.5px;opacity:1;background:var(--mcol)}
+.ax-dot:hover,.ax-dot.hi,.ax-dot.pinned{background:var(--mcol) !important;opacity:1 !important;transform:translate(-50%,-50%) scale(1.42);z-index:8}
+.ax-dot.dim{opacity:.36 !important}
 .ax-dot.is-anc.dim{opacity:.78 !important}
 .ax-stem{stroke:var(--fog-300);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .15s,stroke .15s}
 .ax-stem.is-anc{opacity:.4}
@@ -281,9 +280,9 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .ax-ref.danger{border-color:var(--indep-col)}
 .ax-ref-lbl{position:absolute;top:100%;margin-top:1px;transform:translateX(-50%);font:500 10px/1.2 "Inter",sans-serif;color:var(--fog-500);white-space:nowrap;background:#fff;padding:0 3px}
 .ax-ref.danger .ax-ref-lbl{color:var(--indep-col)}
-.ax-dot.ood-dia{border-radius:2px;width:10.5px;height:10.5px;background:#fff !important;border:2px solid var(--indep-col);transform:translate(-50%,-50%) rotate(45deg)}
-.ax-dot.ood-dia:hover,.ax-dot.ood-dia.hi{transform:translate(-50%,-50%) rotate(45deg) scale(1.38);border-color:var(--indep-col);z-index:8}
-.ax-dot.ood-dia.pinned{transform:translate(-50%,-50%) rotate(45deg) scale(1.45);box-shadow:0 0 0 3px rgba(139,61,136,.26);z-index:9}
+.ax-dot.ood-dia{border-radius:2px;width:10.5px;height:10.5px;background:#fff !important;border:2px solid var(--mcol);transform:translate(-50%,-50%) rotate(45deg)}
+.ax-dot.ood-dia:hover,.ax-dot.ood-dia.hi{transform:translate(-50%,-50%) rotate(45deg) scale(1.38);border-color:var(--mcol);opacity:1 !important;z-index:8}
+.ax-dot.ood-dia.pinned{transform:translate(-50%,-50%) rotate(45deg) scale(1.45);border-color:var(--mcol);box-shadow:0 0 0 3px color-mix(in srgb, var(--mcol) 24%, transparent);opacity:1 !important;z-index:9}
 .dim{opacity:.48 !important}
 
 /* Dropdown Model Selector (Single Text Style Button) */
@@ -615,7 +614,32 @@ function applyChromeLang(){
 }
 const _defGroups={warm:['opus_raw','opus5_tb4','opus55_tb4','glm53','glm54','minimax_m4','qwen4_max','qwen4_35b_a3b','qwen38_27b','qwen38_max','mimo_v26_flash','dsr1_tb','dsv32','ds1017'],ice:['gpt61_sol','gpt6_astra_raw','gpt6_astra_tb4','gpt62_sol_tb4','kimi_k31','ds1214','hy4'],iris:['gemini4_neon','gemini4_argon','muse_wonder','kimi_k32_flash']};
 const _defNames={dsr1_tb:'DS-R1',dsv32:'DS-V3.2',ds1017:'DS-1017',ds1214:'DS-1214',gpt61_sol:'GPT 6.1',gpt6_astra_raw:'Astra RAW',gpt6_astra_tb4:'Astra TB4',gpt62_sol_tb4:'GPT 6.2',opus_raw:'Opus 5 RAW',opus5_tb4:'Opus 5',opus55_tb4:'Opus 5.5',gemini4_neon:'Gemini Neon',gemini4_argon:'Gemini Argon',kimi_k31:'Kimi',kimi_k32_flash:'Kimi 3.2F',glm53:'GLM 5.3',glm54:'GLM 5.4',hy4:'Hunyuan 4',minimax_m4:'M4',muse_wonder:'Muse 1.0',qwen4_max:'Qwen4 Max',qwen38_27b:'Qwen3.8 27B',qwen38_max:'Qwen3.8 Max',mimo_v26_flash:'MiMo 2.6F'};
-const _defColors={dsr1_tb:'#db2777',dsv32:'#ca8a04',ds1017:'#d9480f',ds1214:'#732db9',gpt61_sol:'#00a5a6',gpt6_astra_raw:'#04777e',gpt6_astra_tb4:'#04777e',gpt62_sol_tb4:'#0e7490',opus_raw:'#ea4702',opus5_tb4:'#ea4702',opus55_tb4:'#b93800',gemini4_neon:'#2e66fb',gemini4_argon:'#4c7dfb',kimi_k31:'#0891b2',kimi_k32_flash:'#0077b6',glm53:'#00692a',glm54:'#0f766e',hy4:'#0369a1',minimax_m4:'#c26a19',muse_wonder:'#a16207',dsr1_tales:'#9c36b5',dsr1_qa:'#c2255c',qwen4_35b_a3b:'#087f5b',qwen4_max:'#047857',qwen38_27b:'#10b981',qwen38_max:'#059669',mimo_v26_flash:'#be123c',muse_glimmer:'#0b7285',muse_glimmer15:'#0ca678',amazon_ergo:'#e8590c'};
+const _defColors={
+  // DeepSeek — official DeepSeek Whale Blue (#4D6BFE) family
+  dsv32:'#4d6bfe', ds1017:'#3b5bf5', ds1214:'#5874ff', dsr1_tb:'#3651db', dsr1_tales:'#4562f6', dsr1_qa:'#2f48c8',
+  // OpenAI GPT — OpenAI Teal / Emerald family
+  gpt61_sol:'#04777e', gpt6_astra_raw:'#0d9488', gpt6_astra_tb4:'#0f766e', gpt62_sol_tb4:'#10a37f',
+  // Anthropic Claude Opus — Anthropic Terracotta / Rust-Orange family
+  opus_raw:'#b93800', opus5_tb4:'#c84b17', opus55_tb4:'#a33208',
+  // Google Gemini — Google Gemini Royal Blue family
+  gemini4_neon:'#2854d6', gemini4_argon:'#4285f4',
+  // MiniMax — official MiniMax Logo Rose-Crimson Red (#E1264D)
+  minimax_m4:'#e1264d',
+  // Qwen (Alibaba) — official Qwen Violet (#615CED) family
+  qwen4_max:'#615ced', qwen4_35b_a3b:'#7369f0', qwen38_max:'#5347de', qwen38_27b:'#8177f2',
+  // Kimi (Moonshot AI) — official Kimi Obsidian Charcoal / Ink
+  kimi_k32_flash:'#1e293b', kimi_k31:'#334155',
+  // Zhipu AI / Z.ai (GLM) — Emerald Green family
+  glm53:'#0f7a4a', glm54:'#15935a',
+  // Tencent Hunyuan — official Tencent Blue (#0052D9)
+  hy4:'#0052d9',
+  // Xiaomi MiMo — official Xiaomi Mi Orange (#E85D00)
+  mimo_v26_flash:'#e85d00',
+  // Amazon Ergo — Amazon Smile Amber (#D97706)
+  amazon_ergo:'#d97706',
+  // Muse — Cyan-Teal family
+  muse_wonder:'#0891b2', muse_glimmer:'#0e7490', muse_glimmer15:'#0284c7'
+};
 const groups={warm:[],ice:[],iris:[],indep:[]};
 const names={}, colors={};
 const _pal=['#00a5a6','#ea4702','#2e66fb','#04777e','#732db9','#00692a','#c26a19','#0369a1','#9c36b5','#c81e1e'];
@@ -1975,17 +1999,17 @@ function renderHeroStage(mode, keepSel=false){
       if(Math.hypot(x-V.gpt[0],y-V.gpt[1])<2) hasGptAnc=true;
     }
     const isOod=isCot && q.ood_verdict==='ood';
-    const brandCol=isVAnc?anchorColor(m):(isOod?'#8b3d88':colors[m]);
+    const brandCol=isVAnc?anchorColor(m):colors[m];
     const short=names[m];
-    const rDot=isVAnc?(isMob?6.8:7.4):(isMob?5.2:5.4);
+    const rDot=isVAnc?(isMob?6.8:7.4):(isMob?5.2:5.5);
     const starPts=(sx,sy,r1,r2,n)=>{const a=[];for(let i=0;i<n*2;i++){const r=i%2?r2:r1,ang=i*Math.PI/n-Math.PI/2;a.push(`${(sx+Math.cos(ang)*r).toFixed(1)},${(sy+Math.sin(ang)*r).toFixed(1)}`);}return a.join(' ');};
 
-    // Unified symbol semantics: OOD models always use purple hollow diamond; ordinary models rest in calm slate-gray #738c95; anchors use their brand color
+    // Unified symbol semantics: shape encodes OOD (hollow diamond) vs normal (circle); color strictly encodes official brand identity
     const markerSvg=m==='dsr1_tb'
-      ? `<polygon class="tri-dot" points="${starPts(x,y,8.6,4.0,5)}" fill="#738c95" stroke="#ffffff" stroke-width="1.4"/>`
+      ? `<polygon class="tri-dot" points="${starPts(x,y,8.6,4.0,5)}" fill="${brandCol}" stroke="#ffffff" stroke-width="1.4"/>`
       : isOod
-        ? `<polygon class="tri-dot" points="${x.toFixed(1)},${(y-6.6).toFixed(1)} ${(x+6.6).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y+6.6).toFixed(1)} ${(x-6.6).toFixed(1)},${y.toFixed(1)}" fill="#ffffff" stroke="#8b3d88" stroke-width="1.9"/>`
-        : `<circle class="tri-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rDot}" fill="${isVAnc?brandCol:'#738c95'}" stroke="#ffffff" stroke-width="${isVAnc?'2.2':'1.7'}"/>`;
+        ? `<polygon class="tri-dot" points="${x.toFixed(1)},${(y-6.6).toFixed(1)} ${(x+6.6).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y+6.6).toFixed(1)} ${(x-6.6).toFixed(1)},${y.toFixed(1)}" fill="#ffffff" stroke="${brandCol}" stroke-width="2.1"/>`
+        : `<circle class="tri-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rDot}" fill="${brandCol}" stroke="#ffffff" stroke-width="${isVAnc?'2.2':'1.7'}"/>`;
 
     let lblHtml='', leaderHtml='';
     if(isVAnc){
@@ -2100,7 +2124,7 @@ function renderRulerTrack(items){
   const laid=layoutRulerLabels(items);
   const tierTop=[2, 13, 45, 62];
   const tierWireY=[16, 28, 45, 62];
-  const mCol=it=>it.m==='gpt61_sol'?'#04777e':((it.m==='opus_raw'||it.m==='opus5_tb4')?'#b93800':(it.m==='gemini4_neon'?'#2854d6':(it.isOod?'#8b3d88':colors[it.m])));
+  const mCol=it=>it.m==='gpt61_sol'?'#04777e':((it.m==='opus_raw'||it.m==='opus5_tb4')?'#b93800':(it.m==='gemini4_neon'?'#2854d6':colors[it.m]));
   const wires=laid.map(it=>`<line class="ax-stem${it.isAnc?' is-anc':''}" data-hl="${it.m}" style="--mcol:${mCol(it)}" x1="${(it.p*10).toFixed(1)}" y1="39" x2="${(it.lx*10).toFixed(1)}" y2="${tierWireY[it.tier]}"/>`).join('');
   const els=laid.map(it=>`<button type="button" class="ax-dot${it.isOod?' ood-dia':''}${it.isAnc?' is-anc':''}" data-hl="${it.m}" data-m="${it.m}" style="left:${it.p.toFixed(1)}%;--mcol:${mCol(it)}" aria-label="${label(it.m)}"></button>
     <span class="ax-lbl${it.isAnc?' is-anc':''}" data-hl="${it.m}" data-m="${it.m}" style="left:${it.lx.toFixed(1)}%;top:${tierTop[it.tier]}px;--mcol:${mCol(it)}">${it.lbl}</span>`).join('');
