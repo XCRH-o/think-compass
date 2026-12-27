@@ -197,8 +197,6 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .tri-reticle.on{opacity:1}
 .tri-reticle .ret-ring{transition:r .22s cubic-bezier(.22,1,.36,1),stroke-width .2s ease}
 .tri-reticle.locked .ret-outer{stroke:#101c20;stroke-opacity:.75}
-.tri-bearing{pointer-events:none;transition:opacity .2s ease;opacity:0}
-.tri-bearing.on{opacity:.55}
 @keyframes triDraw{from{stroke-dashoffset:1300}to{stroke-dashoffset:0}}
 .tri-frame-path{stroke-dasharray:1300;stroke-dashoffset:0;animation:triDraw .45s cubic-bezier(.22,1,.36,1) both}
 
@@ -238,7 +236,7 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .v1-cta:active{transform:scale(.985)}
 @keyframes v1Swap{from{opacity:.45;transform:translateY(1.5px)}to{opacity:1;transform:none}}
 .v1-swap{animation:v1Swap .15s cubic-bezier(.22,1,.36,1)}
-@media(prefers-reduced-motion:reduce){.v1-fill,.v1-gauge-mark,.tri-tip-dot,.tri-node,.tri-lbl,.tri-pill-bg,.tri-reticle,.tri-bearing,.tri-frame-path,.v1-cta,.v1-swap,.seg-thumb{transition:none !important;animation:none !important}}
+@media(prefers-reduced-motion:reduce){.v1-fill,.v1-gauge-mark,.tri-tip-dot,.tri-node,.tri-lbl,.tri-pill-bg,.tri-reticle,.tri-frame-path,.v1-cta,.v1-swap,.seg-thumb{transition:none !important;animation:none !important}}
 
 /* Inline Zero-Shift Ruler Status Readout */
 .ruler-head-l{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
@@ -1992,7 +1990,6 @@ function renderHeroStage(mode, keepSel=false){
       ${isCot?`<circle cx="${C0[0]}" cy="${C0[1]}" r="${oodR}" fill="rgba(139,61,136,.045)" stroke="#c89cc6" stroke-width="1.15" stroke-dasharray="4 3"/>
       <text x="${C0[0]}" y="${(C0[1]-oodR+14).toFixed(1)}" text-anchor="middle" font-size="11" fill="#7a3077" font-weight="500">${L('独立','Distinct')}</text>`:''}
       <polygon class="tri-frame-path" points="${V.gem[0]},${V.gem[1]} ${V.op[0]},${V.op[1]} ${V.gpt[0]},${V.gpt[1]}" fill="none" stroke="#85979c" stroke-width="1.35"/>
-      <line id="triBearing" class="tri-bearing${showRet?' on':''}" x1="${C0[0].toFixed(1)}" y1="${C0[1].toFixed(1)}" x2="${initXY[0].toFixed(1)}" y2="${initXY[1].toFixed(1)}" stroke="#101c20" stroke-width=".95" stroke-dasharray="2 3"/>
       ${hasGemAnc?'':`<text x="${V.gem[0]}" y="${V.gem[1]-18}" text-anchor="middle" font-size="13" font-weight="600" fill="#2854d6">Gemini</text>`}
       ${hasOpAnc?'':`<text x="${(V.op[0]-16).toFixed(1)}" y="${(V.op[1]+6).toFixed(1)}" text-anchor="end" font-size="13" font-weight="600" fill="#b93800">Opus</text>`}
       ${hasGptAnc?'':`<text x="${(V.gpt[0]+16).toFixed(1)}" y="${(V.gpt[1]+6).toFixed(1)}" text-anchor="start" font-size="13" font-weight="600" fill="#04777e">GPT</text>`}
@@ -2179,7 +2176,7 @@ function updatePinHint(){
 }
 
 function updateTriReticle(target){
-  const ret=$('triReticle'), bear=$('triBearing');
+  const ret=$('triReticle');
   if(!ret) return;
   const m=target||defaultSpotModel();
   const xy=m&&_triCoords.get(m);
@@ -2187,14 +2184,8 @@ function updateTriReticle(target){
     ret.style.transform=`translate(${xy[0].toFixed(1)}px,${xy[1].toFixed(1)}px)`;
     ret.classList.add('on');
     ret.classList.toggle('locked', !!pinnedModel && m===pinnedModel);
-    if(bear){
-      bear.setAttribute('x2', xy[0].toFixed(1));
-      bear.setAttribute('y2', xy[1].toFixed(1));
-      bear.classList.add('on');
-    }
   }else{
     ret.classList.remove('on','locked');
-    if(bear) bear.classList.remove('on');
   }
 }
 
