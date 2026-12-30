@@ -228,7 +228,7 @@ footer.ep-footer{border-top:1px solid var(--fog-100);background:#ffffff;padding:
 .v1-ed-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .v1-sel-wrap{position:relative;display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:calc(100% - 68px);padding:3px 6px 3px 2px;margin-left:-2px;border-radius:6px;transition:background-color .14s}
 .v1-sel-wrap:hover{background:#eaf0f1}
-.v1-sel-display{display:inline-flex;align-items:center;gap:6px;min-width:0;font:600 20px/1.2 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);letter-spacing:-.02em;pointer-events:none}
+.v1-sel-display{display:inline-flex;align-items:center;gap:6px;min-width:0;font:600 18.5px/1.22 "Inter",-apple-system,"PingFang SC",sans-serif;color:var(--ink);letter-spacing:-.024em;pointer-events:none}
 .v1-sel-display .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .v1-sel-chev{flex:none;color:var(--fog-500);pointer-events:none;margin-top:1px}
 .v1-sel-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;padding:0;margin:0;min-width:0;max-width:none;font-size:14px}
@@ -663,7 +663,19 @@ function applyChromeLang(){
   syncSegSlider(document.querySelector('header .nav-pills'), false);
 }
 const _defGroups={warm:['opus_raw','opus5_tb4','opus55_tb4','glm53','glm54','minimax_m4','qwen4_max','qwen4_35b_a3b','qwen38_27b','qwen38_max','mimo_v26_flash','dsr1_tb','dsv32','ds1017'],ice:['gpt61_sol','gpt6_astra_raw','gpt6_astra_tb4','gpt62_sol_tb4','kimi_k31','ds1214','hy4'],iris:['gemini4_neon','gemini4_argon','muse_wonder','kimi_k32_flash']};
-const _defNames={dsr1_tb:'DS-R1',dsv32:'DS-V3.2',ds1017:'DS-1017',ds1214:'DS-1214',gpt61_sol:'GPT 6.1',gpt6_astra_raw:'Astra RAW',gpt6_astra_tb4:'Astra TB4',gpt62_sol_tb4:'GPT 6.2',opus_raw:'Opus 5 RAW',opus5_tb4:'Opus 5',opus55_tb4:'Opus 5.5',gemini4_neon:'Gemini Neon',gemini4_argon:'Gemini Argon',kimi_k31:'Kimi',kimi_k32_flash:'Kimi 3.2F',glm53:'GLM 5.3',glm54:'GLM 5.4',hy4:'Hunyuan 4',minimax_m4:'M4',muse_wonder:'Muse 1.0',qwen4_max:'Qwen4 Max',qwen38_27b:'Qwen3.8 27B',qwen38_max:'Qwen3.8 Max',mimo_v26_flash:'MiMo 2.6F'};
+const _defNames={
+  gpt61_sol:'GPT-6.1-Sol', gpt6_astra_raw:'GPT-6-Astra (RAW)', gpt6_astra_tb4:'GPT-6-Astra (TB4)', gpt62_sol_tb4:'GPT-6.2-Sol',
+  opus_raw:'Claude Opus 5 (RAW)', opus5_tb4:'Claude Opus 5', opus55_tb4:'Claude Opus 5.5',
+  gemini4_neon:'Gemini 4 Neon', gemini4_argon:'Gemini 4 Argon',
+  kimi_k31:'Kimi K3.1-Pro', kimi_k32_flash:'Kimi K3.2-Flash',
+  minimax_m4:'MiniMax M4',
+  dsv32:'DeepSeek-V3.2', ds1017:'DeepSeek v4.1 (1017)', ds1214:'DeepSeek v4.1 (1214)',
+  dsr1_tb:'DeepSeek-R1', dsr1_tales:'DeepSeek-R1 (Agent)', dsr1_qa:'DeepSeek-R1 (QA)',
+  glm53:'GLM-5.3', glm54:'GLM-5.4', hy4:'Hunyuan 4',
+  qwen4_max:'Qwen4-Max', qwen4_35b_a3b:'Qwen4-35B-A3B', qwen38_max:'Qwen3.8-Max', qwen38_27b:'Qwen3.8-27B',
+  mimo_v26_flash:'MiMo-V2.6-Flash', amazon_ergo:'Amazon Ergo-1.0',
+  muse_wonder:'Muse Wonder 1.0', muse_glimmer:'Muse Glimmer 1.0', muse_glimmer15:'Muse Glimmer 1.5'
+};
 const _defColors={
   // DeepSeek — official DeepSeek Whale Blue (#4D6BFE) family
   dsv32:'#4d6bfe', ds1017:'#3b5bf5', ds1214:'#5874ff', dsr1_tb:'#3651db', dsr1_tales:'#4562f6', dsr1_qa:'#2f48c8',
@@ -698,7 +710,7 @@ Object.keys(D.meta).forEach((m,i)=>{
   const isIndep=D.cot?.ternary?.[m]?.ood_verdict==='ood'||m==='dsr1_tb'; // dsr1_tb has no RAW CoT; matches sibling R1 OOD status
   const g=isIndep?'indep':(md.camp && groups[md.camp] ? md.camp : (Object.keys(_defGroups).find(k=>_defGroups[k].includes(m))||'ice'));
   groups[g].push(m);
-  names[m]=md.short||_defNames[m]||md.label||m;
+  names[m]=_defNames[m]||md.short||md.label||m;
   colors[m]=_defColors[m]||md.color||_pal[i%_pal.length];
 });
 const tone=m=>Object.keys(groups).find(g=>groups[g].includes(m))||'ice';
@@ -1902,7 +1914,7 @@ function renderHeroStage(mode, keepSel=false){
 
   const isCot=mode==='cot', t=D[mode].ternary, ms=(isCot?visCot():visBody());
   const isMob=window.innerWidth<=720;
-  const W=isMob?380:820, H=isMob?358:466;
+  const W=isMob?380:860, H=isMob?358:472;
   const topY=isMob?42:44, botY=isMob?314:392;
   const triH=botY-topY, halfBase=triH/Math.sqrt(3), cx=W/2;
   const V={gem:[cx, topY], op:[cx-halfBase, botY], gpt:[cx+halfBase, botY]};
@@ -1989,14 +2001,14 @@ function renderHeroStage(mode, keepSel=false){
     for(const m of ms){
       if(isVertexAnchor(m)) continue;
       const [x,y]=coordsMap.get(m);
-      if(y>botY-62 && Math.abs(x-cx)<66) botArr.push({m,x,y});
+      if(y>botY-56 && Math.abs(x-cx)<52) botArr.push({m,x,y});
       else if(x<cx) leftArr.push({m,x,y});
       else rightArr.push({m,x,y});
     }
-    // Keep at most 3 neat bottom callouts so bottom-edge labels stay balanced and never collide with Opus/GPT anchors
-    if(botArr.length>3){
+    // Keep at most 2 well-spaced bottom callouts so full model names stay spacious and never touch Opus/GPT anchors
+    if(botArr.length>2){
       botArr.sort((a,b)=>Math.abs(a.x-cx)-Math.abs(b.x-cx));
-      const overflow=botArr.splice(3);
+      const overflow=botArr.splice(2);
       overflow.forEach(it=>{ if(it.x<cx) leftArr.push(it); else rightArr.push(it); });
     }
     leftArr.sort((a,b)=>(a.y-b.y)||(a.x-b.x));
@@ -2008,10 +2020,10 @@ function renderHeroStage(mode, keepSel=false){
   if(!isMob){
     const edgeL=yy=>V.gem[0]-Math.max(0,yy-topY)/triH*halfBase;
     const edgeR=yy=>V.gem[0]+Math.max(0,yy-topY)/triH*halfBase;
-    const leftRailX=162, rightRailX=W-162;
-    const lYs=pack1D(leftArr.map(it=>it.y), topY+30, botY-22, leftArr.length>10?21:25);
-    const rYs=pack1D(rightArr.map(it=>it.y), topY+30, botY-22, rightArr.length>10?21:25);
-    const bXs=pack1D(botArr.map(it=>it.x), V.op[0]+104, V.gpt[0]-104, 96);
+    const leftRailX=186, rightRailX=W-186;
+    const lYs=pack1D(leftArr.map(it=>it.y), topY+28, botY-20, leftArr.length>10?21:25);
+    const rYs=pack1D(rightArr.map(it=>it.y), topY+28, botY-20, rightArr.length>10?21:25);
+    const bXs=pack1D(botArr.map(it=>it.x), V.op[0]+150, V.gpt[0]-110, 134);
 
     leftArr.forEach((it,i)=>{
       const ly=lYs[i];
@@ -2030,10 +2042,10 @@ function renderHeroStage(mode, keepSel=false){
       });
     });
     botArr.forEach((it,i)=>{
-      const bx=bXs[i], elY=botY+14, endY=botY+24;
+      const bx=bXs[i], elY=botY+15, endY=botY+28;
       callouts.set(it.m, {
         path:`M${it.x.toFixed(1)},${it.y.toFixed(1)} L${bx.toFixed(1)},${elY.toFixed(1)} L${bx.toFixed(1)},${endY.toFixed(1)}`,
-        tx:bx, ty:botY+40, anchor:'middle'
+        tx:bx, ty:botY+44, anchor:'middle'
       });
     });
   }
@@ -2128,7 +2140,7 @@ function layoutRulerLabels(items){
   const bots=[[],[]]; // tier 2 (y=46), tier 3 (y=62)
   const gap=2.2;
   for(const it of ancs){
-    const w=Math.min(24, Math.max(9.0, it.lbl.length*1.05 + 2.4));
+    const w=Math.min(28, Math.max(10.0, it.lbl.length*0.96 + 2.6));
     it.w=w; it.half=w/2;
     let bestB=0, bestCost=Infinity, bestLx=it.p;
     for(let b=0;b<2;b++){
